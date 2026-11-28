@@ -1,8 +1,10 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
+import { useTheme } from '../contexts/ThemeContext';
 
 const LanguageSwitcher = ({ compact = false }) => {
   const { i18n, t } = useTranslation();
+  const { isDarkMode: dark } = useTheme();
   const current = i18n.language?.split('-')[0] || 'en';
 
   const changeLang = (lng) => {
@@ -14,40 +16,69 @@ const LanguageSwitcher = ({ compact = false }) => {
     }
   };
 
+  if (compact) {
+    return (
+      <div
+        className={`cursor-target inline-flex items-center p-1 rounded-xl border transition-all duration-300 ${
+          dark
+            ? 'glass border-white/10 bg-white/[0.04]'
+            : 'bg-white/80 border-violet-100 shadow-sm'
+        }`}
+      >
+        {['en', 'fr'].map((lng) => {
+          const active = current === lng;
+          return (
+            <button
+              key={lng}
+              type="button"
+              onClick={() => changeLang(lng)}
+              aria-label={lng === 'en' ? t('language.english') : t('language.french')}
+              className={`px-2.5 py-1 rounded-lg text-xs font-bold uppercase tracking-wider transition-all duration-300 ${
+                active
+                  ? 'bg-gradient-to-r from-violet-500 to-pink-500 text-white shadow-sm'
+                  : dark
+                    ? 'text-gray-400 hover:text-white'
+                    : 'text-gray-600 hover:text-violet-700'
+              }`}
+            >
+              {lng}
+            </button>
+          );
+        })}
+      </div>
+    );
+  }
+
   return (
-    <div className="cursor-target flex items-center gap-2">
-      {/* compact renders small toggle for navbar */}
-      {compact ? (
-        <div className="flex gap-1">
+    <div className="cursor-target flex items-center justify-between gap-3">
+      <span className={`text-sm font-medium ${dark ? 'text-gray-400' : 'text-gray-600'}`}>
+        {t('language.switcher')}
+      </span>
+      <div
+        className={`inline-flex items-center p-1 rounded-xl border ${
+          dark ? 'bg-white/5 border-white/10' : 'bg-violet-50 border-violet-200'
+        }`}
+      >
+        {[
+          { code: 'en', label: 'EN' },
+          { code: 'fr', label: 'FR' },
+        ].map(({ code, label }) => (
           <button
-            onClick={() => changeLang('en')}
-            className={`px-2 py-1 rounded ${current === 'en' ? 'bg-blue-500 text-white' : 'bg-white text-gray-700'}`}
-            aria-label={t('language.english')}
+            key={code}
+            type="button"
+            onClick={() => changeLang(code)}
+            className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${
+              current === code
+                ? 'bg-gradient-to-r from-violet-500 to-pink-500 text-white shadow'
+                : dark
+                  ? 'text-gray-400 hover:text-white'
+                  : 'text-gray-600 hover:text-violet-700'
+            }`}
           >
-            EN
+            {label}
           </button>
-          <button
-            onClick={() => changeLang('fr')}
-            className={`px-2 py-1 rounded ${current === 'fr' ? 'bg-blue-500 text-white' : 'bg-white text-gray-700'}`}
-            aria-label={t('language.french')}
-          >
-            FR
-          </button>
-        </div>
-      ) : (
-        <div className="flex items-center gap-3">
-          <span className="text-sm text-gray-500">{t('language.switcher')}</span>
-          <select
-            value={current}
-            onChange={(e) => changeLang(e.target.value)}
-            className="px-3 py-2 rounded bg-transparent border"
-            aria-label={t('language.switcher')}
-          >
-            <option value="en">{t('language.english')}</option>
-            <option value="fr">{t('language.french')}</option>
-          </select>
-        </div>
-      )}
+        ))}
+      </div>
     </div>
   );
 };

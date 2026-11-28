@@ -42,7 +42,7 @@ const ProjectGallery = ({ images, title }) => {
 
                     {/* Overlays */}
                     <div className={`absolute inset-0 bg-gradient-to-t pointer-events-none transition-opacity duration-500 ${drakeMode
-                            ? 'from-[#050A30]/60 via-transparent opacity-100 group-hover:opacity-40'
+                            ? 'from-[#08080f]/60 via-transparent opacity-100 group-hover:opacity-40'
                             : 'from-white/40 via-transparent opacity-100 group-hover:opacity-20'
                         }`} />
 
@@ -84,13 +84,13 @@ const ProjectGallery = ({ images, title }) => {
                             key={idx}
                             onClick={() => setCurrentIndex(idx)}
                             className={`relative w-20 h-20 md:w-24 md:h-24 rounded-2xl overflow-hidden transition-all duration-300 transform hover:scale-105 ${currentIndex === idx
-                                    ? 'ring-4 ring-blue-500 scale-105'
+                                    ? 'ring-4 ring-violet-500 scale-105'
                                     : `ring-1 ${drakeMode ? 'ring-white/10' : 'ring-black/10'} opacity-60 hover:opacity-100`
                                 }`}
                         >
                             <img src={img} alt="" className="w-full h-full object-cover" />
                             {currentIndex === idx && (
-                                <div className="absolute inset-0 bg-blue-500/20" />
+                                <div className="absolute inset-0 bg-violet-500/20" />
                             )}
                         </button>
                     ))}

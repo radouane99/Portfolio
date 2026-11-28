@@ -3,8 +3,9 @@ import { uploadImage, deleteImage, getImageUrl, STORAGE_BUCKETS } from '../lib/s
 import nasaSpaceAppsCert from '../assets/img/nasa-space-apps-2026.jpg'
 import gemmaCert from '../assets/img/build-with-gemma-2026.jpg'
 import rallyIaCert from '../assets/img/rally-ia-2026.jpg'
+import rallyIaPhoto from '../assets/img/rally-ia-photo.jpg'
 
-const LOCAL_STORAGE_KEY = 'portfolio_hackathons_v3'
+const LOCAL_STORAGE_KEY = 'portfolio_hackathons_v4'
 
 export const DEFAULT_HACKATHONS = [
   {
@@ -52,7 +53,7 @@ export const DEFAULT_HACKATHONS = [
     description:
       'Selected participant in the national Rally IA Future Lab hackathon held under High Royal Patronage in Merzouga, prototyping sovereign "AI Made in Morocco" solutions alongside top national engineers and researchers.',
     technologies: ['Artificial Intelligence', 'LLMs & RAG', 'Python', 'React', 'Supabase'],
-    image_url: rallyIaCert,
+    image_url: rallyIaPhoto,
     certificate_image_url: rallyIaCert,
     certificate_url: '/certificates/rally-ia-2026.jpg',
     project_url: 'https://github.com/radouane99',

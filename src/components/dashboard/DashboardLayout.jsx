@@ -54,7 +54,7 @@ function DashboardLayout() {
             onClick={handleCancelSignOut}
           />
           <div className={`relative z-10 w-full max-w-md rounded-3xl p-6 shadow-2xl border transition-colors duration-300 ${isDarkMode
-              ? 'bg-[#0A1A4D] border-cyan-500/30'
+              ? 'bg-[#0d0d1a] border-violet-500/30'
               : 'bg-white border-slate-200'
             }`}>
             <div className="text-center">
@@ -160,6 +160,7 @@ function DashboardLayout() {
                   {location.pathname === '/dashboard' && 'Dashboard'}
                   {location.pathname === '/dashboard/certificates' && 'Certificates'}
                   {location.pathname === '/dashboard/projects' && 'Projects'}
+                  {location.pathname === '/dashboard/hackathons' && 'Hackathons'}
                   {location.pathname === '/dashboard/technologies' && 'Technologies'}
                 </h1>
                 <p className={`text-sm transition-colors duration-300 ${isDarkMode ? 'text-violet-300' : 'text-violet-600'

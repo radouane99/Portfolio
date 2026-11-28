@@ -137,7 +137,7 @@ function Projects() {
             onClick={handleCancelDelete}
           />
           <div className={`relative z-10 w-full max-w-md rounded-3xl p-6 shadow-2xl border transition-colors duration-300 ${isDarkMode
-              ? 'bg-[#0A1A4D] border-red-500/30'
+              ? 'bg-[#0d0d1a] border-red-500/30'
               : 'bg-white border-red-200'
             }`}>
             <div className="text-center">
@@ -225,18 +225,15 @@ function Projects() {
 
           {/* Form Modal */}
           {showForm && (
-            <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm">
-              <div className={`rounded-3xl border p-6 max-w-2xl w-full max-h-[90vh] overflow-y-auto ${isDarkMode ? 'bg-[#08080f] border-white/10' : 'bg-white border-slate-200'
-                }`}>
+            <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
+              <div className="rounded-3xl border p-6 max-w-2xl w-full max-h-[90vh] overflow-y-auto bg-[#0d0d1a] border-white/15 text-white">
                 <div className="flex items-center justify-between mb-6">
-                  <h2 className={`text-2xl font-bold ${isDarkMode ? 'text-white' : 'text-gray-900'
-                    }`}>
+                  <h2 className="text-2xl font-bold text-white">
                     {editingProject ? 'Edit Project' : 'Create New Project'}
                   </h2>
                   <button
                     onClick={handleCancel}
-                    className={`p-2 rounded-xl transition-all ${isDarkMode ? 'text-white hover:bg-white/10' : 'text-gray-700 hover:bg-gray-200'
-                      }`}
+                    className="p-2 rounded-xl transition-all text-white hover:bg-white/10"
                   >
                     <X className="w-5 h-5" />
                   </button>

@@ -457,7 +457,7 @@ export default function Home() {
                 <img
                   src={profileImage}
                   alt="Radouane EL-ASRI"
-                  className="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
+                  className="w-full h-full object-cover object-top transition-transform duration-500 hover:scale-105"
                 />
               </div>
 

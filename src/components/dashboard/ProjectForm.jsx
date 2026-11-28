@@ -247,15 +247,15 @@ function ProjectForm({ project = null, onSave, onCancel, loading = false }) {
           name="category"
           value={formData.category}
           onChange={handleInputChange}
-          className={`w-full px-4 py-3 rounded-xl bg-white/5 border-2 ${
+          className={`w-full px-4 py-3 rounded-xl bg-[#141428] border-2 ${
             errors.category
               ? 'border-red-500/50'
-              : 'border-white/10 focus:border-cyan-400'
+              : 'border-white/10 focus:border-violet-400'
           } text-white focus:outline-none transition-all`}
         >
-          <option value="fullstack">Fullstack</option>
-          <option value="AI/ML">AI/ML</option>
-          <option value="data">Data</option>
+          <option value="fullstack" className="bg-[#0d0d1a] text-white">Fullstack</option>
+          <option value="AI/ML" className="bg-[#0d0d1a] text-white">AI/ML</option>
+          <option value="data" className="bg-[#0d0d1a] text-white">Data</option>
         </select>
         {errors.category && (
           <p className="mt-1 text-sm text-red-400">{errors.category}</p>
