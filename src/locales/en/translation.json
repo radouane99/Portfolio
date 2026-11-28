@@ -88,12 +88,12 @@
     "no_projects": "No projects yet. Add them from your dashboard!",
     "loading": "Loading projects...",
     "view_code": "View Code",
-    "fb_p1_title": "Modern E-commerce Platform",
-    "fb_p1_desc": "A full-featured online shopping experience with secure payments and real-time inventory.",
-    "fb_p2_title": "AI Portfolio Builder",
-    "fb_p2_desc": "Intelligent SaaS platform that generates professional portfolios using AI-driven design patterns.",
-    "fb_p3_title": "Real-time Analytics Dashboard",
-    "fb_p3_desc": "Advanced data visualization dashboard processing millions of events in real-time."
+    "fb_p1_title": "ENS Fès — Academic Digitalization Platform",
+    "fb_p1_desc": "Full-stack web platform digitalizing academic workflows, administrative services, and IT park management at École Normale Supérieure.",
+    "fb_p2_title": "Gemma AI — Open-Weight Intelligent Assistant",
+    "fb_p2_desc": "1st-Place Hackathon winning AI solution leveraging Google Gemma lightweight open-weight models for fast, structured inference.",
+    "fb_p3_title": "Automated QA & Selenium Campaign Engine",
+    "fb_p3_desc": "Python & Selenium automation suite engineered to eliminate human errors, execute ISTQB-compliant E2E tests, and track performance."
   },
   "contact": {
     "get_in_touch": "Get In Touch",

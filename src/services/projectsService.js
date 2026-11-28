@@ -60,49 +60,50 @@ export async function getProjects() {
     const fallbackProjects = [
       {
         id: 'fallback-1',
-        title: 'Project Management System',
-        description: 'A high-performance task management platform with real-time collaboration.',
+        title: 'ENS Fès — Academic Digitalization Platform',
+        description: 'Full-stack web platform digitalizing academic workflows, administrative requests, and IT infrastructure management at École Normale Supérieure.',
         image_url: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&q=80&w=800',
         technologies: [
           { name: 'React', image_url: 'https://raw.githubusercontent.com/devicons/devicon/master/icons/react/react-original.svg' },
           { name: 'Node.js', image_url: 'https://raw.githubusercontent.com/devicons/devicon/master/icons/nodejs/nodejs-original.svg' },
+          { name: 'PostgreSQL', image_url: 'https://raw.githubusercontent.com/devicons/devicon/master/icons/postgresql/postgresql-original.svg' },
           { name: 'Tailwind CSS', image_url: 'https://raw.githubusercontent.com/devicons/devicon/master/icons/tailwindcss/tailwindcss-original.svg' }
         ],
         category: 'fullstack',
         status: 'completed',
-        year: '2024',
+        year: '2025',
         github_url: 'https://github.com/radouane99',
         live_url: '#'
       },
       {
         id: 'fallback-2',
-        title: 'AI Content Generator',
-        description: 'Advanced AI-powered content creation tool utilizing large language models.',
+        title: 'Gemma AI — Open-Weight Intelligent Assistant',
+        description: '1st-Place Hackathon winning AI application built with Google Gemma lightweight open-weight models, structured JSON inference, and real-time React UI.',
         image_url: 'https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&q=80&w=800',
         technologies: [
           { name: 'Python', image_url: 'https://raw.githubusercontent.com/devicons/devicon/master/icons/python/python-original.svg' },
-          { name: 'TensorFlow', image_url: 'https://raw.githubusercontent.com/devicons/devicon/master/icons/tensorflow/tensorflow-original.svg' },
-          { name: 'Next.js', image_url: 'https://raw.githubusercontent.com/devicons/devicon/master/icons/nextjs/nextjs-original.svg' }
+          { name: 'React', image_url: 'https://raw.githubusercontent.com/devicons/devicon/master/icons/react/react-original.svg' },
+          { name: 'FastAPI', image_url: 'https://raw.githubusercontent.com/devicons/devicon/master/icons/fastapi/fastapi-original.svg' }
         ],
         category: 'ai',
         status: 'completed',
-        year: '2024',
+        year: '2026',
         github_url: 'https://github.com/radouane99',
         live_url: '#'
       },
       {
         id: 'fallback-3',
-        title: 'E-commerce Analytics',
-        description: 'Real-time data visualization dashboard for tracking sales and user behavior.',
+        title: 'Automated QA & Selenium Campaign Engine',
+        description: 'Enterprise Python & Selenium automation suite engineered to eliminate manual errors, run ISTQB-compliant E2E tests, and monitor campaign analytics.',
         image_url: 'https://images.unsplash.com/photo-1551288049-bbdac8626ad1?auto=format&fit=crop&q=80&w=800',
         technologies: [
-          { name: 'TypeScript', image_url: 'https://raw.githubusercontent.com/devicons/devicon/master/icons/typescript/typescript-original.svg' },
-          { name: 'D3.js', image_url: 'https://raw.githubusercontent.com/devicons/devicon/master/icons/d3js/d3js-original.svg' },
-          { name: 'PostgreSQL', image_url: 'https://raw.githubusercontent.com/devicons/devicon/master/icons/postgresql/postgresql-original.svg' }
+          { name: 'Python', image_url: 'https://raw.githubusercontent.com/devicons/devicon/master/icons/python/python-original.svg' },
+          { name: 'Selenium', image_url: 'https://raw.githubusercontent.com/devicons/devicon/master/icons/selenium/selenium-original.svg' },
+          { name: 'JavaScript', image_url: 'https://raw.githubusercontent.com/devicons/devicon/master/icons/javascript/javascript-original.svg' }
         ],
         category: 'data',
         status: 'completed',
-        year: '2023',
+        year: '2024',
         github_url: 'https://github.com/radouane99',
         live_url: '#'
       }

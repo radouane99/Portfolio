@@ -17,6 +17,7 @@ import InteractiveBackground from './InteractiveBackground.jsx'
 import ScrollSpyDots from './ScrollSpyDots.jsx'
 import TargetCursor from '../hooks/TargetCursor'
 import { useTheme } from '../contexts/ThemeContext'
+import { trackEvent } from '../services/analyticsService'
 
 function Portfolio() {
   const { isDarkMode: dark } = useTheme()
@@ -149,6 +150,7 @@ function Portfolio() {
         href="https://wa.me/212609365349?text=Bonjour%20Radouane,%20j'ai%20visit%C3%A9%20votre%20portfolio%20et%20je%20souhaite%20discuter%20avec%20vous."
         target="_blank"
         rel="noopener noreferrer"
+        onClick={() => trackEvent('whatsappClicks')}
         aria-label="Chat on WhatsApp"
         className="cursor-target group fixed bottom-6 left-6 z-[9990] flex items-center"
       >

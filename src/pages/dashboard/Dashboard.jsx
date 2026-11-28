@@ -2,13 +2,14 @@ import { useState, useEffect } from 'react'
 import { useAuth } from '../../contexts/AuthContext'
 import { useTheme } from '../../contexts/ThemeContext'
 import { useNavigate } from 'react-router-dom'
-import { LayoutDashboard, Award, FolderKanban, Code, Trophy, User, Calendar, Mail, FileText, Upload, ExternalLink, RotateCcw, CheckCircle2 } from 'lucide-react'
+import { LayoutDashboard, Award, FolderKanban, Code, Trophy, User, Calendar, Mail, FileText, Upload, ExternalLink, RotateCcw, CheckCircle2, Eye, MessageCircle, BarChart3 } from 'lucide-react'
 
 import { getProjects } from '../../services/projectsService'
 import { getCertificates } from '../../services/certificatesService'
 import { getTechnologies } from '../../services/technologiesService'
 import { getHackathons } from '../../services/hackathonsService'
 import { getResumeUrl, uploadResume, resetToDefaultResume } from '../../services/resumeService'
+import { getAnalytics } from '../../services/analyticsService'
 
 function Dashboard() {
   const { user } = useAuth()
@@ -24,10 +25,12 @@ function Dashboard() {
   const [resumeUrl, setResumeUrl] = useState('')
   const [cvUploading, setCvUploading] = useState(false)
   const [cvMessage, setCvMessage] = useState(null)
+  const [analytics, setAnalytics] = useState(() => getAnalytics())
 
   useEffect(() => {
     loadCounts()
     getResumeUrl().then((url) => setResumeUrl(url))
+    setAnalytics(getAnalytics())
   }, [])
 
   const handleCvUpload = async (e) => {
@@ -159,6 +162,60 @@ function Dashboard() {
                 </button>
               )
             })}
+          </div>
+
+          {/* Recruiter Engagement & Portfolio Analytics Bar */}
+          <div className={`mb-8 backdrop-blur-xl rounded-3xl border p-6 ${
+            isDarkMode ? 'bg-white/5 border-white/10' : 'bg-white/80 border-slate-200'
+          }`}>
+            <div className="flex items-center justify-between mb-5">
+              <div className="flex items-center gap-3">
+                <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-500 to-cyan-500 flex items-center justify-center text-white shadow-lg">
+                  <BarChart3 className="w-5 h-5" />
+                </div>
+                <div>
+                  <h3 className={`text-lg font-bold ${isDarkMode ? 'text-white' : 'text-gray-900'}`}>
+                    Recruiter Engagement & Traffic Pulse
+                  </h3>
+                  <p className={`text-xs ${isDarkMode ? 'text-gray-400' : 'text-gray-500'}`}>
+                    Live portfolio interactions across your main sections
+                  </p>
+                </div>
+              </div>
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
+                <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping" />
+                Active Tracking
+              </span>
+            </div>
+
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+              {[
+                { label: 'Portfolio Visits', value: analytics.pageViews, icon: Eye, color: 'text-violet-400' },
+                { label: 'CV / Resume Opens', value: analytics.cvOpens, icon: FileText, color: 'text-pink-400' },
+                { label: 'Hackathon Cert Views', value: analytics.hackathonCertViews, icon: Trophy, color: 'text-amber-400' },
+                { label: 'WhatsApp / Contact Clicks', value: analytics.whatsappClicks, icon: MessageCircle, color: 'text-emerald-400' },
+              ].map((item) => {
+                const Icon = item.icon
+                return (
+                  <div
+                    key={item.label}
+                    className={`p-4 rounded-2xl border ${
+                      isDarkMode ? 'bg-white/[0.03] border-white/10' : 'bg-slate-50/80 border-slate-200'
+                    }`}
+                  >
+                    <div className="flex items-center justify-between mb-1">
+                      <span className={`text-xs font-medium ${isDarkMode ? 'text-gray-400' : 'text-gray-600'}`}>
+                        {item.label}
+                      </span>
+                      <Icon className={`w-4 h-4 ${item.color}`} />
+                    </div>
+                    <div className={`text-2xl font-bold font-head ${isDarkMode ? 'text-white' : 'text-gray-900'}`}>
+                      {item.value}
+                    </div>
+                  </div>
+                )
+              })}
+            </div>
           </div>
 
           {/* User Information, Resume / CV Manager & Quick Navigation */}

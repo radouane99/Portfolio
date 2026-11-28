@@ -18,6 +18,7 @@ import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useTheme } from '../contexts/ThemeContext';
 import { getHackathons } from '../services/hackathonsService';
+import { trackEvent } from '../services/analyticsService';
 import SpotlightCard from './SpotlightCard';
 
 export default function Hackathons() {
@@ -237,7 +238,10 @@ export default function Hackathons() {
                     <div className={`pt-4 border-t flex flex-wrap gap-2.5 ${dark ? 'border-white/10' : 'border-violet-100'}`}>
                       <button
                         type="button"
-                        onClick={() => setSelectedCertHackathon(hack)}
+                        onClick={() => {
+                          trackEvent('hackathonCertViews');
+                          setSelectedCertHackathon(hack);
+                        }}
                         className="cursor-target flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-white bg-gradient-to-r from-violet-500 to-pink-500 hover:shadow-lg hover:shadow-violet-500/25 transition-all duration-300 hover:scale-[1.02]"
                       >
                         <Award className="w-4 h-4" />

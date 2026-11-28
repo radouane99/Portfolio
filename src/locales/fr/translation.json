@@ -88,12 +88,12 @@
     "no_projects": "Aucun projet pour le moment. Ajoutez-les depuis votre tableau de bord !",
     "loading": "Chargement des projets...",
     "view_code": "Voir le code",
-    "fb_p1_title": "Plateforme E-commerce Moderne",
-    "fb_p1_desc": "Une expérience d'achat en ligne complète avec paiements sécurisés et inventaire en temps réel.",
-    "fb_p2_title": "Générateur de Portfolio IA",
-    "fb_p2_desc": "Plateforme SaaS intelligente qui génère des portfolios professionnels à l'aide de modèles de conception basés sur l'IA.",
-    "fb_p3_title": "Tableau de Bord Analytique en Temps Réel",
-    "fb_p3_desc": "Tableau de bord de visualisation de données avancé traitant des millions d'événements en temps réel."
+    "fb_p1_title": "ENS Fès — Plateforme de Digitalisation Académique",
+    "fb_p1_desc": "Plateforme web Full-Stack pour la digitalisation des tâches académiques et la gestion du parc informatique à l'École Normale Supérieure.",
+    "fb_p2_title": "Gemma AI — Assistant Intelligent Open-Weight",
+    "fb_p2_desc": "Solution d'IA lauréate du 1er Prix au Build with Gemma Hackathon, propulsée par les modèles légers open-weight Google Gemma.",
+    "fb_p3_title": "Moteur d'Automatisation QA & Selenium",
+    "fb_p3_desc": "Suite d'automatisation Python & Selenium conçue pour réduire les erreurs humaines, exécuter des tests E2E ISTQB® et analyser les performances."
   },
   "chatbot": {
     "greeting": "Bonjour ! 👋 Je suis votre guide pour le portfolio de Radouane. Je peux vous parler de ses compétences, de ses projets, de ses hackathons, de son expérience et plus encore. Que souhaitez-vous savoir ?",

@@ -7,6 +7,7 @@ import { useTheme } from '../contexts/ThemeContext';
 import profileImage from '../assets/img/Radouane.jpg';
 import defaultResumePDF from '../assets/img/Radouane-ELASRI_CV.pdf';
 import { getResumeUrl } from '../services/resumeService';
+import { trackEvent } from '../services/analyticsService';
 
 // ── Typing effect hook ──────────────────────────────────────────────
 function useTypingEffect(texts, speed = 80, pause = 2000) {
@@ -319,6 +320,7 @@ export default function Home() {
                 href={resumePDF}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() => trackEvent('cvOpens')}
                 className={`btn-magnetic cursor-target px-7 py-3.5 rounded-full font-semibold text-sm border-2 transition-all duration-300 ${
                   dark
                     ? 'border-violet-500/50 text-violet-300 hover:bg-violet-500/10 hover:border-violet-400'
@@ -342,7 +344,10 @@ export default function Home() {
               </a>
               <button
                 type="button"
-                onClick={() => setShowCvPreview(true)}
+                onClick={() => {
+                  trackEvent('cvOpens');
+                  setShowCvPreview(true);
+                }}
                 title="Quick Preview CV"
                 aria-label="Quick Preview CV"
                 className={`btn-magnetic cursor-target p-3.5 rounded-full border-2 transition-all duration-300 ${
