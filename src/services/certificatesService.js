@@ -1,6 +1,39 @@
 import { supabase } from '../lib/supabase'
 import { uploadImage, deleteImage, getImageUrl, STORAGE_BUCKETS } from '../lib/storage'
 
+const LOCAL_CERTS_KEY = 'portfolio_certificates_hybrid_v1'
+
+const DEFAULT_CERTIFICATES = [
+  {
+    id: 'fallback-cert-1',
+    title: 'ISTQB® Certified Tester Foundation Level (CTFL)',
+    image_url: null,
+    show_url: 'https://www.gasq.org',
+    created_at: '2024-06-15T10:00:00Z',
+  },
+]
+
+function getLocalCertificates() {
+  try {
+    const raw = localStorage.getItem(LOCAL_CERTS_KEY)
+    if (raw) {
+      const parsed = JSON.parse(raw)
+      if (Array.isArray(parsed) && parsed.length > 0) return parsed
+    }
+  } catch (e) {
+    // ignore
+  }
+  return DEFAULT_CERTIFICATES
+}
+
+function saveLocalCertificates(list) {
+  try {
+    localStorage.setItem(LOCAL_CERTS_KEY, JSON.stringify(list))
+  } catch (e) {
+    // ignore
+  }
+}
+
 /**
  * Get all certificates
  * @returns {Promise<{data: Array, error: Error|null}>}
@@ -15,26 +48,23 @@ export async function getCertificates() {
     if (error) throw error
 
     // Add image URLs to each certificate
-    const certificatesWithUrls = data.map((certificate) => ({
+    const certificatesWithUrls = (data || []).map((certificate) => ({
       ...certificate,
-      image_url: certificate.image_path
+      image_url: certificate.image_url || (certificate.image_path
         ? getImageUrl(STORAGE_BUCKETS.CERTIFICATES, certificate.image_path)
-        : null,
+        : null),
     }))
 
-    return { data: certificatesWithUrls, error: null }
+    if (certificatesWithUrls.length > 0) {
+      saveLocalCertificates(certificatesWithUrls)
+      return { data: certificatesWithUrls, error: null }
+    }
+
+    return { data: getLocalCertificates(), error: null }
   } catch (error) {
     console.error('Error fetching certificates:', error)
     return {
-      data: [
-        {
-          id: 'fallback-cert-1',
-          title: 'ISTQB® Certified Tester Foundation Level (CTFL)',
-          image_url: null,
-          show_url: 'https://www.gasq.org',
-          created_at: '2024-06-15T10:00:00Z',
-        },
-      ],
+      data: getLocalCertificates(),
       error: null,
     }
   }

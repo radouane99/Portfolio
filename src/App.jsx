@@ -15,6 +15,7 @@ import Technologies from './pages/dashboard/Technologies.jsx'
 import Hackathons from './pages/dashboard/Hackathons.jsx'
 import ProtectedRoute from './components/dashboard/ProtectedRoute.jsx'
 import ProjectDetails from './pages/ProjectDetails.jsx'
+import NotFound from './pages/NotFound.jsx'
 
 function App() {
   return (
@@ -39,6 +40,7 @@ function App() {
             <Route path="technologies" element={<Technologies />} />
             <Route path="hackathons" element={<Hackathons />} />
           </Route>
+          <Route path="*" element={<NotFound />} />
         </Routes>
       </ThemeProvider>
     </AuthProvider>

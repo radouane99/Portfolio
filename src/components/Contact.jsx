@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Mail, Phone, MapPin, Send, MessageCircle, User, ArrowRight, Heart, Code, Coffee, Github, Linkedin, Twitter, Instagram } from 'lucide-react';
+import { Mail, Phone, MapPin, Send, MessageCircle, User, ArrowRight, Heart, Code, Coffee, Github, Linkedin, Twitter, Instagram, UserPlus } from 'lucide-react';
 import { SiWhatsapp } from 'react-icons/si';
 import logoLight from "../assets/img/1.png";
 import logoDark from "../assets/img/2.png";
@@ -62,6 +62,34 @@ const Contact = () => {
       ...formData,
       [e.target.name]: e.target.value
     });
+  };
+
+  // Generate & Download Digital Business Card (vCard .vcf)
+  const handleDownloadVCard = () => {
+    const vcard = [
+      'BEGIN:VCARD',
+      'VERSION:3.0',
+      'N:EL-ASRI;Radouane;;;',
+      'FN:Radouane EL-ASRI',
+      'TITLE:Full-Stack Software Engineer, AI Developer & ISTQB Certified Tester',
+      'ORG:ENS Fès / UPF',
+      'TEL;TYPE=CELL,VOICE:+212609365349',
+      'EMAIL;TYPE=PREF,INTERNET:radouane.elasri@usmba.ac.ma',
+      'URL:https://radouane.elasri.cloud',
+      'ADR;TYPE=WORK:;;Fez;Fès-Meknès;;Morocco',
+      'NOTE:Full-Stack Engineer (React, Node.js, Spring Boot, Python, Supabase), 3x Hackathon Laureate (NASA Space Apps, Build with Gemma, Rally IA) & ISTQB Certified.',
+      'END:VCARD',
+    ].join('\r\n');
+
+    const blob = new Blob([vcard], { type: 'text/vcard;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.setAttribute('download', 'Radouane_EL-ASRI.vcf');
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    URL.revokeObjectURL(url);
   };
 
   const contactInfo = [
@@ -211,9 +239,21 @@ const Contact = () => {
                     {t('contact.available_projects')}
                   </span>
                 </div>
-                <p className={`text-sm ${drakeMode ? 'text-emerald-300' : 'text-emerald-600'}`}>
+                <p className={`text-sm mb-4 ${drakeMode ? 'text-emerald-300' : 'text-emerald-600'}`}>
                   {t('contact.currently_accepting')}
                 </p>
+                <button
+                  type="button"
+                  onClick={handleDownloadVCard}
+                  className={`cursor-target w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold border transition-all duration-300 hover:scale-[1.02] ${
+                    drakeMode
+                      ? 'bg-white/10 hover:bg-white/15 border-emerald-400/30 text-white'
+                      : 'bg-white hover:bg-emerald-100/60 border-emerald-300 text-emerald-800 shadow-xs'
+                  }`}
+                >
+                  <UserPlus className="w-4 h-4 text-emerald-400" />
+                  <span>Save Contact to Phone / Outlook (vCard .vcf)</span>
+                </button>
               </div>
             </div>
 

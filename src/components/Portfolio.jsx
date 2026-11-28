@@ -14,6 +14,7 @@ import Contact from './Contact.jsx'
 import Preloader from './Preloader.jsx'
 import ChatBot from './ChatBot.jsx'
 import InteractiveBackground from './InteractiveBackground.jsx'
+import ScrollSpyDots from './ScrollSpyDots.jsx'
 import TargetCursor from '../hooks/TargetCursor'
 import { useTheme } from '../contexts/ThemeContext'
 
@@ -99,6 +100,9 @@ function Portfolio() {
 
       {/* Custom cursor */}
       <TargetCursor spinDuration={2} hideDefaultCursor={true} />
+
+      {/* Right-Side Scroll-Spy Section Dots */}
+      <ScrollSpyDots />
 
       <Navbar />
 
