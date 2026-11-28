@@ -83,6 +83,20 @@ export default function CommandPalette({ isOpen, onClose }) {
       action: () => jumpTo('skills'),
     },
     {
+      id: 'services',
+      label: 'Solutions, Services & Engineering Workflow',
+      category: 'Navigation',
+      icon: Code2,
+      action: () => jumpTo('services'),
+    },
+    {
+      id: 'insights',
+      label: 'Technical Write-Ups, Case Studies & Testimonials',
+      category: 'Navigation',
+      icon: Award,
+      action: () => jumpTo('insights'),
+    },
+    {
       id: 'certificates',
       label: 'Open All Official Certificates & Diplomas',
       category: 'Credentials',

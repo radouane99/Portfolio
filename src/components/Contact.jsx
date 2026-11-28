@@ -77,6 +77,12 @@ const Contact = () => {
       link: "tel:+212609365349"
     },
     {
+      icon: <MessageCircle className="w-5 h-5" />,
+      label: "WhatsApp Direct",
+      value: "+212 609-365349 (Instant Chat)",
+      link: "https://wa.me/212609365349?text=Bonjour%20Radouane,%20j'ai%20visit%C3%A9%20votre%20portfolio%20et%20je%20souhaite%20discuter%20d'une%20opportunit%C3%A9."
+    },
+    {
       icon: <MapPin className="w-5 h-5" />,
       label: t('contact.location_label', { defaultValue: 'Location' }),
       value: t('contact.location_val', { defaultValue: 'Fez, Morocco' }),
@@ -155,6 +161,8 @@ const Contact = () => {
                   <a
                     key={index}
                     href={item.link}
+                    target={item.link.startsWith('http') ? '_blank' : undefined}
+                    rel={item.link.startsWith('http') ? 'noopener noreferrer' : undefined}
                     className={`cursor-target group flex items-center gap-4 p-4 rounded-2xl border transition-all duration-300 transform hover:-translate-y-1 card-hover ${drakeMode
                       ? 'bg-white/4 border-white/8 card-hover-dark'
                       : 'bg-white border-violet-100 card-hover-light'

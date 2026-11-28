@@ -4,9 +4,11 @@ import Navbar from './Navbar.jsx'
 import Home from './Home.jsx'
 import About from './About.jsx'
 import EngineeringBento from './EngineeringBento.jsx'
+import ServicesWorkflow from './ServicesWorkflow.jsx'
 import TechSkills from './TechSkills.jsx'
 import MySkills from './MySkills.jsx'
 import Hackathons from './Hackathons.jsx'
+import InsightsTestimonials from './InsightsTestimonials.jsx'
 import Contact from './Contact.jsx'
 import Preloader from './Preloader.jsx'
 import ChatBot from './ChatBot.jsx'
@@ -109,6 +111,9 @@ function Portfolio() {
         <section id="engineering">
           <EngineeringBento />
         </section>
+        <section id="services">
+          <ServicesWorkflow />
+        </section>
         <section id="skills">
           <TechSkills />
         </section>
@@ -117,6 +122,9 @@ function Portfolio() {
         </section>
         <section id="hackathons">
           <Hackathons />
+        </section>
+        <section id="insights">
+          <InsightsTestimonials />
         </section>
         <section id="contact" className="min-h-screen">
           <Contact />

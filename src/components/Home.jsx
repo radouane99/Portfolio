@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from 'react';
-import { motion } from 'framer-motion';
-import { Trophy, Sparkles, Terminal } from 'lucide-react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { Trophy, Sparkles, Terminal, Eye, X, ExternalLink, Download } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { useTheme } from '../contexts/ThemeContext';
 import profileImage from '../assets/img/Radouane.jpg';
@@ -109,6 +109,7 @@ export default function Home() {
   const avatarCardRef = useRef(null);
   const [avatarTilt, setAvatarTilt] = useState({ rotateX: 0, rotateY: 0 });
   const [resumePDF, setResumePDF] = useState(defaultResumePDF);
+  const [showCvPreview, setShowCvPreview] = useState(false);
 
   useEffect(() => {
     getResumeUrl().then((url) => {
@@ -334,10 +335,23 @@ export default function Home() {
                   <path
                     strokeLinecap="round"
                     strokeLinejoin="round"
-                    d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"
+                    d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"
                   />
                 </svg>
               </a>
+              <button
+                type="button"
+                onClick={() => setShowCvPreview(true)}
+                title="Quick Preview CV"
+                aria-label="Quick Preview CV"
+                className={`btn-magnetic cursor-target p-3.5 rounded-full border-2 transition-all duration-300 ${
+                  dark
+                    ? 'border-white/15 bg-white/5 text-gray-300 hover:text-white hover:border-violet-400'
+                    : 'border-violet-200 bg-white text-violet-700 hover:bg-violet-50 hover:border-violet-400 shadow-sm'
+                }`}
+              >
+                <Eye className="w-4 h-4" />
+              </button>
             </motion.div>
 
             {/* Animated Stats */}
@@ -552,6 +566,82 @@ export default function Home() {
           />
         </motion.div>
       </div>
+
+      {/* Interactive CV Preview Modal */}
+      <AnimatePresence>
+        {showCvPreview && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 z-[9999] flex items-center justify-center p-4 bg-black/80 backdrop-blur-md"
+            onClick={() => setShowCvPreview(false)}
+          >
+            <motion.div
+              initial={{ scale: 0.92, opacity: 0, y: 20 }}
+              animate={{ scale: 1, opacity: 1, y: 0 }}
+              exit={{ scale: 0.92, opacity: 0, y: 20 }}
+              onClick={(e) => e.stopPropagation()}
+              className={`relative w-full max-w-4xl h-[85vh] rounded-3xl border p-4 sm:p-6 shadow-2xl flex flex-col ${
+                dark
+                  ? 'bg-[#0d0d1a] border-violet-500/30 text-white'
+                  : 'bg-white border-violet-200 text-gray-900'
+              }`}
+            >
+              <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-white/10">
+                <div>
+                  <h3 className="text-lg sm:text-xl font-bold font-head">
+                    Radouane EL-ASRI — Curriculum Vitae
+                  </h3>
+                  <p className="text-xs text-violet-400 font-mono">
+                    Full-Stack Engineer • AI & LLMs • ISTQB® Certified Tester
+                  </p>
+                </div>
+                <div className="flex items-center gap-2">
+                  <a
+                    href={resumePDF}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold bg-gradient-to-r from-violet-600 to-pink-500 text-white hover:shadow-lg"
+                  >
+                    <ExternalLink className="w-3.5 h-3.5" />
+                    Open in New Tab
+                  </a>
+                  <a
+                    href={resumePDF}
+                    download="Radouane-ELASRI_CV.pdf"
+                    className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold border ${
+                      dark
+                        ? 'bg-white/5 border-white/15 text-gray-200 hover:bg-white/10'
+                        : 'bg-violet-50 border-violet-200 text-violet-700 hover:bg-violet-100'
+                    }`}
+                  >
+                    <Download className="w-3.5 h-3.5" />
+                    Download
+                  </a>
+                  <button
+                    type="button"
+                    onClick={() => setShowCvPreview(false)}
+                    className={`p-2 rounded-xl ${
+                      dark ? 'bg-white/10 hover:bg-white/20 text-white' : 'bg-gray-100 hover:bg-gray-200 text-gray-700'
+                    }`}
+                  >
+                    <X className="w-4 h-4" />
+                  </button>
+                </div>
+              </div>
+
+              <div className="flex-1 mt-4 rounded-2xl overflow-hidden border border-white/10 bg-black/20">
+                <iframe
+                  src={resumePDF}
+                  title="Radouane EL-ASRI Resume Preview"
+                  className="w-full h-full border-0"
+                />
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 }
