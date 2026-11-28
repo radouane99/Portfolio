@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react'
 import { useNavigate, Link } from 'react-router-dom'
 import { useAuth } from '../../contexts/AuthContext'
 import { useTheme } from '../../contexts/ThemeContext'
+import BrandLogo from '../../components/BrandLogo'
 import { Mail, Lock, LogIn, ArrowLeft, Eye, EyeOff, Sun, Moon, ShieldCheck } from 'lucide-react'
 
 function Login() {
@@ -106,24 +107,8 @@ function Login() {
       <div className="max-w-md w-full mx-auto relative z-10">
         {/* Brand Header */}
         <div className="text-center mb-8">
-          <Link to="/" className="inline-flex items-center justify-center gap-2.5 mb-6 group">
-            <div
-              className={`flex items-center justify-center w-12 h-12 rounded-2xl border-2 shadow-lg transition-transform duration-300 group-hover:rotate-6 ${
-                darkMode
-                  ? 'bg-violet-500/10 border-violet-500/30 shadow-violet-500/20'
-                  : 'bg-violet-50 border-violet-200 shadow-violet-200/50'
-              }`}
-            >
-              <span className={`font-bold text-2xl ${darkMode ? 'text-violet-400' : 'text-violet-600'}`}>
-                R
-              </span>
-            </div>
-            <div className="flex flex-col leading-tight text-left">
-              <span className={`text-2xl font-black tracking-tighter ${darkMode ? 'text-white' : 'text-gray-900'}`}>
-                EL-ASRI
-              </span>
-              <div className="h-1.5 w-full bg-gradient-to-r from-violet-500 to-pink-500 rounded-full" />
-            </div>
+          <Link to="/" className="inline-flex items-center justify-center mb-6 group">
+            <BrandLogo size="lg" showSubtitle={true} />
           </Link>
 
           <div className="flex items-center justify-center gap-3 mb-3">

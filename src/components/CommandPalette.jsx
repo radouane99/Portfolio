@@ -19,13 +19,21 @@ import {
 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { useTheme } from '../contexts/ThemeContext';
-import resumePDF from '../assets/img/Radouane-ELASRI_CV.pdf';
+import defaultResumePDF from '../assets/img/Radouane-ELASRI_CV.pdf';
+import { getResumeUrl } from '../services/resumeService';
 
 export default function CommandPalette({ isOpen, onClose }) {
   const { isDarkMode: dark, toggleTheme } = useTheme();
   const { t, i18n } = useTranslation();
   const navigate = useNavigate();
   const [query, setQuery] = useState('');
+  const [resumePDF, setResumePDF] = useState(defaultResumePDF);
+
+  useEffect(() => {
+    getResumeUrl().then((url) => {
+      if (url) setResumePDF(url);
+    });
+  }, [isOpen]);
 
   // Global Ctrl+K / Cmd+K shortcut
   useEffect(() => {
@@ -86,15 +94,12 @@ export default function CommandPalette({ isOpen, onClose }) {
     },
     {
       id: 'resume',
-      label: 'Download Resume / CV (PDF)',
+      label: 'Open / Download Resume — CV (PDF)',
       category: 'Actions',
       icon: Download,
       action: () => {
         onClose(false);
-        const a = document.createElement('a');
-        a.href = resumePDF;
-        a.download = 'Radouane-ELASRI_CV.pdf';
-        a.click();
+        window.open(resumePDF, '_blank', 'noopener,noreferrer');
       },
     },
     {

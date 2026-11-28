@@ -2,12 +2,13 @@ import { useState, useEffect } from 'react'
 import { useAuth } from '../../contexts/AuthContext'
 import { useTheme } from '../../contexts/ThemeContext'
 import { useNavigate } from 'react-router-dom'
-import { LayoutDashboard, Award, FolderKanban, Code, Trophy, User, Calendar, Mail } from 'lucide-react'
+import { LayoutDashboard, Award, FolderKanban, Code, Trophy, User, Calendar, Mail, FileText, Upload, ExternalLink, RotateCcw, CheckCircle2 } from 'lucide-react'
 
 import { getProjects } from '../../services/projectsService'
 import { getCertificates } from '../../services/certificatesService'
 import { getTechnologies } from '../../services/technologiesService'
 import { getHackathons } from '../../services/hackathonsService'
+import { getResumeUrl, uploadResume, resetToDefaultResume } from '../../services/resumeService'
 
 function Dashboard() {
   const { user } = useAuth()
@@ -19,9 +20,38 @@ function Dashboard() {
   const [hackathonsCount, setHackathonsCount] = useState(0)
   const [loading, setLoading] = useState(true)
 
+  // Resume / CV Manager state
+  const [resumeUrl, setResumeUrl] = useState('')
+  const [cvUploading, setCvUploading] = useState(false)
+  const [cvMessage, setCvMessage] = useState(null)
+
   useEffect(() => {
     loadCounts()
+    getResumeUrl().then((url) => setResumeUrl(url))
   }, [])
+
+  const handleCvUpload = async (e) => {
+    const file = e.target.files?.[0]
+    if (!file) return
+    setCvUploading(true)
+    setCvMessage(null)
+
+    const { url, error } = await uploadResume(file)
+    if (error) {
+      setCvMessage({ type: 'error', text: error.message || 'Failed to upload CV' })
+    } else if (url) {
+      setResumeUrl(url)
+      setCvMessage({ type: 'success', text: 'New CV uploaded and active on your portfolio!' })
+    }
+    setCvUploading(false)
+    e.target.value = ''
+  }
+
+  const handleResetCv = () => {
+    const defaultUrl = resetToDefaultResume()
+    setResumeUrl(defaultUrl)
+    setCvMessage({ type: 'success', text: 'Reverted to default bundled CV.' })
+  }
 
   const loadCounts = async () => {
     setLoading(true)
@@ -131,8 +161,8 @@ function Dashboard() {
             })}
           </div>
 
-          {/* User Information Card */}
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          {/* User Information, Resume / CV Manager & Quick Navigation */}
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
             <div className={`backdrop-blur-xl rounded-3xl border p-6 ${isDarkMode ? 'bg-white/5 border-white/10' : 'bg-white/80 border-slate-200'
               }`}>
               <div className="flex items-center gap-3 mb-6">
@@ -148,7 +178,7 @@ function Dashboard() {
                   <Mail className={`w-5 h-5 ${isDarkMode ? 'text-cyan-400' : 'text-violet-600'}`} />
                   <div>
                     <p className={`text-sm ${isDarkMode ? 'text-cyan-400' : 'text-violet-600'}`}>Email</p>
-                    <p className={`font-medium ${isDarkMode ? 'text-white' : 'text-gray-900'}`}>
+                    <p className={`font-medium break-all ${isDarkMode ? 'text-white' : 'text-gray-900'}`}>
                       {user?.email || 'N/A'}
                     </p>
                   </div>
@@ -170,6 +200,99 @@ function Dashboard() {
                     </p>
                   </div>
                 </div>
+              </div>
+            </div>
+
+            {/* Resume / CV Manager Card */}
+            <div className={`backdrop-blur-xl rounded-3xl border p-6 flex flex-col justify-between ${isDarkMode ? 'bg-white/5 border-white/10' : 'bg-white/80 border-slate-200'
+              }`}>
+              <div>
+                <div className="flex items-center gap-3 mb-4">
+                  <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-amber-500 to-pink-500 flex items-center justify-center shadow-lg shadow-pink-500/20">
+                    <FileText className="w-6 h-6 text-white" />
+                  </div>
+                  <div>
+                    <h3 className={`text-xl font-bold ${isDarkMode ? 'text-white' : 'text-gray-900'}`}>
+                      Resume / CV
+                    </h3>
+                    <p className={`text-xs ${isDarkMode ? 'text-gray-400' : 'text-gray-500'}`}>
+                      Update your downloadable PDF resume
+                    </p>
+                  </div>
+                </div>
+
+                {cvMessage && (
+                  <div className={`mb-4 p-3 rounded-xl text-xs font-medium flex items-center gap-2 border ${
+                    cvMessage.type === 'success'
+                      ? isDarkMode
+                        ? 'bg-emerald-500/15 border-emerald-500/30 text-emerald-300'
+                        : 'bg-emerald-50 border-emerald-200 text-emerald-700'
+                      : isDarkMode
+                        ? 'bg-red-500/15 border-red-500/30 text-red-300'
+                        : 'bg-red-50 border-red-200 text-red-700'
+                  }`}>
+                    {cvMessage.type === 'success' && <CheckCircle2 className="w-4 h-4 shrink-0" />}
+                    <span>{cvMessage.text}</span>
+                  </div>
+                )}
+
+                <label className={`cursor-target flex flex-col items-center justify-center w-full h-32 border-2 border-dashed rounded-2xl transition-all cursor-pointer mb-4 ${
+                  isDarkMode
+                    ? 'border-violet-500/40 bg-violet-500/5 hover:bg-violet-500/15 text-violet-300'
+                    : 'border-violet-300 bg-violet-50/60 hover:bg-violet-100/70 text-violet-700'
+                }`}>
+                  {cvUploading ? (
+                    <div className="flex flex-col items-center gap-2">
+                      <div className="w-6 h-6 border-2 border-violet-500 border-t-transparent rounded-full animate-spin" />
+                      <span className="text-xs font-semibold">Uploading PDF...</span>
+                    </div>
+                  ) : (
+                    <div className="flex flex-col items-center text-center px-4">
+                      <Upload className="w-7 h-7 mb-1.5" />
+                      <span className="text-sm font-bold">Upload New CV (PDF)</span>
+                      <span className={`text-[11px] mt-0.5 ${isDarkMode ? 'text-gray-400' : 'text-gray-500'}`}>
+                        Click to select your new .pdf file
+                      </span>
+                    </div>
+                  )}
+                  <input
+                    type="file"
+                    accept="application/pdf,.pdf"
+                    onChange={handleCvUpload}
+                    disabled={cvUploading}
+                    className="hidden"
+                  />
+                </label>
+              </div>
+
+              <div className="flex gap-2.5">
+                {resumeUrl && (
+                  <a
+                    href={resumeUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={`cursor-target flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold border transition-all ${
+                      isDarkMode
+                        ? 'bg-white/5 hover:bg-white/10 border-white/10 text-white'
+                        : 'bg-white hover:bg-violet-50 border-slate-200 text-gray-800'
+                    }`}
+                  >
+                    <ExternalLink className="w-3.5 h-3.5 text-violet-500" />
+                    Preview Current CV
+                  </a>
+                )}
+                <button
+                  type="button"
+                  onClick={handleResetCv}
+                  title="Reset to default CV"
+                  className={`cursor-target px-3 py-2.5 rounded-xl text-xs font-semibold border transition-all ${
+                    isDarkMode
+                      ? 'bg-white/5 hover:bg-white/10 border-white/10 text-gray-300'
+                      : 'bg-gray-100 hover:bg-gray-200 border-slate-200 text-gray-600'
+                  }`}
+                >
+                  <RotateCcw className="w-3.5 h-3.5" />
+                </button>
               </div>
             </div>
 

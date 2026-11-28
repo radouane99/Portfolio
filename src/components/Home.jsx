@@ -4,7 +4,8 @@ import { Trophy, Sparkles, Terminal } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { useTheme } from '../contexts/ThemeContext';
 import profileImage from '../assets/img/Radouane.jpg';
-import resumePDF from '../assets/img/Radouane-ELASRI_CV.pdf';
+import defaultResumePDF from '../assets/img/Radouane-ELASRI_CV.pdf';
+import { getResumeUrl } from '../services/resumeService';
 
 // ── Typing effect hook ──────────────────────────────────────────────
 function useTypingEffect(texts, speed = 80, pause = 2000) {
@@ -107,6 +108,18 @@ export default function Home() {
   const { t } = useTranslation();
   const avatarCardRef = useRef(null);
   const [avatarTilt, setAvatarTilt] = useState({ rotateX: 0, rotateY: 0 });
+  const [resumePDF, setResumePDF] = useState(defaultResumePDF);
+
+  useEffect(() => {
+    getResumeUrl().then((url) => {
+      if (url) setResumePDF(url);
+    });
+    const onUpdate = (e) => {
+      if (e.detail) setResumePDF(e.detail);
+    };
+    window.addEventListener('resume-updated', onUpdate);
+    return () => window.removeEventListener('resume-updated', onUpdate);
+  }, []);
 
   const roles = [
     t('home.role_dev'),
@@ -302,7 +315,8 @@ export default function Home() {
               </a>
               <a
                 href={resumePDF}
-                download="Radouane-ELASRI_CV.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
                 className={`btn-magnetic cursor-target px-7 py-3.5 rounded-full font-semibold text-sm border-2 transition-all duration-300 ${
                   dark
                     ? 'border-violet-500/50 text-violet-300 hover:bg-violet-500/10 hover:border-violet-400'

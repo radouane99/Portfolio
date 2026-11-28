@@ -1,118 +1,263 @@
-import { Mail, Phone, MapPin, Github, Linkedin, Lock } from 'lucide-react';
+import { useState, useEffect } from 'react';
+import {
+  Mail,
+  Phone,
+  MapPin,
+  Github,
+  Linkedin,
+  Lock,
+  Copy,
+  Check,
+  ArrowUpRight,
+  FileText,
+  Trophy,
+  Award,
+  Sparkles,
+} from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useTheme } from '../contexts/ThemeContext';
-import logoLight from "../assets/img/1.png";
-import logoDark from "../assets/img/2.png";
+import BrandLogo from './BrandLogo';
+import defaultResumePDF from '../assets/img/Radouane-ELASRI_CV.pdf';
+import { getResumeUrl } from '../services/resumeService';
 
 const Footer = () => {
-  const { isDarkMode: drakeMode } = useTheme();
-  const { t } = useTranslation();
+  const { isDarkMode: dark } = useTheme();
+  const { t, i18n } = useTranslation();
+  const isFr = i18n.language?.startsWith('fr');
+  const [copied, setCopied] = useState(false);
+  const [resumePDF, setResumePDF] = useState(defaultResumePDF);
+
+  useEffect(() => {
+    getResumeUrl().then((url) => {
+      if (url) setResumePDF(url);
+    });
+    const onUpdate = (e) => {
+      if (e.detail) setResumePDF(e.detail);
+    };
+    window.addEventListener('resume-updated', onUpdate);
+    return () => window.removeEventListener('resume-updated', onUpdate);
+  }, []);
+
+  const handleCopyEmail = () => {
+    navigator.clipboard?.writeText('radouane.elasri@usmba.ac.ma');
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2200);
+  };
 
   const socialLinks = [
     {
-      icon: <Github className="w-5 h-5" />,
-      name: "GitHub",
-      url: "https://github.com/radouane99",
-      color: "hover:text-gray-400"
+      icon: <Github className="w-4 h-4" />,
+      name: 'GitHub',
+      handle: '@radouane99',
+      url: 'https://github.com/radouane99',
     },
     {
-      icon: <Linkedin className="w-5 h-5" />,
-      name: "LinkedIn",
-      url: "https://linkedin.com/in/radouane-elasri",
-      color: "hover:text-blue-400"
-    }
+      icon: <Linkedin className="w-4 h-4" />,
+      name: 'LinkedIn',
+      handle: 'in/radouane-elasri',
+      url: 'https://linkedin.com/in/radouane-elasri',
+    },
+    {
+      icon: <Mail className="w-4 h-4" />,
+      name: 'Email',
+      handle: 'radouane.elasri',
+      url: 'mailto:radouane.elasri@usmba.ac.ma',
+    },
   ];
 
   const quickLinks = [
-    { name: t('nav.home'), href: "/#home" },
-    { name: t('nav.about'), href: "/#about" },
-    { name: t('nav.skills'), href: "/#skills" },
-    { name: t('nav.projects', { defaultValue: 'Projects' }), href: "/#projects" },
-    { name: t('nav.hackathons', { defaultValue: 'Hackathons' }), href: "/#hackathons" },
-    { name: t('nav.certificates', { defaultValue: 'Certificates' }), href: "/certificates" },
-    { name: t('nav.contact'), href: "/#contact" }
+    { name: t('nav.home'), href: '/#home' },
+    { name: t('nav.about'), href: '/#about' },
+    { name: t('nav.skills'), href: '/#skills' },
+    { name: t('nav.projects', { defaultValue: 'Projects' }), href: '/#projects' },
+    { name: t('nav.hackathons', { defaultValue: 'Hackathons' }), href: '/#hackathons' },
+    { name: t('nav.certificates', { defaultValue: 'Certificates' }), href: '/certificates' },
+    { name: t('nav.contact'), href: '/#contact' },
   ];
 
+  const highlights = [
+    {
+      badge: '🚀 NASA 2026',
+      title: 'Space Apps Challenge',
+      sub: 'Galactic Problem Solver',
+      href: '/#hackathons',
+    },
+    {
+      badge: '🏆 1st Place',
+      title: 'Build with Gemma AI',
+      sub: 'Technopark Casablanca',
+      href: '/#hackathons',
+    },
+    {
+      badge: '🇲🇦 Merzouga',
+      title: 'Rally IA Future Lab',
+      sub: 'AI Made in Morocco',
+      href: '/#hackathons',
+    },
+    {
+      badge: '🛡️ Certified',
+      title: 'ISTQB® Foundation',
+      sub: 'GASQ Software Testing',
+      href: '/certificates',
+    },
+  ];
+
+  const stackPills = ['React 19', 'TypeScript', 'Node.js', 'Supabase', 'Google Gemma AI', 'ISTQB® QA'];
+
   return (
-    <footer className={`relative overflow-hidden font-sans antialiased border-t ${
-      drakeMode ? 'bg-[#08080f] border-white/5' : 'bg-[#f8f7ff] border-violet-100'
-    }`}>
-      {/* Background Decorative Elements */}
-      <div className="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none">
-        <div className={`absolute -top-24 -left-24 w-96 h-96 rounded-full blur-[120px] opacity-20 ${
-          drakeMode ? 'bg-violet-600' : 'bg-violet-400'
-        }`} />
-        <div className={`absolute -bottom-24 -right-24 w-96 h-96 rounded-full blur-[120px] opacity-10 ${
-          drakeMode ? 'bg-cyan-600' : 'bg-cyan-400'
-        }`} />
+    <footer
+      className={`relative overflow-hidden font-sans antialiased border-t ${
+        dark
+          ? 'bg-[#06060c] border-white/10 text-white'
+          : 'bg-[#f4f1ff] border-violet-200/80 text-gray-900'
+      }`}
+    >
+      {/* Top Glowing Accent Line */}
+      <div className="h-[2px] w-full bg-gradient-to-r from-transparent via-violet-500 to-transparent opacity-60" />
+
+      {/* Ambient Background Orbs */}
+      <div className="absolute inset-0 overflow-hidden pointer-events-none">
+        <div
+          className={`absolute -top-32 left-1/4 w-[500px] h-[500px] rounded-full blur-[140px] ${
+            dark ? 'bg-violet-600/12' : 'bg-violet-400/15'
+          }`}
+        />
+        <div
+          className={`absolute -bottom-32 right-1/4 w-[450px] h-[450px] rounded-full blur-[140px] ${
+            dark ? 'bg-pink-600/10' : 'bg-pink-400/12'
+          }`}
+        />
       </div>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-16 relative z-10">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
-          {/* Brand Section */}
-          <div className="md:col-span-2 space-y-6">
-            <a href="#home" className="cursor-target flex items-center gap-2 group">
-              <div className="relative flex items-center">
-                <div className={`mr-2 flex items-center justify-center w-10 h-10 rounded-xl border-2 transition-all duration-500 group-hover:rotate-12 hover:shadow-lg hover:shadow-violet-500/20 ${
-                  drakeMode ? 'bg-violet-500/10 border-violet-500/30' : 'bg-violet-50 border-violet-200'
-                }`}>
-                  <span className={`font-bold text-2xl ${drakeMode ? 'text-violet-400' : 'text-violet-600'}`}>R</span>
-                </div>
-                <div className="flex flex-col leading-tight">
-                  <span className={`text-2xl font-black tracking-tighter transition-colors duration-300 ${
-                    drakeMode ? 'text-white' : 'text-gray-900'
-                  }`}>
-                    EL-ASRI
-                  </span>
-                  <div className="h-1.5 w-0 group-hover:w-full bg-gradient-to-r from-violet-500 to-pink-500 transition-all duration-500 rounded-full" />
-                </div>
-              </div>
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-10 relative z-10">
+        {/* Top Executive CTA Banner Dock */}
+        <div
+          className={`mb-14 p-6 sm:p-8 rounded-3xl border backdrop-blur-xl flex flex-col lg:flex-row items-center justify-between gap-6 ${
+            dark
+              ? 'bg-gradient-to-r from-violet-950/40 via-[#0d0d1a]/90 to-pink-950/30 border-violet-500/25 shadow-2xl shadow-violet-500/10'
+              : 'bg-gradient-to-r from-white via-violet-50/80 to-pink-50/60 border-violet-200 shadow-xl shadow-violet-500/5'
+          }`}
+        >
+          <div className="text-center lg:text-left space-y-2">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/15 text-emerald-500 border border-emerald-500/30">
+              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping" />
+              {isFr
+                ? 'Disponible pour stages PFE, Freelance & Opportunités CDI'
+                : 'Open for Engineering Roles, Freelance & Collaborations'}
+            </div>
+            <h3 className="text-2xl sm:text-3xl font-bold font-head">
+              {isFr ? (
+                <>
+                  Construisons votre prochain{' '}
+                  <span className="grad-text">projet digital</span>
+                </>
+              ) : (
+                <>
+                  Ready to build something{' '}
+                  <span className="grad-text">extraordinary?</span>
+                </>
+              )}
+            </h3>
+          </div>
+
+          <div className="flex flex-wrap items-center justify-center gap-3 shrink-0">
+            <a
+              href="/#contact"
+              className="cursor-target inline-flex items-center gap-2 px-6 py-3 rounded-2xl text-sm font-semibold text-white bg-gradient-to-r from-violet-600 via-purple-500 to-pink-500 hover:shadow-xl hover:shadow-violet-500/25 transition-all duration-300 hover:scale-105"
+            >
+              <Mail className="w-4 h-4" />
+              {t('nav.explore', { defaultValue: 'Contact Me' })}
             </a>
-            <p className={`max-w-md leading-relaxed text-lg ${
-              drakeMode ? 'text-gray-400' : 'text-gray-600'
-            }`}>
+            <a
+              href={resumePDF}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={`cursor-target inline-flex items-center gap-2 px-5 py-3 rounded-2xl text-sm font-semibold border transition-all duration-300 hover:scale-105 ${
+                dark
+                  ? 'bg-white/5 border-white/15 text-gray-200 hover:border-violet-400 hover:text-white'
+                  : 'bg-white border-violet-200 text-violet-700 hover:bg-violet-50 shadow-sm'
+              }`}
+            >
+              <FileText className="w-4 h-4 text-violet-400" />
+              {t('home.resume_button', { defaultValue: 'My Resume' })}
+              <ArrowUpRight className="w-4 h-4" />
+            </a>
+          </div>
+        </div>
+
+        {/* Main 12-Column Footer Architecture */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-violet-500/15">
+          {/* Column 1: Brand Identity, Stack & Socials (4 cols) */}
+          <div className="lg:col-span-4 space-y-5">
+            <a href="/#home" className="cursor-target inline-block">
+              <BrandLogo size="lg" showSubtitle={true} />
+            </a>
+
+            <p className={`text-sm leading-relaxed ${dark ? 'text-gray-400' : 'text-gray-600'}`}>
               {t('footer.about_desc')}
             </p>
-            <div className="flex gap-4">
+
+            {/* Core Stack Signature Pills */}
+            <div className="flex flex-wrap gap-1.5 pt-1">
+              {stackPills.map((tech) => (
+                <span
+                  key={tech}
+                  className={`px-2.5 py-1 rounded-lg text-[11px] font-mono font-semibold border ${
+                    dark
+                      ? 'bg-white/[0.03] border-white/10 text-violet-300'
+                      : 'bg-white border-violet-200/80 text-violet-700 shadow-2xs'
+                  }`}
+                >
+                  {tech}
+                </span>
+              ))}
+            </div>
+
+            {/* Social Dock */}
+            <div className="flex items-center gap-2.5 pt-2">
               {socialLinks.map((social) => (
                 <a
                   key={social.name}
                   href={social.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={`p-3 rounded-2xl transition-all duration-500 transform hover:scale-110 hover:-translate-y-2 border ${
-                    drakeMode
-                      ? 'bg-white/5 border-white/10 text-violet-400 hover:bg-violet-500/20 hover:text-white hover:border-violet-400/50 shadow-[0_4px_20px_rgba(0,0,0,0.3)]'
-                      : 'bg-white border-violet-100 text-violet-600 hover:bg-violet-600 hover:text-white hover:border-violet-500 shadow-lg shadow-violet-500/10'
-                  }`}
+                  target={social.url.startsWith('http') ? '_blank' : undefined}
+                  rel={social.url.startsWith('http') ? 'noopener noreferrer' : undefined}
                   aria-label={social.name}
+                  title={`${social.name} (${social.handle})`}
+                  className={`cursor-target group flex items-center gap-2 px-3.5 py-2.5 rounded-xl border text-xs font-semibold transition-all duration-300 hover:-translate-y-1 ${
+                    dark
+                      ? 'bg-white/[0.04] border-white/10 text-gray-300 hover:bg-violet-500/20 hover:text-white hover:border-violet-400/50'
+                      : 'bg-white border-violet-200/90 text-gray-700 hover:bg-violet-600 hover:text-white hover:border-violet-600 shadow-sm'
+                  }`}
                 >
                   {social.icon}
+                  <span>{social.name}</span>
                 </a>
               ))}
             </div>
           </div>
 
-          {/* Quick Links */}
-          <div className="space-y-6">
-            <h3 className={`text-xl font-bold tracking-tight ${
-              drakeMode ? 'text-white' : 'text-gray-900'
-            }`}>
+          {/* Column 2: Quick Navigation (2 cols) */}
+          <div className="lg:col-span-2 space-y-4">
+            <h4
+              className={`text-xs font-mono font-bold uppercase tracking-widest ${
+                dark ? 'text-violet-400' : 'text-violet-700'
+              }`}
+            >
               {t('footer.links_title')}
-            </h3>
-            <ul className="space-y-4">
+            </h4>
+            <ul className="space-y-2.5">
               {quickLinks.map((link) => (
                 <li key={link.name}>
                   <a
                     href={link.href}
-                    className={`transition-all duration-300 hover:translate-x-2 inline-flex items-center gap-2 group ${
-                      drakeMode ? 'text-gray-400 hover:text-violet-400' : 'text-gray-600 hover:text-violet-600'
+                    className={`cursor-target group inline-flex items-center gap-2 text-sm font-medium transition-all duration-200 hover:translate-x-1 ${
+                      dark
+                        ? 'text-gray-400 hover:text-white'
+                        : 'text-gray-600 hover:text-violet-700'
                     }`}
                   >
-                    <span className={`w-1.5 h-1.5 rounded-full transition-all duration-300 group-hover:w-3 ${
-                      drakeMode ? 'bg-violet-500' : 'bg-violet-600'
-                    }`} />
+                    <span className="w-1.5 h-1.5 rounded-full bg-violet-500/60 group-hover:bg-pink-500 group-hover:scale-125 transition-all" />
                     {link.name}
                   </a>
                 </li>
@@ -120,71 +265,189 @@ const Footer = () => {
             </ul>
           </div>
 
-          {/* Contact Info */}
-          <div className="space-y-6">
-            <h3 className={`text-xl font-bold tracking-tight ${
-              drakeMode ? 'text-white' : 'text-gray-900'
-            }`}>
+          {/* Column 3: Hackathons & Credentials Highlights (3 cols) */}
+          <div className="lg:col-span-3 space-y-4">
+            <h4
+              className={`text-xs font-mono font-bold uppercase tracking-widest flex items-center gap-1.5 ${
+                dark ? 'text-violet-400' : 'text-violet-700'
+              }`}
+            >
+              <Trophy className="w-3.5 h-3.5 text-amber-400" />
+              {isFr ? 'Distinctions & Prix' : 'Awards & Credentials'}
+            </h4>
+            <div className="space-y-2.5">
+              {highlights.map((item, idx) => (
+                <a
+                  key={idx}
+                  href={item.href}
+                  className={`cursor-target group block p-2.5 rounded-xl border transition-all duration-300 hover:-translate-y-0.5 ${
+                    dark
+                      ? 'bg-white/[0.03] border-white/8 hover:border-violet-500/40 hover:bg-white/[0.06]'
+                      : 'bg-white/90 border-violet-100 hover:border-violet-300 shadow-2xs'
+                  }`}
+                >
+                  <div className="flex items-center justify-between">
+                    <span className="text-xs font-bold">{item.title}</span>
+                    <span
+                      className={`text-[10px] font-mono px-2 py-0.5 rounded-md font-semibold ${
+                        dark
+                          ? 'bg-violet-500/15 text-violet-300'
+                          : 'bg-violet-100 text-violet-700'
+                      }`}
+                    >
+                      {item.badge}
+                    </span>
+                  </div>
+                  <p className={`text-[11px] mt-0.5 ${dark ? 'text-gray-400' : 'text-gray-500'}`}>
+                    {item.sub}
+                  </p>
+                </a>
+              ))}
+            </div>
+          </div>
+
+          {/* Column 4: Direct Contact Card with Copy Email (3 cols) */}
+          <div className="lg:col-span-3 space-y-4">
+            <h4
+              className={`text-xs font-mono font-bold uppercase tracking-widest ${
+                dark ? 'text-violet-400' : 'text-violet-700'
+              }`}
+            >
               {t('footer.talk_title')}
-            </h3>
-            <div className="space-y-4">
-              <a
-                href="mailto:radouane.elasri@usmba.ac.ma"
-                className={`flex items-center gap-4 transition-all duration-300 hover:translate-x-2 group ${
-                  drakeMode ? 'text-gray-400 hover:text-violet-400' : 'text-gray-600 hover:text-violet-600'
-                }`}
-              >
-                <div className={`p-2 rounded-lg ${drakeMode ? 'bg-white/5' : 'bg-violet-50'}`}>
-                  <Mail className="w-4 h-4" />
+            </h4>
+
+            <div
+              className={`p-4 rounded-2xl border space-y-3.5 ${
+                dark
+                  ? 'bg-white/[0.03] border-white/10'
+                  : 'bg-white border-violet-200/80 shadow-sm'
+              }`}
+            >
+              {/* Email with Copy Action */}
+              <div className="space-y-1.5">
+                <div className="flex items-center justify-between">
+                  <span className={`text-[11px] font-semibold uppercase tracking-wider ${dark ? 'text-gray-400' : 'text-gray-500'}`}>
+                    Email
+                  </span>
+                  <button
+                    type="button"
+                    onClick={handleCopyEmail}
+                    className={`cursor-target inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-semibold transition-all ${
+                      copied
+                        ? 'bg-emerald-500/20 text-emerald-400'
+                        : dark
+                          ? 'bg-violet-500/15 text-violet-300 hover:bg-violet-500/30'
+                          : 'bg-violet-100 text-violet-700 hover:bg-violet-200'
+                    }`}
+                  >
+                    {copied ? (
+                      <>
+                        <Check className="w-3 h-3" />
+                        {isFr ? 'Copié' : 'Copied'}
+                      </>
+                    ) : (
+                      <>
+                        <Copy className="w-3 h-3" />
+                        {isFr ? 'Copier' : 'Copy'}
+                      </>
+                    )}
+                  </button>
                 </div>
-                <span className="text-sm sm:text-base break-all">radouane.elasri@usmba.ac.ma</span>
-              </a>
+                <a
+                  href="mailto:radouane.elasri@usmba.ac.ma"
+                  className={`block text-xs font-mono font-semibold truncate transition-colors ${
+                    dark ? 'text-gray-200 hover:text-violet-300' : 'text-gray-800 hover:text-violet-700'
+                  }`}
+                  title="radouane.elasri@usmba.ac.ma"
+                >
+                  radouane.elasri@usmba.ac.ma
+                </a>
+              </div>
+
+              <div className={`h-px w-full ${dark ? 'bg-white/8' : 'bg-violet-100'}`} />
+
+              {/* Phone */}
               <a
                 href="tel:+212609365349"
-                className={`flex items-center gap-4 transition-all duration-300 hover:translate-x-2 group ${
-                  drakeMode ? 'text-gray-400 hover:text-violet-400' : 'text-gray-600 hover:text-violet-600'
-                }`}
+                className="cursor-target flex items-center gap-3 group"
               >
-                <div className={`p-2 rounded-lg ${drakeMode ? 'bg-white/5' : 'bg-violet-50'}`}>
+                <div
+                  className={`p-2 rounded-xl transition-colors ${
+                    dark
+                      ? 'bg-violet-500/15 text-violet-300 group-hover:bg-violet-500 group-hover:text-white'
+                      : 'bg-violet-50 text-violet-600 group-hover:bg-violet-600 group-hover:text-white'
+                  }`}
+                >
                   <Phone className="w-4 h-4" />
                 </div>
-                <span className="text-sm sm:text-base">+212 609-365349</span>
+                <div>
+                  <span className={`block text-[10px] uppercase tracking-wider ${dark ? 'text-gray-400' : 'text-gray-500'}`}>
+                    {isFr ? 'Téléphone / WhatsApp' : 'Phone / WhatsApp'}
+                  </span>
+                  <span className="text-xs font-mono font-bold">+212 609-365349</span>
+                </div>
               </a>
-              <div className={`flex items-center gap-4 group ${
-                drakeMode ? 'text-gray-400' : 'text-gray-600'
-              }`}>
-                <div className={`p-2 rounded-lg ${drakeMode ? 'bg-white/5' : 'bg-violet-50'}`}>
+
+              {/* Location */}
+              <div className="flex items-center gap-3">
+                <div
+                  className={`p-2 rounded-xl ${
+                    dark ? 'bg-pink-500/15 text-pink-300' : 'bg-pink-50 text-pink-600'
+                  }`}
+                >
                   <MapPin className="w-4 h-4" />
                 </div>
-                <span className="text-sm sm:text-base">{t('footer.location')}</span>
+                <div>
+                  <span className={`block text-[10px] uppercase tracking-wider ${dark ? 'text-gray-400' : 'text-gray-500'}`}>
+                    {isFr ? 'Localisation' : 'Base'}
+                  </span>
+                  <span className="text-xs font-semibold">{t('footer.location')} 🇲🇦</span>
+                </div>
               </div>
             </div>
           </div>
         </div>
 
-        {/* Bottom Bar */}
-        <div className={`pt-8 border-t flex flex-col md:flex-row justify-between items-center gap-6 ${
-          drakeMode ? 'border-white/5' : 'border-violet-100'
-        }`}>
-          <p className={`text-sm font-medium ${drakeMode ? 'text-gray-500' : 'text-gray-500'}`}>
-            {t('footer.copyright', { year: new Date().getFullYear() })}
-          </p>
-          <div className="flex items-center gap-4">
-             <span className={`text-xs uppercase tracking-widest font-bold ${
-               drakeMode ? 'text-gray-600' : 'text-gray-400'
-             }`}>
-               Designed with ❤️ by Radouane
-             </span>
-             <Link
-               to="/dashboard"
-               title="Admin Dashboard"
-               aria-label="Admin Dashboard"
-               className={`p-1.5 rounded-lg transition-colors ${
-                 drakeMode ? 'text-gray-600 hover:text-violet-400 hover:bg-white/5' : 'text-gray-400 hover:text-violet-600 hover:bg-violet-50'
-               }`}
-             >
-               <Lock className="w-3.5 h-3.5" />
-             </Link>
+        {/* Bottom Bar: Copyright, System Status & Admin Portal Link */}
+        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
+          <div className="flex flex-wrap items-center justify-center sm:justify-start gap-3">
+            <p className={`font-medium ${dark ? 'text-gray-400' : 'text-gray-600'}`}>
+              {t('footer.copyright', { year: new Date().getFullYear() })}
+            </p>
+            <span className="hidden sm:inline text-gray-500">•</span>
+            <span
+              className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-mono ${
+                dark
+                  ? 'bg-white/[0.03] border border-white/10 text-gray-400'
+                  : 'bg-white border border-violet-200/80 text-gray-600'
+              }`}
+            >
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+              React 19 • Tailwind v4 • Supabase
+            </span>
+          </div>
+
+          <div className="flex items-center gap-3">
+            <span
+              className={`text-[11px] uppercase tracking-wider font-bold ${
+                dark ? 'text-gray-400' : 'text-gray-500'
+              }`}
+            >
+              Engineered by <span className="grad-text">Radouane EL-ASRI</span>
+            </span>
+            <Link
+              to="/dashboard"
+              title="Admin Dashboard"
+              aria-label="Admin Dashboard"
+              className={`cursor-target inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border text-[11px] font-mono transition-all ${
+                dark
+                  ? 'bg-white/[0.03] border-white/10 text-gray-400 hover:text-violet-300 hover:border-violet-500/40'
+                  : 'bg-white border-violet-200 text-gray-500 hover:text-violet-700 hover:border-violet-300 shadow-2xs'
+              }`}
+            >
+              <Lock className="w-3 h-3" />
+              <span>Admin</span>
+            </Link>
           </div>
         </div>
       </div>

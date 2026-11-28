@@ -6,6 +6,7 @@ import logoDark from "../assets/img/2.png";
 import { useTranslation } from 'react-i18next';
 import LanguageSwitcher from './LanguageSwitcher';
 import CommandPalette from './CommandPalette';
+import BrandLogo from './BrandLogo';
 import { useTheme } from "../contexts/ThemeContext";
 
 const NAV_ITEMS = [
@@ -91,22 +92,7 @@ const Navbar = () => {
           className="cursor-target flex items-center gap-2 group"
           aria-label="Home"
         >
-          <div className="relative flex items-center">
-            {/* Logo Icon / Bracket style */}
-            <div className={`mr-2 flex items-center justify-center w-9 h-9 rounded-xl border-2 transition-all duration-500 group-hover:rotate-12 ${dark ? 'bg-violet-500/10 border-violet-500/30' : 'bg-violet-50 border-violet-200'
-              }`}>
-              <span className={`font-bold text-xl ${dark ? 'text-violet-400' : 'text-violet-600'}`}>R</span>
-            </div>
-
-            {/* Logo Text */}
-            <div className="flex flex-col leading-tight">
-              <span className={`text-xl font-black tracking-tighter transition-colors duration-300 ${dark ? 'text-white' : 'text-gray-900'
-                }`}>
-                EL-ASRI
-              </span>
-              <div className="h-1 w-0 group-hover:w-full bg-gradient-to-r from-violet-500 to-pink-500 transition-all duration-500 rounded-full" />
-            </div>
-          </div>
+          <BrandLogo size="md" showSubtitle={true} />
         </a>
 
         {/* Desktop Links – pill container */}
