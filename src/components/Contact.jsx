@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Mail, Phone, MapPin, Send, MessageCircle, User, ArrowRight, Heart, Code, Coffee, Github, Linkedin, Twitter, Instagram } from 'lucide-react';
+import { SiWhatsapp } from 'react-icons/si';
 import logoLight from "../assets/img/1.png";
 import logoDark from "../assets/img/2.png";
 import { useTranslation } from 'react-i18next';
@@ -77,7 +78,7 @@ const Contact = () => {
       link: "tel:+212609365349"
     },
     {
-      icon: <MessageCircle className="w-5 h-5" />,
+      icon: <SiWhatsapp className="w-5 h-5 text-[#25D366]" />,
       label: "WhatsApp Direct",
       value: "+212 609-365349 (Instant Chat)",
       link: "https://wa.me/212609365349?text=Bonjour%20Radouane,%20j'ai%20visit%C3%A9%20votre%20portfolio%20et%20je%20souhaite%20discuter%20d'une%20opportunit%C3%A9."
@@ -104,7 +105,7 @@ const Contact = () => {
       color: "hover:text-blue-400"
     },
     {
-      icon: <MessageCircle className="w-5 h-5 text-emerald-500" />,
+      icon: <SiWhatsapp className="w-5 h-5 text-[#25D366]" />,
       name: "WhatsApp",
       url: "https://wa.me/212609365349?text=Bonjour%20Radouane,%20j'ai%20visit%C3%A9%20votre%20portfolio%20et%20je%20souhaite%20discuter%20avec%20vous.",
       color: "hover:text-emerald-400"
