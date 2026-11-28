@@ -102,6 +102,12 @@ const Contact = () => {
       name: "LinkedIn",
       url: "https://linkedin.com/in/radouane-elasri",
       color: "hover:text-blue-400"
+    },
+    {
+      icon: <MessageCircle className="w-5 h-5 text-emerald-500" />,
+      name: "WhatsApp",
+      url: "https://wa.me/212609365349?text=Bonjour%20Radouane,%20j'ai%20visit%C3%A9%20votre%20portfolio%20et%20je%20souhaite%20discuter%20avec%20vous.",
+      color: "hover:text-emerald-400"
     }
   ];
 
