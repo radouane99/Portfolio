@@ -46,6 +46,7 @@ const ProjectDetails = () => {
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState(null)
   const [copiedLink, setCopiedLink] = useState(false)
+  const [activeErpRole, setActiveErpRole] = useState('scolarite')
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'smooth' })
@@ -128,6 +129,105 @@ const ProjectDetails = () => {
       desc: isFr
         ? 'Modélisation PostgreSQL normalisée avec tableaux de bord en temps réel (taux de réussite, suivi des absences, statistiques par cohorte).'
         : 'Normalized PostgreSQL schema powering real-time institutional dashboards (pass rates, attendance tracking, cohort analytics).',
+    },
+  ]
+
+  const erpRoleSimulations = [
+    {
+      id: 'scolarite',
+      badge: isFr ? '🏛️ Service Scolarité & Jury' : '🏛️ Academic Registry & Jury',
+      actor: isFr ? 'Administration & Scolarité ENCG Fès' : 'ENCG Fez Academic Administration',
+      summary: isFr
+        ? 'Pilotage centralisé des inscriptions, filières ( Commerce / Gestion ), semestres S1–S10, calcul automatisé des délibérations et édition des PV officiels.'
+        : 'Centralized management of student enrollments, S1–S10 semesters, automated deliberation engine, and official transcript generation.',
+      kpis: [
+        { label: isFr ? 'Traitement Délibérations' : 'Deliberation Speed', value: '-85% Temps' },
+        { label: isFr ? 'Documents Officiels' : 'Official PDF Docs', value: '100% Automatisé' },
+        { label: isFr ? 'Fiabilité Calcul Notes' : 'Grade Calculation QA', value: 'Zéro Erreur' },
+      ],
+      workflows: isFr
+        ? [
+            'Import & validation des inscriptions administratives et pédagogiques par semestre',
+            'Moteur de délibération automatique (pondération CC/Examen, compensation, rattrapage)',
+            'Génération PDF instantanée : Relevés de notes, Attestations de réussite & PV de Jury',
+          ]
+        : [
+            'Automated academic enrollment validation across all semester cohorts',
+            'Rule-based deliberation engine (continuous assessment, final exams, compensation rules)',
+            'Instant official PDF generation: Transcripts, enrollment certificates & Jury minutes',
+          ],
+    },
+    {
+      id: 'etudiant',
+      badge: isFr ? '👨‍🎓 Portail Étudiant' : '👨‍🎓 Student Portal',
+      actor: isFr ? 'Étudiants ENCG Fès (S1 à S10)' : 'ENCG Fez Students (S1 to S10)',
+      summary: isFr
+        ? 'Guichet numérique unique (« Zéro Papier ») permettant aux étudiants de suivre leur parcours, consulter leurs notes et télécharger leurs documents administratifs.'
+        : 'Single digital self-service portal ("Zero Paper") enabling students to track grades, schedules, and request official academic documents online.',
+      kpis: [
+        { label: isFr ? 'Guichet Numérique' : 'Digital Portal', value: '24h/24 • 7j/7' },
+        { label: isFr ? 'Demandes d’Attestations' : 'Certificate Requests', value: 'En 1 Clic' },
+        { label: isFr ? 'Suivi de Statut' : 'Status Tracking', value: 'Temps Réel' },
+      ],
+      workflows: isFr
+        ? [
+            'Consultation sécurisée des notes par module, élément et semestre avec statut de validation',
+            'Demande en ligne de documents (Attestation de scolarité, Convention de stage PFE/PFA)',
+            'Notifications instantanées lors de la signature ou disponibilité d’un document officiel',
+          ]
+        : [
+            'Secure personal grade & module validation dashboard across all semesters',
+            'One-click online requests for enrollment certificates and internship agreements',
+            'Real-time status notifications when official documents are approved and ready',
+          ],
+    },
+    {
+      id: 'enseignant',
+      badge: isFr ? '👨‍🏫 Portail Enseignant' : '👨‍🏫 Professor Portal',
+      actor: isFr ? 'Corps Professoral & Responsables de Modules' : 'Faculty & Module Coordinators',
+      summary: isFr
+        ? 'Espace dédié à la saisie sécurisée des évaluations (Contrôles Continus, Examens, Rattrapages), au suivi des présences et à la validation pédagogique.'
+        : 'Dedicated faculty workspace for secure grade entry (continuous assessments, finals, retakes), attendance tracking, and module sign-off.',
+      kpis: [
+        { label: isFr ? 'Saisie des Notes' : 'Grade Entry', value: 'Double Validation' },
+        { label: isFr ? 'Import / Export' : 'Batch Lists', value: 'Excel & PDF' },
+        { label: isFr ? 'Verrouillage Jury' : 'Jury Lock', value: 'Chiffré & Audité' },
+      ],
+      workflows: isFr
+        ? [
+            'Saisie assistée ou import structuré des notes par groupe de TD/TP avec contrôle de bornes (0–20)',
+            'Suivi numérique des absences et alertes automatiques de dépassement de seuil',
+            'Validation électronique et verrouillage sécurisé avant lancement des délibérations',
+          ]
+        : [
+            'Validated grade entry or structured batch import with automatic 0–20 range assertions',
+            'Digital attendance logging with automated threshold alerts',
+            'Electronic module sign-off and cryptographic lock prior to jury deliberations',
+          ],
+    },
+    {
+      id: 'direction',
+      badge: isFr ? '🔐 Direction, RBAC & Audit' : '🔐 Executive KPI & RBAC Security',
+      actor: isFr ? 'Direction Académique & Administrateur Système' : 'Academic Direction & System Admin',
+      summary: isFr
+        ? 'Supervision globale de l’établissement via des indicateurs KPI en temps réel et architecture de sécurité stricte avec traçabilité complète (Audit Trail).'
+        : 'Executive institutional analytics dashboard paired with strict Role-Based Access Control and immutable audit trail logging.',
+      kpis: [
+        { label: isFr ? 'Architecture Sécurité' : 'Security Model', value: 'RBAC + JWT/RLS' },
+        { label: isFr ? 'Traçabilité Actions' : 'Audit Trail', value: '100% Horodaté' },
+        { label: isFr ? 'Qualité Logicielle' : 'Software QA', value: 'Normes ISTQB®' },
+      ],
+      workflows: isFr
+        ? [
+            'Tableaux de bord décisionnels : taux de réussite par filière, semestre et promotion',
+            'Matrice RBAC stricte isolant les permissions (Direction, Scolarité, Enseignant, Étudiant)',
+            'Journal d’audit immuable enregistrant chaque modification de note ou génération d’acte officiel',
+          ]
+        : [
+            'Executive KPI dashboards: pass rates, cohort progression, and departmental metrics',
+            'Granular RBAC permission matrix isolating Direction, Registry, Faculty, and Student views',
+            'Immutable audit logs recording every grade update and official document issuance',
+          ],
     },
   ]
 
@@ -333,19 +433,40 @@ const ProjectDetails = () => {
                 )}
 
                 {isPrivate ? (
-                  <div
-                    className={`inline-flex items-center justify-center gap-2.5 px-5 py-3.5 rounded-2xl font-mono text-xs sm:text-sm font-semibold border ${
-                      dark
-                        ? 'bg-amber-500/10 border-amber-500/30 text-amber-300'
-                        : 'bg-amber-50 border-amber-300 text-amber-800'
-                    }`}
-                  >
-                    <Lock className="w-4 h-4 shrink-0" />
-                    <span>
-                      {isFr
-                        ? 'Dépôt Git Privé (Code Institutionnel Confidentiel)'
-                        : 'Private Git Repository (Confidential Institutional Code)'}
-                    </span>
+                  <div className="flex flex-col gap-2.5">
+                    <div
+                      className={`inline-flex items-center justify-center gap-2.5 px-5 py-3 rounded-2xl font-mono text-xs sm:text-sm font-semibold border ${
+                        dark
+                          ? 'bg-amber-500/10 border-amber-500/30 text-amber-300'
+                          : 'bg-amber-50 border-amber-300 text-amber-800'
+                      }`}
+                    >
+                      <Lock className="w-4 h-4 shrink-0" />
+                      <span>
+                        {isFr
+                          ? 'Dépôt Git Privé (Code Institutionnel Confidentiel)'
+                          : 'Private Git Repository (Confidential Institutional Code)'}
+                      </span>
+                    </div>
+
+                    <a
+                      href={`https://wa.me/212609365349?text=${encodeURIComponent(
+                        isFr
+                          ? `Bonjour Radouane, j'ai consulté votre étude de cas "${project.title}" et je souhaite planifier une démonstration privée (Live Walkthrough).`
+                          : `Hello Radouane, I viewed your "${project.title}" case study and would like to request a private live walkthrough.`
+                      )}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="cursor-target group inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl font-semibold text-xs sm:text-sm bg-gradient-to-r from-violet-600 to-pink-500 text-white shadow-lg shadow-violet-500/25 hover:opacity-95 transition-all"
+                    >
+                      <MessageSquare className="w-4 h-4" />
+                      <span>
+                        {isFr
+                          ? '🖥️ Demander une Démo Privée (Live Walkthrough)'
+                          : '🖥️ Request Private Demo (Live Walkthrough)'}
+                      </span>
+                      <ChevronRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+                    </a>
                   </div>
                 ) : (
                   project.github_url &&
@@ -454,6 +575,131 @@ const ProjectDetails = () => {
                       )
                     })}
                   </div>
+
+                  {/* Interactive Multi-Role ERP Workflow Simulator */}
+                  {(() => {
+                    const activeSim =
+                      erpRoleSimulations.find((r) => r.id === activeErpRole) ||
+                      erpRoleSimulations[0]
+                    return (
+                      <div
+                        className={`rounded-3xl p-6 sm:p-7 border transition-all ${
+                          dark
+                            ? 'bg-gradient-to-br from-violet-950/30 via-[#0d0d1a] to-pink-950/20 border-violet-500/30'
+                            : 'bg-gradient-to-br from-violet-50 via-white to-pink-50/50 border-violet-200 shadow-sm'
+                        }`}
+                      >
+                        <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
+                          <div>
+                            <span className="text-[11px] font-mono uppercase tracking-widest text-violet-400 font-bold">
+                              {isFr
+                                ? '⚡ Simulateur d’Architecture Multi-Portails'
+                                : '⚡ Interactive Multi-Portal ERP Simulator'}
+                            </span>
+                            <h3 className="text-lg sm:text-xl font-bold font-head mt-0.5">
+                              {isFr
+                                ? 'Explorez les 4 Espaces Métiers d’ENCG ERP'
+                                : 'Explore ENCG ERP’s 4 Role-Based Portals'}
+                            </h3>
+                          </div>
+                          <span
+                            className={`px-3 py-1 rounded-full text-xs font-semibold border ${
+                              dark
+                                ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30'
+                                : 'bg-emerald-50 text-emerald-700 border-emerald-200'
+                            }`}
+                          >
+                            {isFr ? 'Architecture Vérifiée ✓' : 'Verified Architecture ✓'}
+                          </span>
+                        </div>
+
+                        {/* Role Tabs */}
+                        <div className="flex flex-wrap gap-2 mb-6">
+                          {erpRoleSimulations.map((role) => {
+                            const isSelected = role.id === activeSim.id
+                            return (
+                              <button
+                                key={role.id}
+                                type="button"
+                                onClick={() => setActiveErpRole(role.id)}
+                                className={`cursor-target px-3.5 py-2 rounded-xl text-xs font-bold transition-all duration-200 border ${
+                                  isSelected
+                                    ? 'bg-gradient-to-r from-violet-600 to-pink-500 text-white border-transparent shadow-md shadow-violet-500/20 scale-[1.02]'
+                                    : dark
+                                      ? 'bg-white/5 text-gray-300 border-white/10 hover:border-violet-400/40 hover:text-white'
+                                      : 'bg-white text-gray-700 border-violet-200 hover:border-violet-400'
+                                }`}
+                              >
+                                {role.badge}
+                              </button>
+                            )
+                          })}
+                        </div>
+
+                        {/* Active Role Details */}
+                        <div
+                          className={`rounded-2xl p-5 border ${
+                            dark ? 'bg-black/30 border-white/10' : 'bg-white border-violet-100'
+                          }`}
+                        >
+                          <div className="mb-3">
+                            <span className="text-xs font-mono text-violet-400 font-semibold">
+                              {activeSim.actor}
+                            </span>
+                            <p
+                              className={`text-xs sm:text-sm mt-1 leading-relaxed ${
+                                dark ? 'text-gray-200' : 'text-gray-700'
+                              }`}
+                            >
+                              {activeSim.summary}
+                            </p>
+                          </div>
+
+                          {/* Simulated KPIs */}
+                          <div className="grid grid-cols-3 gap-3 my-4">
+                            {activeSim.kpis.map((kpi, kIdx) => (
+                              <div
+                                key={kIdx}
+                                className={`p-3 rounded-xl border text-center ${
+                                  dark
+                                    ? 'bg-white/[0.03] border-white/10'
+                                    : 'bg-violet-50/60 border-violet-100'
+                                }`}
+                              >
+                                <div className="text-xs sm:text-sm font-bold font-head text-violet-400">
+                                  {kpi.value}
+                                </div>
+                                <div
+                                  className={`text-[10px] sm:text-xs mt-0.5 ${
+                                    dark ? 'text-gray-400' : 'text-gray-600'
+                                  }`}
+                                >
+                                  {kpi.label}
+                                </div>
+                              </div>
+                            ))}
+                          </div>
+
+                          {/* Workflow Pipelines */}
+                          <div className="space-y-2 mt-4">
+                            {activeSim.workflows.map((wf, wIdx) => (
+                              <div
+                                key={wIdx}
+                                className="flex items-start gap-2.5 text-xs sm:text-sm"
+                              >
+                                <span className="w-5 h-5 rounded-full bg-violet-500/20 text-violet-400 flex items-center justify-center text-[11px] font-bold shrink-0 mt-0.5">
+                                  {wIdx + 1}
+                                </span>
+                                <span className={dark ? 'text-gray-300' : 'text-gray-700'}>
+                                  {wf}
+                                </span>
+                              </div>
+                            ))}
+                          </div>
+                        </div>
+                      </div>
+                    )
+                  })()}
                 </section>
               )}
 

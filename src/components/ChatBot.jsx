@@ -1,33 +1,231 @@
 import { useState, useEffect, useRef } from 'react';
-import { MessageSquare, Send, X, Bot, User, Minimize2, Maximize2, Sparkles } from 'lucide-react';
+import { MessageSquare, Send, X, Bot, User, Minimize2, Maximize2, Sparkles, ExternalLink, ArrowRight } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { useNavigate } from 'react-router-dom';
 import { supabase } from '../lib/supabase';
 import { useTheme } from '../contexts/ThemeContext';
 import { useTranslation } from 'react-i18next';
+import { trackEvent } from '../services/analyticsService';
+import { getResumeUrl } from '../services/resumeService';
 
-const KNOWLEDGE_BASE = {
-  en: {
-    skills: "Radouane is a Full-Stack Developer & ISTQB® Certified Tester skilled in React, TypeScript, Node.js, Python (Selenium), Supabase, PostgreSQL, Spring Boot, and Docker.",
-    projects: "His flagship projects include ENCG ERP (his 2025/2026 End-of-Year PFA Project for the complete administrative and academic/scolarité digitalization of ENCG Fez — private institutional repository), the ENS Fez Academic Digitalization Platform, and his 1st-Place Gemma AI Assistant!",
-    hackathons: "Radouane excelled in 3 major hackathons in 2026: 'Galactic Problem Solver' at the 2026 NASA Space Apps Challenge, 1st Place & Certified at the Build with Gemma Hackathon (Technopark Casablanca — Google Gemma & AI Crafters), and selected participant at the national Rally IA Future Lab hackathon in Merzouga!",
-    experience: "He works as a Specialized Technician in Development at ENS Fez (since Sept 2024), previously spent 4+ years at E-Market Solutions in Python/JS automation, and is pursuing his State Engineering degree in Computer Engineering at UPF.",
-    contact: "You can reach Radouane via the contact form on this page, email him at radouane.elasri@usmba.ac.ma, or call +212 609365349.",
-    default: "I can tell you all about Radouane's skills, projects, hackathons & awards, professional experience, or how to contact him!"
-  },
-  fr: {
-    skills: "Radouane est un développeur Full-Stack et certifié ISTQB®, expert en React, TypeScript, Node.js, Python (Selenium), Supabase, PostgreSQL, Spring Boot et Docker.",
-    projects: "Parmi ses projets phares figure ENCG ERP (son Projet de Fin d'Année PFA 2025/2026 assurant la digitalisation totale administrative et de la scolarité de l'ENCG Fès — dépôt Git privé confidentiel), ainsi que la plateforme académique de l'ENS Fès et ses solutions d'IA !",
-    hackathons: "Radouane s'est illustré dans 3 grands hackathons en 2026 : 'Galactic Problem Solver' au NASA Space Apps Challenge 2026, 1ère Place & Certifié au Build with Gemma Hackathon (Technopark Casablanca), et participant sélectionné au Rally IA Future Lab à Merzouga !",
-    experience: "Il est Technicien Spécialisé en Développement à l'ENS Fès (depuis Sept 2024), avec plus de 4 ans d'expérience chez E-Market Solutions en automatisation Python/Selenium, et prépare son diplôme d'Ingénieur d'État à l'UPF.",
-    contact: "Vous pouvez contacter Radouane via le formulaire de contact, par e-mail à radouane.elasri@usmba.ac.ma ou par téléphone au +212 609365349.",
-    default: "Je peux vous parler des compétences, des projets, des hackathons, de l'expérience de Radouane ou de la manière de le contacter !"
+function resolveSmartReply(userMessage, lang) {
+  const msg = (userMessage || '').toLowerCase();
+  const isFr = lang === 'fr';
+
+  // 1. ENCG ERP / PFA Project
+  if (msg.includes('encg') || msg.includes('erp') || msg.includes('pfa') || msg.includes('scolarit')) {
+    return {
+      text: isFr
+        ? "🏛️ **ENCG ERP (PFA 2025/2026 — UPF × ENCG Fès)** est le projet phare de Radouane ! C'est un ERP intégré conçu pour la **digitalisation totale administrative et de la scolarité** de l'ENCG Fès (évalué par Pr. Oussama LAZAAR & Pr. Marwan KZADRI). Il comprend 4 modules : Scolarité & Délibérations, Guichet Administratif (zéro papier), Sécurité RBAC multi-acteurs et Tableaux de bord KPI. Son dépôt Git est privé pour confidentialité institutionnelle."
+        : "🏛️ **ENCG ERP (PFA 2025/2026 — UPF × ENCG Fez)** is Radouane's flagship project! It is an integrated ERP engineered for the **complete administrative and academic (scolarité) digitalization** of ENCG Fez (evaluated by Jury Pr. Oussama LAZAAR & Pr. Marwan KZADRI). It covers 4 modules: Academic & Grading Engine, Zero-Paper Administrative Portal, Multi-Role RBAC Security, and Executive Analytics. Its Git repository is private for institutional security.",
+      actions: [
+        { label: isFr ? '🏛️ Voir l’étude de cas ENCG ERP' : '🏛️ View ENCG ERP Case Study', type: 'route', target: '/projects/encg-erp-pfa' },
+        { label: isFr ? '💬 Demander une Démo (WhatsApp)' : '💬 Request Private Demo', type: 'whatsapp', target: 'https://wa.me/212609365349?text=Bonjour%20Radouane,%20je%20souhaite%20voir%20une%20d%C3%A9mo%20de%20votre%20projet%20ENCG%20ERP.' },
+      ],
+    };
   }
-};
+
+  // 2. Build with Gemma Hackathon (1st Place)
+  if (msg.includes('gemma') || msg.includes('1st') || msg.includes('1ère') || msg.includes('premier') || msg.includes('technopark')) {
+    return {
+      text: isFr
+        ? "🏆 Radouane a remporté la **1ère Place (1st Place Winner & Certified)** au **Build with Gemma Hackathon** (Juillet 2026 au Technopark Casablanca), organisé par GDGC ENSAB, Google Gemma Team et AI Crafters ! Il a conçu une architecture IA performante basée sur les modèles open-weight Google Gemma."
+        : "🏆 Radouane won **1st Place & Certified** at the **Build with Gemma Hackathon** (July 2026 at Technopark Casablanca), sponsored by the Google Gemma Team & AI Crafters! He engineered an optimized local AI workflow powered by Google's open-weight Gemma models.",
+      actions: [
+        { label: isFr ? '🏆 Voir les Hackathons & Certificats' : '🏆 View Hackathons & Certificates', type: 'scroll', target: 'hackathons' },
+      ],
+    };
+  }
+
+  // 3. NASA Space Apps
+  if (msg.includes('nasa') || msg.includes('space') || msg.includes('galactic')) {
+    return {
+      text: isFr
+        ? "🚀 Lors du **2026 NASA International Space Apps Challenge**, Radouane a reçu la distinction officielle **« Galactic Problem Solver »** décernée par la NASA (signée par Marc Kuchner, Program Scientist) pour sa solution innovante face aux défis terrestres et spatiaux."
+        : "🚀 At the **2026 NASA International Space Apps Challenge**, Radouane was officially awarded **'Galactic Problem Solver'** by NASA (signed by Dr. Marc Kuchner) for outstanding problem-solving on Earth and space data challenges.",
+      actions: [
+        { label: isFr ? '🚀 Voir le Certificat NASA' : '🚀 View NASA Certificate', type: 'scroll', target: 'hackathons' },
+      ],
+    };
+  }
+
+  // 4. Rally IA Merzouga
+  if (msg.includes('rally') || msg.includes('merzouga') || msg.includes('royal')) {
+    return {
+      text: isFr
+        ? "🇲🇦 Radouane a été sélectionné parmi les talents nationaux au **Rally IA Future Lab (Hackathon RallyIA)** à Merzouga (Juin 2026), placé sous le **Haut Patronage de S.M. le Roi Mohammed VI** dans le cadre de l'initiative *AI Made in Morocco*."
+        : "🇲🇦 Radouane was selected as a National AI Talent at the **Rally IA Future Lab (RallyIA Hackathon)** in Merzouga (June 2026), held under the **High Patronage of H.M. King Mohammed VI** as part of the *AI Made in Morocco* initiative.",
+      actions: [
+        { label: isFr ? '🇲🇦 Voir Rally IA' : '🇲🇦 View Rally IA', type: 'scroll', target: 'hackathons' },
+      ],
+    };
+  }
+
+  // 5. All Hackathons & Awards
+  if (msg.includes('hackathon') || msg.includes('award') || msg.includes('prix') || msg.includes('compétition') || msg.includes('competition')) {
+    return {
+      text: isFr
+        ? "🏆 En 2026, Radouane s'est illustré dans **3 grands hackathons** :\n1. **Build with Gemma Hackathon** (Technopark Casablanca) : **1ère Place 🏆** (Google Gemma & AI Crafters)\n2. **2026 NASA Space Apps Challenge** : **Galactic Problem Solver 🚀**\n3. **Rally IA Future Lab** (Merzouga) : **Talent National IA 🇲🇦** sous le Haut Patronage Royal."
+        : "🏆 In 2026, Radouane excelled in **3 major hackathons**:\n1. **Build with Gemma Hackathon** (Technopark Casablanca): **1st Place Winner 🏆** (Google Gemma & AI Crafters)\n2. **2026 NASA Space Apps Challenge**: **Galactic Problem Solver 🚀**\n3. **Rally IA Future Lab** (Merzouga): **National AI Talent 🇲🇦** under High Royal Patronage.",
+      actions: [
+        { label: isFr ? '🏆 Explorer les 3 Hackathons' : '🏆 Explore All 3 Hackathons', type: 'scroll', target: 'hackathons' },
+        { label: isFr ? '📜 Voir toutes les Certifications' : '📜 View All Certifications', type: 'route', target: '/certificates' },
+      ],
+    };
+  }
+
+  // 6. ISTQB / QA Testing / Selenium
+  if (msg.includes('istqb') || msg.includes('qa') || msg.includes('test') || msg.includes('selenium') || msg.includes('qualité')) {
+    return {
+      text: isFr
+        ? "🛡️ Radouane est **Certifié ISTQB® Foundation Level (CTFL)** par GASQ et possède plus de **4 ans d'expérience pratique en automatisation Python & Selenium** (chez E-Market Solutions). Il garantit des livrables logiciels fiables, testés de bout en bout (E2E) et sans régression."
+        : "🛡️ Radouane is an **ISTQB® Certified Tester (Foundation Level)** accredited by GASQ with **4+ years of hands-on Python & Selenium automation experience**. He ensures every full-stack or ERP deliverable is rigorously tested end-to-end.",
+      actions: [
+        { label: isFr ? '📜 Voir la certification ISTQB®' : '📜 View ISTQB® Certificate', type: 'route', target: '/certificates' },
+        { label: isFr ? '🛠️ Services QA & Tests' : '🛠️ QA & Testing Services', type: 'scroll', target: 'services' },
+      ],
+    };
+  }
+
+  // 7. CV / Resume
+  if (msg.includes('cv') || msg.includes('resume') || msg.includes('curriculum') || msg.includes('pdf')) {
+    return {
+      text: isFr
+        ? "📄 Vous pouvez consulter ou télécharger le **CV complet (PDF)** de Radouane directement en un clic ci-dessous :"
+        : "📄 You can preview or download Radouane's **complete CV / Resume (PDF)** directly with one click below:",
+      actions: [
+        { label: isFr ? '📄 Ouvrir le CV (PDF)' : '📄 Open CV / Resume (PDF)', type: 'cv' },
+        { label: isFr ? '💼 Proposer une opportunité' : '💼 Discuss an Opportunity', type: 'scroll', target: 'contact' },
+      ],
+    };
+  }
+
+  // 8. Availability / Hiring / Fès / Morocco / Freelance / Stage / CDI
+  if (
+    msg.includes('dispo') ||
+    msg.includes('hire') ||
+    msg.includes('recrut') ||
+    msg.includes('stage') ||
+    msg.includes('pfe') ||
+    msg.includes('cdi') ||
+    msg.includes('freelance') ||
+    msg.includes('fès') ||
+    msg.includes('fes') ||
+    msg.includes('maroc') ||
+    msg.includes('tarif') ||
+    msg.includes('service')
+  ) {
+    return {
+      text: isFr
+        ? "✅ **Disponibilité :** Basé à **Fès, Maroc**, Radouane est ouvert aux opportunités d'**Ingénierie Logicielle (CDI / Stage Ingénieur)** ainsi qu'aux missions **Freelance & Consulting** (Création d'ERP sur mesure, Applications Web React/Node/Spring Boot, Intégration IA & Audit QA ISTQB) à Fès, Casablanca, Rabat et en Remote international."
+        : "✅ **Availability:** Based in **Fez, Morocco**, Radouane is open to **Software Engineering roles (Full-Time / Engineering Internships)** as well as **Freelance & Consulting projects** (Custom ERPs, React/Node/Spring Boot Web Apps, AI Integration & ISTQB QA Testing) across Morocco and Remote worldwide.",
+      actions: [
+        { label: isFr ? '✉️ Envoyer une demande' : '✉️ Send an Inquiry', type: 'scroll', target: 'contact' },
+        { label: isFr ? '💬 Discuter sur WhatsApp' : '💬 Chat on WhatsApp', type: 'whatsapp', target: 'https://wa.me/212609365349' },
+      ],
+    };
+  }
+
+  // 9. Projects general
+  if (msg.includes('project') || msg.includes('projet') || msg.includes('portfolio') || msg.includes('réalisation')) {
+    return {
+      text: isFr
+        ? "🚀 Les projets majeurs de Radouane incluent :\n• **ENCG ERP (PFA 2025/2026)** : Digitalisation totale administrative et scolarité de l'ENCG Fès (`🔒 Code Privé`)\n• **Plateformes Digitales ENS Fès** : Solutions web académiques\n• **Solutions IA Gemma & NASA Space Apps** : Prototypes primés en hackathons."
+        : "🚀 Radouane's key projects include:\n• **ENCG ERP (PFA 2025/2026)**: Complete administrative & academic digitalization ERP for ENCG Fez (`🔒 Private Repo`)\n• **ENS Fez Digital Platforms**: Academic web tools & IT systems\n• **Gemma AI & NASA Space Apps Solutions**: Award-winning hackathon systems.",
+      actions: [
+        { label: isFr ? '🏛️ Découvrir ENCG ERP' : '🏛️ Explore ENCG ERP', type: 'route', target: '/projects/encg-erp-pfa' },
+        { label: isFr ? '📂 Voir tous les projets' : '📂 View All Projects', type: 'scroll', target: 'projects' },
+      ],
+    };
+  }
+
+  // 10. Skills / Tech Stack
+  if (msg.includes('skill') || msg.includes('compétence') || msg.includes('tech') || msg.includes('stack') || msg.includes('langage')) {
+    return {
+      text: isFr
+        ? "💻 **Stack Technique de Radouane :**\n• **Frontend :** React 19, TypeScript, Tailwind CSS, Angular, Next.js\n• **Backend & ERP :** Node.js, Spring Boot, Laravel/PHP, .NET/C#, Python\n• **Bases de données :** PostgreSQL, Supabase (RLS), SQL Server, MySQL, MongoDB\n• **IA & QA :** Google Gemma LLMs, ISTQB® QA Testing, Selenium, Docker, Git CI/CD."
+        : "💻 **Radouane's Technical Stack:**\n• **Frontend:** React 19, TypeScript, Tailwind CSS, Angular, Next.js\n• **Backend & ERP:** Node.js, Spring Boot, Laravel/PHP, .NET/C#, Python\n• **Databases:** PostgreSQL, Supabase (RLS), SQL Server, MySQL, MongoDB\n• **AI & QA:** Google Gemma LLMs, ISTQB® QA Testing, Selenium, Docker, Git CI/CD.",
+      actions: [
+        { label: isFr ? '⚡ Voir la matrice des compétences' : '⚡ View Skills Matrix', type: 'scroll', target: 'skills' },
+        { label: isFr ? '🏛️ Voir ENCG ERP' : '🏛️ View ENCG ERP', type: 'route', target: '/projects/encg-erp-pfa' },
+      ],
+    };
+  }
+
+  // 11. Experience & Education
+  if (msg.includes('experience') || msg.includes('expérience') || msg.includes('parcours') || msg.includes('education') || msg.includes('formation') || msg.includes('upf') || msg.includes('ens')) {
+    return {
+      text: isFr
+        ? "🎓 **Parcours & Expérience :**\n• **Technicien Spécialisé en Développement** à l'**ENS Fès** (Sept 2024 – Présent)\n• **Cycle Ingénieur d'État en Génie Informatique** à l'**UPF Fès** (2025 – 2028)\n• **4+ ans d'expérience** en automatisation Python/Selenium chez **E-Market Solutions Fès**\n• **Master** en Marketing Digital & Ingénierie Commerciale à l'**ENCG Fès** (2022)."
+        : "🎓 **Experience & Education:**\n• **Specialized Technician in Development** at **ENS Fez** (Sept 2024 – Present)\n• **State Engineering Degree in Computer Engineering** at **UPF Fez** (2025 – 2028)\n• **4+ years experience** in Python/Selenium automation at **E-Market Solutions Fez**\n• **Master's Degree** from **ENCG Fez** (2022).",
+      actions: [
+        { label: isFr ? '👨‍💻 Voir le parcours complet' : '👨‍💻 View Full Journey', type: 'scroll', target: 'about' },
+        { label: isFr ? '📄 Ouvrir le CV (PDF)' : '📄 Open CV (PDF)', type: 'cv' },
+      ],
+    };
+  }
+
+  // 12. Contact
+  if (msg.includes('contact') || msg.includes('email') || msg.includes('joindre') || msg.includes('phone') || msg.includes('téléphone') || msg.includes('whatsapp')) {
+    return {
+      text: isFr
+        ? "📬 **Coordonnées directes de Radouane :**\n• **Email :** radouane.elasri@usmba.ac.ma\n• **Téléphone / WhatsApp :** +212 609-365349\n• **Localisation :** Fès, Maroc (Disponible sur site & Remote)\n• **Délai de réponse :** Moins de 24h !"
+        : "📬 **Radouane's Direct Contact Info:**\n• **Email:** radouane.elasri@usmba.ac.ma\n• **Phone / WhatsApp:** +212 609-365349\n• **Location:** Fez, Morocco (Available On-site & Remote)\n• **Response time:** Under 24 hours!",
+      actions: [
+        { label: isFr ? '💬 WhatsApp Direct' : '💬 WhatsApp Direct', type: 'whatsapp', target: 'https://wa.me/212609365349' },
+        { label: isFr ? '✉️ Formulaire de Contact' : '✉️ Contact Form', type: 'scroll', target: 'contact' },
+      ],
+    };
+  }
+
+  // Default intelligent guide
+  return {
+    text: isFr
+      ? "Je suis l'assistant IA de **Radouane EL-ASRI** (Ingénieur Logiciel Full-Stack, Lauréat de 3 Hackathons & Certifié ISTQB® à Fès). Vous pouvez me poser des questions sur son **PFA ENCG ERP**, ses **Hackathons (Gemma 1st Place, NASA, Rally IA)**, ses **compétences**, son **CV** ou comment le **contacter** !"
+      : "I'm **Radouane EL-ASRI's** AI Assistant (Full-Stack Software Engineer, 3x Hackathon Laureate & ISTQB® Certified Tester in Fez). Ask me about his **ENCG ERP project**, his **Hackathons (Gemma 1st Place, NASA, Rally IA)**, his **tech stack**, his **CV**, or how to **contact him**!",
+    actions: [
+      { label: isFr ? '🏛️ Projet PFA ENCG ERP' : '🏛️ ENCG ERP Project', type: 'route', target: '/projects/encg-erp-pfa' },
+      { label: isFr ? '🏆 Les 3 Hackathons' : '🏆 The 3 Hackathons', type: 'scroll', target: 'hackathons' },
+      { label: isFr ? '📄 Ouvrir le CV (PDF)' : '📄 Open CV (PDF)', type: 'cv' },
+      { label: isFr ? '💬 WhatsApp Direct' : '💬 WhatsApp Direct', type: 'whatsapp', target: 'https://wa.me/212609365349' },
+    ],
+  };
+}
 
 const ChatBot = () => {
     const { t, i18n } = useTranslation();
     const { isDarkMode: drakeMode } = useTheme();
+    const navigate = useNavigate();
     const lang = (i18n.language || 'en').startsWith('fr') ? 'fr' : 'en';
+    const [resumeUrl, setResumeUrl] = useState('/Radouane-ELASRI_CV.pdf');
+
+    useEffect(() => {
+        getResumeUrl().then((url) => {
+            if (url) setResumeUrl(url);
+        });
+    }, []);
+
+    const handleActionClick = (action) => {
+        if (!action) return;
+        if (action.type === 'route') {
+            setIsOpen(false);
+            navigate(action.target);
+        } else if (action.type === 'scroll') {
+            setIsOpen(false);
+            const el = document.getElementById(action.target);
+            if (el) {
+                el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            } else {
+                navigate(`/#${action.target}`);
+            }
+        } else if (action.type === 'cv') {
+            trackEvent('cvOpens');
+            window.open(resumeUrl, '_blank', 'noopener,noreferrer');
+        } else if (action.type === 'whatsapp') {
+            trackEvent('whatsappClicks');
+            window.open(action.target, '_blank', 'noopener,noreferrer');
+        }
+    };
 
     const [isOpen, setIsOpen] = useState(false);
     const [messages, setMessages] = useState([
@@ -90,6 +288,9 @@ const ChatBot = () => {
         setMessages(prev => [...prev, { role: 'user', content: userMessage }]);
         setIsLoading(true);
         setIsTyping(true);
+        trackEvent('chatbotInteractions');
+
+        const smartFallback = resolveSmartReply(userMessage, lang);
 
         try {
             // Attempt to use Supabase Edge Function
@@ -97,31 +298,28 @@ const ChatBot = () => {
                 body: { message: userMessage, history: messages }
             });
 
-            if (error) throw error;
+            if (error || !data?.reply) throw error || new Error('Empty reply');
             
-            await new Promise(resolve => setTimeout(resolve, 800));
-            setMessages(prev => [...prev, { role: 'assistant', content: data.reply }]);
+            await new Promise(resolve => setTimeout(resolve, 650));
+            setMessages(prev => [
+                ...prev,
+                {
+                    role: 'assistant',
+                    content: data.reply,
+                    actions: smartFallback.actions,
+                },
+            ]);
         } catch (error) {
-            console.warn('Supabase Chat Error, using local fallback:', error);
-            
-            // Local Fallback Logic
-            await new Promise(resolve => setTimeout(resolve, 800));
-            let reply = KNOWLEDGE_BASE[lang].default;
-            const lowerMsg = userMessage.toLowerCase();
-            
-            if (lowerMsg.includes('skill') || lowerMsg.includes('compétence') || lowerMsg.includes('tech')) {
-                reply = KNOWLEDGE_BASE[lang].skills;
-            } else if (lowerMsg.includes('hackathon') || lowerMsg.includes('award') || lowerMsg.includes('prix') || lowerMsg.includes('compétition')) {
-                reply = KNOWLEDGE_BASE[lang].hackathons;
-            } else if (lowerMsg.includes('project') || lowerMsg.includes('projet')) {
-                reply = KNOWLEDGE_BASE[lang].projects;
-            } else if (lowerMsg.includes('experience') || lowerMsg.includes('expérience') || lowerMsg.includes('parcours') || lowerMsg.includes('education') || lowerMsg.includes('formation')) {
-                reply = KNOWLEDGE_BASE[lang].experience;
-            } else if (lowerMsg.includes('contact') || lowerMsg.includes('email') || lowerMsg.includes('joindre') || lowerMsg.includes('phone') || lowerMsg.includes('téléphone')) {
-                reply = KNOWLEDGE_BASE[lang].contact;
-            }
-            
-            setMessages(prev => [...prev, { role: 'assistant', content: reply }]);
+            // Intelligent Multi-Intent Local Engine
+            await new Promise(resolve => setTimeout(resolve, 600));
+            setMessages(prev => [
+                ...prev,
+                {
+                    role: 'assistant',
+                    content: smartFallback.text,
+                    actions: smartFallback.actions,
+                },
+            ]);
         } finally {
             setIsLoading(false);
             setIsTyping(false);
@@ -181,9 +379,11 @@ const ChatBot = () => {
     const isMobile = windowWidth < 640;
 
     const quickQuestions = [
+        lang === 'fr' ? '🏛️ Parle-moi du PFA ENCG ERP' : '🏛️ Tell me about ENCG ERP (PFA)',
+        lang === 'fr' ? '🏆 Tes prix aux 3 Hackathons ?' : '🏆 Your 3 Hackathon awards?',
         t('chatbot.skills_q'),
-        t('chatbot.projects_q'),
-        t('chatbot.experience_q'),
+        lang === 'fr' ? '🛡️ Certification ISTQB® & QA' : '🛡️ ISTQB® QA Certification',
+        lang === 'fr' ? '📄 Voir ou télécharger le CV' : '📄 View or download CV (PDF)',
         t('chatbot.contact_q')
     ];
 
@@ -401,7 +601,37 @@ const ChatBot = () => {
                                                                 : 'bg-violet-50/70 text-gray-800 rounded-bl-none sm:rounded-bl-none border border-violet-100'
                                                             }`}
                                                     >
-                                                        {msg.content}
+                                                        <div className="whitespace-pre-line">
+                                                            {String(msg.content || '').split('**').map((chunk, i) =>
+                                                                i % 2 === 1 ? (
+                                                                    <strong key={i} className={drakeMode ? 'text-white font-bold' : 'text-violet-950 font-bold'}>
+                                                                        {chunk}
+                                                                    </strong>
+                                                                ) : (
+                                                                    <span key={i}>{chunk}</span>
+                                                                )
+                                                            )}
+                                                        </div>
+
+                                                        {msg.role === 'assistant' && Array.isArray(msg.actions) && msg.actions.length > 0 && (
+                                                            <div className="mt-3 pt-2.5 border-t border-violet-500/20 flex flex-wrap gap-1.5">
+                                                                {msg.actions.map((act, aIdx) => (
+                                                                    <button
+                                                                        key={aIdx}
+                                                                        type="button"
+                                                                        onClick={() => handleActionClick(act)}
+                                                                        className={`cursor-target inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-[11px] font-semibold transition-all duration-200 border ${
+                                                                            drakeMode
+                                                                                ? 'bg-violet-500/20 hover:bg-violet-500/35 text-violet-200 border-violet-400/30'
+                                                                                : 'bg-white hover:bg-violet-100 text-violet-700 border-violet-200 shadow-xs'
+                                                                        }`}
+                                                                    >
+                                                                        <span>{act.label}</span>
+                                                                        <ArrowRight className="w-3 h-3" />
+                                                                    </button>
+                                                                ))}
+                                                            </div>
+                                                        )}
                                                     </motion.div>
                                                 </div>
                                             </motion.div>

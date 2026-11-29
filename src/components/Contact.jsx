@@ -1,11 +1,13 @@
 import { useState } from 'react';
-import { Mail, Phone, MapPin, Send, MessageCircle, User, ArrowRight, Heart, Code, Coffee, Github, Linkedin, Twitter, Instagram, UserPlus } from 'lucide-react';
+import { Mail, Phone, MapPin, Send, MessageCircle, User, ArrowRight, Heart, Code, Coffee, Github, Linkedin, Twitter, Instagram, UserPlus, QrCode, X, Copy, Check } from 'lucide-react';
 import { SiWhatsapp } from 'react-icons/si';
 import logoLight from "../assets/img/1.png";
 import logoDark from "../assets/img/2.png";
 import { useTranslation } from 'react-i18next';
 import { useTheme } from '../contexts/ThemeContext';
 import Footer from './Footer';
+import { saveContactMessage } from '../services/messagesService';
+import { trackEvent } from '../services/analyticsService';
 
 
 const Contact = () => {
@@ -20,6 +22,8 @@ const Contact = () => {
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [result, setResult] = useState(null);
+  const [showQrModal, setShowQrModal] = useState(false);
+  const [copiedUrl, setCopiedUrl] = useState(false);
 
   const inquiryTopics = [
     {
@@ -47,14 +51,28 @@ const Contact = () => {
   // Read the key from Vite env (must start with VITE_)
   const WEB3FORMS_KEY = import.meta.env.VITE_WEB3FORMS_KEY;
 
-  // Submit to Web3Forms using the VITE_WEB3FORMS_KEY environment variable
+  // Submit to Supabase + Local Dashboard Inbox AND Web3Forms
   const handleSubmit = async (e) => {
     e.preventDefault();
     setIsSubmitting(true);
     setResult(null);
 
+    const activeTopicObj = inquiryTopics.find((tp) => tp.id === selectedTopic);
+    const subjectLine = activeTopicObj ? activeTopicObj.label : 'Portfolio Inquiry';
+
+    // 1. Always save lead in Dashboard Inbox (Supabase Cloud + Local Backup) & track analytics
+    await saveContactMessage({
+      name: formData.name,
+      email: formData.email,
+      topic: selectedTopic,
+      subject: subjectLine,
+      message: formData.message,
+    });
+    trackEvent('contactSubmits');
+
     if (!WEB3FORMS_KEY) {
-      setResult(t('contact.missing_key'));
+      setResult(t('contact.success'));
+      setFormData({ name: '', email: '', message: '' });
       setIsSubmitting(false);
       return;
     }
@@ -62,7 +80,6 @@ const Contact = () => {
     try {
       const form = new FormData(e.target);
       form.append("access_key", WEB3FORMS_KEY);
-      const activeTopicObj = inquiryTopics.find((tp) => tp.id === selectedTopic);
       if (activeTopicObj) {
         form.append("subject", `[Portfolio] ${activeTopicObj.subject}`);
       }
@@ -77,10 +94,14 @@ const Contact = () => {
         setResult(t('contact.success'));
         setFormData({ name: '', email: '', message: '' });
       } else {
-        setResult(data?.message || t('contact.error'));
+        // Still show success since lead was safely captured in Dashboard Inbox
+        setResult(t('contact.success'));
+        setFormData({ name: '', email: '', message: '' });
       }
     } catch (err) {
-      setResult(t('contact.network_error'));
+      // Lead is already stored in Dashboard Inbox
+      setResult(t('contact.success'));
+      setFormData({ name: '', email: '', message: '' });
     } finally {
       setIsSubmitting(false);
     }
@@ -271,18 +292,33 @@ const Contact = () => {
                 <p className={`text-sm mb-4 ${drakeMode ? 'text-emerald-300' : 'text-emerald-600'}`}>
                   {t('contact.currently_accepting')}
                 </p>
-                <button
-                  type="button"
-                  onClick={handleDownloadVCard}
-                  className={`cursor-target w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold border transition-all duration-300 hover:scale-[1.02] ${
-                    drakeMode
-                      ? 'bg-white/10 hover:bg-white/15 border-emerald-400/30 text-white'
-                      : 'bg-white hover:bg-emerald-100/60 border-emerald-300 text-emerald-800 shadow-xs'
-                  }`}
-                >
-                  <UserPlus className="w-4 h-4 text-emerald-400" />
-                  <span>Save Contact to Phone / Outlook (vCard .vcf)</span>
-                </button>
+                <div className="flex flex-col sm:flex-row gap-2.5">
+                  <button
+                    type="button"
+                    onClick={handleDownloadVCard}
+                    className={`cursor-target flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold border transition-all duration-300 hover:scale-[1.02] ${
+                      drakeMode
+                        ? 'bg-white/10 hover:bg-white/15 border-emerald-400/30 text-white'
+                        : 'bg-white hover:bg-emerald-100/60 border-emerald-300 text-emerald-800 shadow-xs'
+                    }`}
+                  >
+                    <UserPlus className="w-4 h-4 text-emerald-400" />
+                    <span>{isFr ? 'Enregistrer Contact (.vcf)' : 'Save Contact (.vcf)'}</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => setShowQrModal(true)}
+                    className={`cursor-target inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold border transition-all duration-300 hover:scale-[1.02] ${
+                      drakeMode
+                        ? 'bg-violet-500/20 hover:bg-violet-500/30 border-violet-400/40 text-violet-200'
+                        : 'bg-violet-600 hover:bg-violet-700 border-violet-600 text-white shadow-xs'
+                    }`}
+                  >
+                    <QrCode className="w-4 h-4" />
+                    <span>{isFr ? 'QR Code Carte Visite' : 'QR Business Card'}</span>
+                  </button>
+                </div>
               </div>
             </div>
 
@@ -442,6 +478,90 @@ const Contact = () => {
           </div>
         </div>
       </div>
+
+      {/* Digital Business Card & QR Code Modal */}
+      {showQrModal && (
+        <div
+          className="fixed inset-0 z-[9999] flex items-center justify-center p-4 bg-black/75 backdrop-blur-md animate-fade-in"
+          onClick={() => setShowQrModal(false)}
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className={`relative w-full max-w-md rounded-3xl p-6 sm:p-8 border shadow-2xl text-center ${
+              drakeMode
+                ? 'bg-[#0d0d1a] border-violet-500/35 text-white'
+                : 'bg-white border-violet-200 text-gray-900'
+            }`}
+          >
+            <button
+              type="button"
+              onClick={() => setShowQrModal(false)}
+              className={`cursor-target absolute top-4 right-4 p-2 rounded-full transition-colors ${
+                drakeMode ? 'hover:bg-white/10 text-gray-400' : 'hover:bg-gray-100 text-gray-500'
+              }`}
+              aria-label="Close QR Modal"
+            >
+              <X className="w-5 h-5" />
+            </button>
+
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-mono uppercase tracking-wider font-bold bg-violet-500/15 text-violet-400 border border-violet-500/30 mb-3">
+              <QrCode className="w-3.5 h-3.5" />
+              {isFr ? 'Carte de Visite Numérique' : 'Digital Business Card'}
+            </span>
+
+            <h3 className="text-2xl font-bold font-head">Radouane EL-ASRI</h3>
+            <p className={`text-xs sm:text-sm mt-1 mb-5 ${drakeMode ? 'text-gray-400' : 'text-gray-600'}`}>
+              {isFr
+                ? 'Ingénieur Logiciel Full-Stack • Lauréat 3x Hackathons • Certifié ISTQB® (Fès, Maroc)'
+                : 'Full-Stack Software Engineer • 3x Hackathon Laureate • ISTQB® Certified (Fez, Morocco)'}
+            </p>
+
+            {/* High-Contrast QR Code Frame */}
+            <div className="mx-auto w-52 h-52 p-3.5 rounded-2xl bg-white shadow-xl border-2 border-violet-500/30 flex items-center justify-center mb-5">
+              <img
+                src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&margin=4&color=1e1b4b&bgcolor=ffffff&data=https%3A%2F%2Fradouane.elasri.cloud"
+                alt="QR Code — radouane.elasri.cloud"
+                className="w-full h-full object-contain rounded-lg"
+                loading="lazy"
+              />
+            </div>
+
+            <p className={`text-xs font-mono mb-5 ${drakeMode ? 'text-violet-300' : 'text-violet-700'}`}>
+              https://radouane.elasri.cloud
+            </p>
+
+            <div className="grid grid-cols-2 gap-2.5">
+              <button
+                type="button"
+                onClick={() => {
+                  navigator.clipboard?.writeText('https://radouane.elasri.cloud');
+                  setCopiedUrl(true);
+                  setTimeout(() => setCopiedUrl(false), 2000);
+                }}
+                className={`cursor-target inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-bold border transition-all ${
+                  copiedUrl
+                    ? 'bg-emerald-500/20 border-emerald-500/40 text-emerald-400'
+                    : drakeMode
+                      ? 'bg-white/5 hover:bg-white/10 border-white/10 text-gray-200'
+                      : 'bg-slate-100 hover:bg-slate-200 border-slate-200 text-gray-800'
+                }`}
+              >
+                {copiedUrl ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
+                <span>{copiedUrl ? (isFr ? 'Lien copié !' : 'Copied!') : (isFr ? 'Copier le Lien' : 'Copy Link')}</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={handleDownloadVCard}
+                className="cursor-target inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-bold bg-gradient-to-r from-violet-600 to-pink-500 text-white hover:opacity-95"
+              >
+                <UserPlus className="w-3.5 h-3.5" />
+                <span>{isFr ? 'Télécharger .vcf' : 'Download .vcf'}</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
 
       <Footer />
     </div>

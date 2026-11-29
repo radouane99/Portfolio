@@ -7,11 +7,20 @@ const DEFAULT_ANALYTICS = {
   cvOpens: 0,
   whatsappClicks: 0,
   hackathonCertViews: 0,
+  chatbotInteractions: 0,
+  contactSubmits: 0,
   isLiveCloud: false,
   lastUpdated: new Date().toISOString(),
 }
 
-const EVENT_KEYS = ['pageViews', 'cvOpens', 'whatsappClicks', 'hackathonCertViews']
+const EVENT_KEYS = [
+  'pageViews',
+  'cvOpens',
+  'whatsappClicks',
+  'hackathonCertViews',
+  'chatbotInteractions',
+  'contactSubmits',
+]
 
 /**
  * Initialize Google Analytics 4 (gtag.js) if a Measurement ID (G-XXXXXXXXXX) is configured

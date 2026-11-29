@@ -77,6 +77,20 @@ CREATE TABLE IF NOT EXISTS hackathons (
 );
 
 -- ============================================
+-- 4C. CREATE CONTACT_MESSAGES TABLE (LEADS INBOX)
+-- ============================================
+CREATE TABLE IF NOT EXISTS contact_messages (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  name TEXT NOT NULL,
+  email TEXT NOT NULL,
+  topic TEXT DEFAULT 'fullstack_erp',
+  subject TEXT,
+  message TEXT NOT NULL,
+  is_read BOOLEAN DEFAULT FALSE,
+  created_at TIMESTAMP WITH TIME ZONE DEFAULT NOW()
+);
+
+-- ============================================
 -- 5. ENABLE ROW LEVEL SECURITY (RLS)
 -- ============================================
 ALTER TABLE technologies ENABLE ROW LEVEL SECURITY;
@@ -84,6 +98,7 @@ ALTER TABLE projects ENABLE ROW LEVEL SECURITY;
 ALTER TABLE projects_technologies ENABLE ROW LEVEL SECURITY;
 ALTER TABLE certificates ENABLE ROW LEVEL SECURITY;
 ALTER TABLE hackathons ENABLE ROW LEVEL SECURITY;
+ALTER TABLE contact_messages ENABLE ROW LEVEL SECURITY;
 
 -- ============================================
 -- 6. RLS POLICIES FOR TECHNOLOGIES
@@ -217,6 +232,33 @@ CREATE POLICY "Only authenticated users can update hackathons"
 
 CREATE POLICY "Only authenticated users can delete hackathons"
   ON hackathons
+  FOR DELETE
+  USING (auth.role() = 'authenticated');
+
+-- ============================================
+-- 9C. RLS POLICIES FOR CONTACT_MESSAGES (LEADS INBOX)
+-- ============================================
+
+-- Allow any visitor to submit a contact message
+CREATE POLICY "Anyone can insert contact messages"
+  ON contact_messages
+  FOR INSERT
+  WITH CHECK (true);
+
+-- Only authenticated admin can read, update, or delete contact messages
+CREATE POLICY "Only authenticated users can view contact messages"
+  ON contact_messages
+  FOR SELECT
+  USING (auth.role() = 'authenticated');
+
+CREATE POLICY "Only authenticated users can update contact messages"
+  ON contact_messages
+  FOR UPDATE
+  USING (auth.role() = 'authenticated')
+  WITH CHECK (auth.role() = 'authenticated');
+
+CREATE POLICY "Only authenticated users can delete contact messages"
+  ON contact_messages
   FOR DELETE
   USING (auth.role() = 'authenticated');
 
