@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { useParams, useNavigate } from 'react-router-dom'
+import { useParams, useNavigate, Link } from 'react-router-dom'
 import {
   ArrowLeft,
   Calendar,
@@ -13,9 +13,15 @@ import {
   Code,
   MessageSquare,
   Rocket,
-  Lock
+  Lock,
+  Share2,
+  Check,
+  Database,
+  ShieldCheck,
+  FileCheck2,
+  GraduationCap,
+  Cpu,
 } from 'lucide-react'
-import { Link } from 'react-router-dom'
 
 import Navbar from '../components/Navbar'
 import Footer from '../components/Footer'
@@ -23,6 +29,7 @@ import { getProjectById } from '../services/projectsService'
 import TechBadge from '../components/TechBadge'
 import ErrorState from '../components/ErrorState'
 import ProjectGallery from '../components/ProjectGallery'
+import SpotlightCard from '../components/SpotlightCard'
 
 import { useTheme } from '../contexts/ThemeContext'
 import { useTranslation } from 'react-i18next'
@@ -30,14 +37,17 @@ import { useTranslation } from 'react-i18next'
 const ProjectDetails = () => {
   const { id } = useParams()
   const navigate = useNavigate()
-  const { isDarkMode: drakeMode } = useTheme()
-  const { t } = useTranslation()
+  const { isDarkMode: dark } = useTheme()
+  const { t, i18n } = useTranslation()
+  const isFr = i18n.language?.startsWith('fr')
 
   const [project, setProject] = useState(null)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState(null)
+  const [copiedLink, setCopiedLink] = useState(false)
 
   useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'smooth' })
     const fetchProject = async () => {
       if (!id) return
 
@@ -47,47 +57,92 @@ const ProjectDetails = () => {
       try {
         const { data, error: fetchError } = await getProjectById(id)
 
-        if (fetchError) {
-          console.error('Error fetching project:', fetchError)
-          setError('Unable to load project details. Please try again.')
+        if (fetchError || !data) {
+          setError(
+            isFr
+              ? 'Impossible de charger les détails du projet.'
+              : 'Unable to load project details.'
+          )
         } else {
           setProject(data)
+          document.title = `${data.title} | Radouane EL-ASRI — Portfolio`
         }
       } catch (err) {
         console.error('Unexpected error:', err)
-        setError('An unexpected error occurred.')
+        setError(isFr ? 'Une erreur inattendue est survenue.' : 'An unexpected error occurred.')
       } finally {
         setLoading(false)
       }
     }
 
     fetchProject()
-  }, [id])
+  }, [id, isFr])
 
   const handleBack = () => {
-    navigate(-1)
+    navigate('/#projects')
+  }
+
+  const handleCopyLink = () => {
+    navigator.clipboard?.writeText(window.location.href)
+    setCopiedLink(true)
+    setTimeout(() => setCopiedLink(false), 2200)
   }
 
   const formatDate = (dateString) => {
-    if (!dateString) return '—'
-    return new Date(dateString).toLocaleDateString('en-US', {
+    if (!dateString) return '2026'
+    return new Date(dateString).toLocaleDateString(isFr ? 'fr-FR' : 'en-US', {
       year: 'numeric',
-      month: 'long'
+      month: 'long',
     })
   }
 
+  const isEncgErp =
+    id === 'encg-erp-pfa' || (project?.title || '').toLowerCase().includes('encg erp')
+
+  const erpModules = [
+    {
+      icon: GraduationCap,
+      title: isFr ? '1. Module Scolarité & Délibérations' : '1. Academic & Grading Engine',
+      desc: isFr
+        ? 'Gestion complète du cursus étudiant : inscriptions, filières, semestres, saisie des notes, calcul automatisé des moyennes et PV de délibérations.'
+        : 'End-to-end student lifecycle management: enrollments, semesters, automated grade calculations, and official deliberation transcripts.',
+    },
+    {
+      icon: FileCheck2,
+      title: isFr ? '2. Guichet Administratif & Documents' : '2. Administrative Automation Portal',
+      desc: isFr
+        ? 'Digitalisation des demandes étudiantes et génération instantanée de documents officiels (attestations de scolarité, relevés de notes, conventions de stage).'
+        : 'Zero-paper administrative workflow with instant generation of official academic certificates, transcripts, and internship agreements.',
+    },
+    {
+      icon: ShieldCheck,
+      title: isFr ? '3. Sécurité RBAC & Portails Multi-Acteurs' : '3. Multi-Role RBAC Security',
+      desc: isFr
+        ? 'Contrôle d’accès granulaire (Direction, Scolarité, Enseignants, Étudiants) avec journalisation des actions (Audit Logs) et protection des données.'
+        : 'Strict Role-Based Access Control separating Direction, Administration, Professors, and Students with full audit trail logging.',
+    },
+    {
+      icon: Database,
+      title: isFr ? '4. Base de Données & Analytique Décisionnelle' : '4. Relational DB & KPI Analytics',
+      desc: isFr
+        ? 'Modélisation PostgreSQL normalisée avec tableaux de bord en temps réel (taux de réussite, suivi des absences, statistiques par cohorte).'
+        : 'Normalized PostgreSQL schema powering real-time institutional dashboards (pass rates, attendance tracking, cohort analytics).',
+    },
+  ]
+
   if (loading) {
     return (
-      <div style={{
-        backgroundColor: drakeMode ? '#08080f' : '#f8f7ff',
-        minHeight: '100vh'
-      }}>
+      <div
+        className={`min-h-screen ${
+          dark ? 'bg-[#08080f] text-white' : 'bg-[#f8f7ff] text-gray-900'
+        }`}
+      >
         <Navbar />
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-32">
           <div className="animate-pulse space-y-8">
-            <div className="h-64 rounded-xl" style={{ backgroundColor: drakeMode ? '#1A1A1A' : '#e2e8f0' }}></div>
-            <div className="h-8 rounded w-3/4" style={{ backgroundColor: drakeMode ? '#1A1A1A' : '#e2e8f0' }}></div>
-            <div className="h-4 rounded w-1/2" style={{ backgroundColor: drakeMode ? '#1A1A1A' : '#e2e8f0' }}></div>
+            <div className={`h-80 rounded-3xl ${dark ? 'bg-white/5' : 'bg-violet-100'}`} />
+            <div className={`h-8 rounded-xl w-3/4 ${dark ? 'bg-white/5' : 'bg-violet-100'}`} />
+            <div className={`h-4 rounded-xl w-1/2 ${dark ? 'bg-white/5' : 'bg-violet-100'}`} />
           </div>
         </div>
       </div>
@@ -96,14 +151,15 @@ const ProjectDetails = () => {
 
   if (error || !project) {
     return (
-      <div style={{
-        backgroundColor: drakeMode ? '#08080f' : '#f8f7ff',
-        minHeight: '100vh'
-      }}>
+      <div
+        className={`min-h-screen ${
+          dark ? 'bg-[#08080f] text-white' : 'bg-[#f8f7ff] text-gray-900'
+        }`}
+      >
         <Navbar />
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-32">
           <ErrorState
-            message={error || 'Project not found'}
+            message={error || (isFr ? 'Projet introuvable' : 'Project not found')}
             onRetry={() => window.location.reload()}
             onBack={handleBack}
           />
@@ -112,34 +168,65 @@ const ProjectDetails = () => {
     )
   }
 
+  const isPrivate =
+    Boolean(project.is_private_repo) ||
+    project.github_url === 'private' ||
+    isEncgErp
+
   return (
-    <div style={{
-      backgroundColor: drakeMode ? '#08080f' : '#f8f7ff',
-      color: drakeMode ? '#EBE6E0' : '#1A1A1A',
-      minHeight: '100vh',
-      transition: 'background-color 0.4s cubic-bezier(0.4, 0, 0.2, 1)'
-    }}>
+    <div
+      className={`min-h-screen font-sans antialiased transition-colors duration-300 ${
+        dark ? 'bg-[#08080f] text-white' : 'bg-[#f8f7ff] text-gray-900'
+      }`}
+    >
       <Navbar />
 
-      <main className="px-6 lg:px-12 xl:px-16 pt-32 lg:pt-40 pb-20">
+      <main className="px-6 lg:px-12 xl:px-16 pt-32 lg:pt-36 pb-20">
         <div className="max-w-7xl mx-auto">
-          {/* Navigation */}
-          <nav className="mb-10 lg:mb-14">
+          {/* Top Navigation & Share Bar */}
+          <nav className="mb-10 flex flex-wrap items-center justify-between gap-4">
             <button
               onClick={handleBack}
-              className={`group inline-flex items-center gap-3 px-5 py-2.5 rounded-2xl transition-all duration-300 transform hover:scale-105 ${drakeMode
-                ? 'bg-white/5 hover:bg-violet-500/20 text-violet-300 hover:text-white border border-violet-500/30'
-                : 'bg-white text-violet-700 hover:text-violet-800 shadow-md hover:shadow-xl border border-violet-200'
-                }`}
+              className={`cursor-target group inline-flex items-center gap-2.5 px-5 py-2.5 rounded-2xl transition-all duration-300 transform hover:scale-105 border ${
+                dark
+                  ? 'bg-white/5 hover:bg-violet-500/20 text-violet-300 hover:text-white border-violet-500/30'
+                  : 'bg-white text-violet-700 hover:text-violet-800 shadow-sm hover:shadow-md border-violet-200'
+              }`}
               aria-label="Back to projects"
             >
               <ArrowLeft className="w-4 h-4 transition-transform group-hover:-translate-x-1" />
-              <span className="text-sm font-bold tracking-wide">{t('portfolio.all_projects', { defaultValue: 'All Projects' })}</span>
+              <span className="text-sm font-bold tracking-wide">
+                {t('portfolio.all_projects', { defaultValue: 'All Projects' })}
+              </span>
+            </button>
+
+            <button
+              type="button"
+              onClick={handleCopyLink}
+              className={`cursor-target inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-semibold border transition-all duration-300 ${
+                copiedLink
+                  ? 'bg-emerald-500/20 border-emerald-500/40 text-emerald-400'
+                  : dark
+                    ? 'bg-white/5 border-white/10 text-gray-300 hover:text-white hover:border-violet-400/50'
+                    : 'bg-white border-violet-200 text-gray-700 hover:text-violet-700 shadow-sm'
+              }`}
+            >
+              {copiedLink ? (
+                <>
+                  <Check className="w-4 h-4" />
+                  <span>{isFr ? 'Lien copié !' : 'Link Copied!'}</span>
+                </>
+              ) : (
+                <>
+                  <Share2 className="w-4 h-4 text-violet-400" />
+                  <span>{isFr ? 'Partager le projet' : 'Share Project'}</span>
+                </>
+              )}
             </button>
           </nav>
 
-          {/* Premium Gallery Slider */}
-          <div className="mb-16 lg:mb-20">
+          {/* Gallery Slider */}
+          <div className="mb-14">
             <ProjectGallery
               images={[project.image_url, ...(project.gallery_urls || [])].filter(Boolean)}
               title={project.title}
@@ -147,74 +234,81 @@ const ProjectDetails = () => {
           </div>
 
           {/* Project Header */}
-          <header className="mb-12 lg:mb-16">
+          <header className="mb-14">
             <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-6">
               <div className="flex-1">
-                <div className="flex items-center gap-3 mb-4">
-                  <span className={`inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-semibold ${drakeMode
-                    ? 'bg-[#334155]/40 text-blue-300'
-                    : 'bg-blue-100 text-blue-700'
-                    }`}>
+                <div className="flex flex-wrap items-center gap-2.5 mb-4">
+                  <span
+                    className={`inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider border ${
+                      dark
+                        ? 'bg-violet-500/15 text-violet-300 border-violet-500/30'
+                        : 'bg-violet-100 text-violet-700 border-violet-200'
+                    }`}
+                  >
                     <Tag className="w-3 h-3" />
-                    {project.category || 'Project'}
+                    {project.category || 'Full-Stack'}
                   </span>
-                  <span className={`inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-medium ${drakeMode
-                    ? 'bg-[#050A30] text-[#cbd5e1]'
-                    : 'bg-gray-100 text-black'
-                    }`}>
-                    <Calendar className="w-3 h-3" />
+
+                  <span
+                    className={`inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-medium border ${
+                      dark
+                        ? 'bg-white/5 text-gray-300 border-white/10'
+                        : 'bg-white text-gray-700 border-violet-100'
+                    }`}
+                  >
+                    <Calendar className="w-3 h-3 text-violet-400" />
                     {formatDate(project.created_at)}
                   </span>
+
+                  {isEncgErp && (
+                    <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-bold bg-gradient-to-r from-amber-500 to-pink-500 text-white shadow">
+                      ⭐ Projet de Fin d&apos;Année (PFA — UPF × ENCG Fès)
+                    </span>
+                  )}
                 </div>
 
-                <h1 style={{
-                  fontSize: 'clamp(2.5rem, 5vw, 4rem)',
-                  fontWeight: 'bold',
-                  lineHeight: '1.1',
-                  marginBottom: '1.5rem',
-                  color: drakeMode ? '#ffffff' : '#000000'
-                }}>
+                <h1 className="font-head font-bold text-3xl sm:text-5xl mb-4 leading-tight">
                   {project.title}
                 </h1>
 
-                <p style={{
-                  fontSize: '1.125rem',
-                  lineHeight: '1.6',
-                  maxWidth: '48rem',
-                  color: drakeMode ? '#cbd5e1' : '#4b5563'
-                }}>
-                  {project.tagline || project.description?.substring(0, 160)}
+                <p
+                  className={`text-base sm:text-lg leading-relaxed max-w-3xl ${
+                    dark ? 'text-gray-300' : 'text-gray-600'
+                  }`}
+                >
+                  {project.tagline || project.description?.substring(0, 180)}
                 </p>
               </div>
 
               {/* Action Buttons */}
-              <div className="flex flex-col sm:flex-row lg:flex-col gap-3">
+              <div className="flex flex-col sm:flex-row lg:flex-col gap-3 shrink-0">
                 {project.live_url && project.live_url !== '#' && (
                   <a
                     href={project.live_url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className={`group inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl font-semibold transition-all duration-300 ${drakeMode
-                      ? 'bg-gradient-to-r from-blue-600 to-cyan-500 hover:from-blue-500 hover:to-cyan-400 text-white shadow-lg shadow-blue-500/25'
-                      : 'bg-gradient-to-r from-blue-600 to-cyan-500 hover:from-blue-500 hover:to-cyan-400 text-white shadow-lg shadow-blue-500/25'
-                      }`}
+                    className="group inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl font-semibold text-sm bg-gradient-to-r from-violet-600 to-pink-500 text-white shadow-lg shadow-violet-500/25 hover:scale-105 transition-all"
                   >
                     <ExternalLink className="w-4 h-4" />
-                    <span>View Live Demo</span>
+                    <span>{t('portfolio.live_demo', { defaultValue: 'View Live Demo' })}</span>
                     <ChevronRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
                   </a>
                 )}
 
-                {project.is_private_repo || project.github_url === 'private' ? (
+                {isPrivate ? (
                   <div
-                    className={`inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl font-mono text-xs sm:text-sm font-semibold border ${
-                      drakeMode
+                    className={`inline-flex items-center justify-center gap-2.5 px-5 py-3.5 rounded-2xl font-mono text-xs sm:text-sm font-semibold border ${
+                      dark
                         ? 'bg-amber-500/10 border-amber-500/30 text-amber-300'
-                        : 'bg-amber-50 border-amber-200 text-amber-800'
+                        : 'bg-amber-50 border-amber-300 text-amber-800'
                     }`}
                   >
                     <Lock className="w-4 h-4 shrink-0" />
-                    <span>Private Repository (Confidential Institutional Code)</span>
+                    <span>
+                      {isFr
+                        ? 'Dépôt Git Privé (Code Institutionnel Confidentiel)'
+                        : 'Private Git Repository (Confidential Institutional Code)'}
+                    </span>
                   </div>
                 ) : (
                   project.github_url &&
@@ -223,14 +317,14 @@ const ProjectDetails = () => {
                       href={project.github_url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className={`group inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl font-medium border transition-all duration-300 ${
-                        drakeMode
-                          ? 'border-[#334155] hover:bg-[#050A30] text-[#cbd5e1] hover:text-white'
-                          : 'border-gray-300 hover:bg-white text-black hover:text-black shadow-sm hover:shadow'
+                      className={`group inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl font-semibold text-sm border transition-all duration-300 ${
+                        dark
+                          ? 'bg-white/5 border-white/15 text-gray-200 hover:bg-white/10 hover:text-white'
+                          : 'bg-white border-violet-200 text-gray-800 hover:bg-violet-50 shadow-sm'
                       }`}
                     >
                       <Github className="w-4 h-4" />
-                      <span>View Source Code</span>
+                      <span>{t('portfolio.view_code', { defaultValue: 'View Source Code' })}</span>
                     </a>
                   )
                 )}
@@ -238,99 +332,145 @@ const ProjectDetails = () => {
             </div>
           </header>
 
-          {/* Main Content */}
-          <div className="grid lg:grid-cols-3 gap-12">
-            {/* Project Details */}
+          {/* Main Content Grid */}
+          <div className="grid lg:grid-cols-3 gap-10">
+            {/* Left 2 Columns: Overview, ERP Architecture Modules, Features */}
             <div className="lg:col-span-2 space-y-12">
               {/* Overview */}
-              <section className="space-y-6">
-                <h2 className={`text-2xl font-bold ${drakeMode ? 'text-white' : 'text-black'
-                  }`}>
-                  Project Overview
+              <SpotlightCard
+                maxTilt={2}
+                className={`rounded-3xl p-7 sm:p-8 border ${
+                  dark ? 'bg-white/[0.03] border-white/10' : 'bg-white border-violet-100 shadow-sm'
+                }`}
+              >
+                <h2 className="text-2xl font-bold font-head mb-4">
+                  {isFr ? 'Présentation Générale du Projet' : 'Project Overview'}
                 </h2>
-                <div className={`prose prose-lg max-w-none ${drakeMode ? 'prose-invert' : ''
-                  }`}>
+                <div className="space-y-4">
                   {project.description?.split('\n\n').map((paragraph, idx) => (
-                    <p key={idx} className="leading-relaxed">
+                    <p
+                      key={idx}
+                      className={`leading-relaxed text-sm sm:text-base ${
+                        dark ? 'text-gray-300' : 'text-gray-700'
+                      }`}
+                    >
                       {paragraph}
                     </p>
                   ))}
                 </div>
-              </section>
+              </SpotlightCard>
 
-              {/* Key Features */}
-              {project.features && project.features.length > 0 && (
+              {/* Special ERP System Architecture Breakdown (Shown for ENCG ERP) */}
+              {isEncgErp && (
                 <section className="space-y-6">
-                  <h2 className={`text-2xl font-bold ${drakeMode ? 'text-white' : 'text-black'
-                    }`}>
-                    Key Features
-                  </h2>
-                  <div className="grid sm:grid-cols-2 gap-4">
-                    {project.features.map((feature, idx) => (
-                      <div
-                        key={idx}
-                        className={`p-4 rounded-xl border ${drakeMode
-                          ? 'border-[#334155] bg-[#050A30]/50'
-                          : 'border-gray-200 bg-white'
+                  <div className="flex items-center gap-3">
+                    <div className="p-2.5 rounded-xl bg-gradient-to-br from-violet-500 to-pink-500 text-white">
+                      <Cpu className="w-5 h-5" />
+                    </div>
+                    <div>
+                      <h2 className="text-2xl font-bold font-head">
+                        {isFr
+                          ? 'Architecture Système & Modules de l’ERP (ENCG Fès)'
+                          : 'ERP System Architecture & Core Modules'}
+                      </h2>
+                      <p className={`text-xs ${dark ? 'text-gray-400' : 'text-gray-500'}`}>
+                        {isFr
+                          ? 'Digitalisation totale des flux administratifs et de la scolarité'
+                          : 'Complete digitalization of academic and administrative workflows'}
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="grid sm:grid-cols-2 gap-5">
+                    {erpModules.map((mod, i) => {
+                      const Icon = mod.icon
+                      return (
+                        <SpotlightCard
+                          key={i}
+                          maxTilt={3}
+                          className={`rounded-2xl p-6 border ${
+                            dark
+                              ? 'bg-white/[0.04] border-white/10 hover:border-violet-500/40'
+                              : 'bg-white border-violet-100 hover:border-violet-300 shadow-sm'
                           }`}
-                      >
-                        <div className="flex items-start gap-3">
-                          <div className={`p-2 rounded-lg ${drakeMode ? 'bg-blue-900/40' : 'bg-blue-50'
-                            }`}>
-                            <Code className={`w-5 h-5 ${drakeMode ? 'text-blue-400' : 'text-blue-600'
-                              }`} />
+                        >
+                          <div className="flex items-center gap-3 mb-3">
+                            <div
+                              className={`p-2.5 rounded-xl ${
+                                dark
+                                  ? 'bg-violet-500/15 text-violet-300'
+                                  : 'bg-violet-50 text-violet-600'
+                              }`}
+                            >
+                              <Icon className="w-5 h-5" />
+                            </div>
+                            <h3 className="font-bold font-head text-base">{mod.title}</h3>
                           </div>
-                          <span className={`font-medium ${drakeMode ? 'text-white' : 'text-black'
-                            }`}>
-                            {feature}
-                          </span>
-                        </div>
-                      </div>
-                    ))}
+                          <p
+                            className={`text-xs sm:text-sm leading-relaxed ${
+                              dark ? 'text-gray-300' : 'text-gray-600'
+                            }`}
+                          >
+                            {mod.desc}
+                          </p>
+                        </SpotlightCard>
+                      )
+                    })}
                   </div>
                 </section>
               )}
 
-              {/* Gallery */}
-              {project.gallery_urls && project.gallery_urls.length > 0 && (
-                <section className="space-y-6">
-                  <h2 className={`text-2xl font-bold ${drakeMode ? 'text-white' : 'text-black'
-                    }`}>
-                    Project Gallery
+              {/* Key Features */}
+              {project.features && project.features.length > 0 && (
+                <section className="space-y-5">
+                  <h2 className="text-2xl font-bold font-head">
+                    {isFr ? 'Fonctionnalités Clés' : 'Key Features'}
                   </h2>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    {project.gallery_urls.map((url, idx) => (
-                      <div
+                  <div className="grid sm:grid-cols-2 gap-4">
+                    {project.features.map((feature, idx) => (
+                      <SpotlightCard
                         key={idx}
-                        className="group relative rounded-2xl overflow-hidden border border-gray-200"
+                        maxTilt={3}
+                        className={`p-4 rounded-2xl border ${
+                          dark
+                            ? 'border-white/10 bg-white/[0.03]'
+                            : 'border-violet-100 bg-white shadow-2xs'
+                        }`}
                       >
-                        <img
-                          src={url}
-                          alt={`${project.title} - Screenshot ${idx + 1}`}
-                          className="w-full h-48 object-cover transition-transform duration-300 group-hover:scale-105"
-                          loading="lazy"
-                        />
-                        <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-                      </div>
+                        <div className="flex items-start gap-3">
+                          <div
+                            className={`p-2 rounded-xl shrink-0 ${
+                              dark
+                                ? 'bg-violet-500/15 text-violet-300'
+                                : 'bg-violet-50 text-violet-600'
+                            }`}
+                          >
+                            <Code className="w-4 h-4" />
+                          </div>
+                          <span className="text-xs sm:text-sm font-medium leading-relaxed">
+                            {feature}
+                          </span>
+                        </div>
+                      </SpotlightCard>
                     ))}
                   </div>
                 </section>
               )}
             </div>
 
-            {/* Sidebar */}
-            <div className="space-y-8">
+            {/* Right Sidebar */}
+            <div className="space-y-7">
               {/* Tech Stack */}
-              <aside className={`rounded-2xl p-6 border ${drakeMode
-                ? 'border-[#334155] bg-[#050A30]/50'
-                : 'border-gray-200 bg-white'
-                }`}>
-                <div className="flex items-center gap-2 mb-6">
-                  <Layers className={`w-5 h-5 ${drakeMode ? 'text-cyan-400' : 'text-blue-600'
-                    }`} />
-                  <h3 className={`text-lg font-bold ${drakeMode ? 'text-white' : 'text-black'
-                    }`}>
-                    Tech Stack
+              <SpotlightCard
+                maxTilt={3}
+                className={`rounded-3xl p-6 border ${
+                  dark ? 'border-white/10 bg-white/[0.03]' : 'border-violet-100 bg-white shadow-sm'
+                }`}
+              >
+                <div className="flex items-center gap-2.5 mb-5">
+                  <Layers className="w-5 h-5 text-violet-400" />
+                  <h3 className="text-lg font-bold font-head">
+                    {isFr ? 'Technologies Utilisées' : 'Tech Stack'}
                   </h3>
                 </div>
 
@@ -344,35 +484,33 @@ const ProjectDetails = () => {
                         key={idx}
                         name={techName}
                         imageUrl={techImage}
-                        darkMode={drakeMode}
+                        darkMode={dark}
                       />
                     )
                   })}
                 </div>
-              </aside>
+              </SpotlightCard>
 
-              {/* Project Stats */}
-              <aside className={`rounded-2xl p-6 border ${drakeMode
-                ? 'border-[#334155] bg-[#050A30]/50'
-                : 'border-gray-200 bg-white'
-                }`}>
-                <h3 className={`text-lg font-bold mb-6 ${drakeMode ? 'text-white' : 'text-black'
-                  }`}>
-                  Project Details
+              {/* Project Metadata */}
+              <SpotlightCard
+                maxTilt={3}
+                className={`rounded-3xl p-6 border ${
+                  dark ? 'border-white/10 bg-white/[0.03]' : 'border-violet-100 bg-white shadow-sm'
+                }`}
+              >
+                <h3 className="text-lg font-bold font-head mb-5">
+                  {isFr ? 'Informations du Projet' : 'Project Details'}
                 </h3>
 
                 <div className="space-y-4">
                   {project.duration && (
-                    <div className="flex items-center gap-3">
-                      <Clock className={`w-5 h-5 ${drakeMode ? 'text-gray-400' : 'text-gray-600'
-                        }`} />
+                    <div className="flex items-start gap-3">
+                      <Clock className="w-5 h-5 text-violet-400 shrink-0 mt-0.5" />
                       <div>
-                        <p className={`text-sm font-medium ${drakeMode ? 'text-gray-300' : 'text-gray-700'
-                          }`}>
-                          Duration
+                        <p className="text-xs font-bold uppercase tracking-wider text-violet-400">
+                          {isFr ? 'Durée / Cadre' : 'Duration'}
                         </p>
-                        <p className={`text-sm ${drakeMode ? 'text-gray-400' : 'text-gray-600'
-                          }`}>
+                        <p className={`text-sm ${dark ? 'text-gray-300' : 'text-gray-700'}`}>
                           {project.duration}
                         </p>
                       </div>
@@ -380,16 +518,13 @@ const ProjectDetails = () => {
                   )}
 
                   {project.team_size && (
-                    <div className="flex items-center gap-3">
-                      <Users className={`w-5 h-5 ${drakeMode ? 'text-gray-400' : 'text-gray-600'
-                        }`} />
+                    <div className="flex items-start gap-3">
+                      <Users className="w-5 h-5 text-pink-400 shrink-0 mt-0.5" />
                       <div>
-                        <p className={`text-sm font-medium ${drakeMode ? 'text-gray-300' : 'text-gray-700'
-                          }`}>
-                          Team Size
+                        <p className="text-xs font-bold uppercase tracking-wider text-pink-400">
+                          {isFr ? 'Équipe / Jury' : 'Team & Jury'}
                         </p>
-                        <p className={`text-sm ${drakeMode ? 'text-gray-400' : 'text-gray-600'
-                          }`}>
+                        <p className={`text-sm ${dark ? 'text-gray-300' : 'text-gray-700'}`}>
                           {project.team_size}
                         </p>
                       </div>
@@ -397,46 +532,45 @@ const ProjectDetails = () => {
                   )}
 
                   {project.role && (
-                    <div className="flex items-center gap-3">
-                      <div className={`p-2 rounded-lg ${drakeMode ? 'bg-purple-900/40' : 'bg-purple-50'
-                        }`}>
-                        <Users className={`w-5 h-5 ${drakeMode ? 'text-purple-400' : 'text-purple-600'
-                          }`} />
-                      </div>
+                    <div className="flex items-start gap-3">
+                      <Code className="w-5 h-5 text-cyan-400 shrink-0 mt-0.5" />
                       <div>
-                        <p className={`text-sm font-medium ${drakeMode ? 'text-gray-300' : 'text-gray-700'
-                          }`}>
-                          My Role
+                        <p className="text-xs font-bold uppercase tracking-wider text-cyan-400">
+                          {isFr ? 'Mon Rôle' : 'My Role'}
                         </p>
-                        <p className={`text-sm ${drakeMode ? 'text-gray-400' : 'text-gray-600'
-                          }`}>
+                        <p className={`text-sm ${dark ? 'text-gray-300' : 'text-gray-700'}`}>
                           {project.role}
                         </p>
                       </div>
                     </div>
                   )}
                 </div>
-              </aside>
+              </SpotlightCard>
 
               {/* Challenges & Solutions */}
               {(project.challenges || project.solutions) && (
-                <aside className={`rounded-2xl p-6 border ${drakeMode
-                  ? 'border-[#334155] bg-[#050A30]/50'
-                  : 'border-gray-200 bg-white'
-                  }`}>
-                  <h3 className={`text-lg font-bold mb-6 ${drakeMode ? 'text-white' : 'text-black'
-                    }`}>
-                    Challenges & Solutions
+                <SpotlightCard
+                  maxTilt={3}
+                  className={`rounded-3xl p-6 border ${
+                    dark
+                      ? 'border-white/10 bg-white/[0.03]'
+                      : 'border-violet-100 bg-white shadow-sm'
+                  }`}
+                >
+                  <h3 className="text-lg font-bold font-head mb-5">
+                    {isFr ? 'Défis & Solutions Techniques' : 'Challenges & Solutions'}
                   </h3>
 
                   {project.challenges && (
                     <div className="mb-4">
-                      <h4 className={`text-sm font-semibold mb-2 ${drakeMode ? 'text-gray-300' : 'text-gray-700'
-                        }`}>
-                        Challenges
+                      <h4 className="text-xs font-bold uppercase tracking-wider text-pink-400 mb-1.5">
+                        {isFr ? 'Problématique & Défis' : 'Challenges'}
                       </h4>
-                      <p className={`text-sm ${drakeMode ? 'text-gray-400' : 'text-gray-600'
-                        }`}>
+                      <p
+                        className={`text-xs sm:text-sm leading-relaxed ${
+                          dark ? 'text-gray-300' : 'text-gray-600'
+                        }`}
+                      >
                         {project.challenges}
                       </p>
                     </div>
@@ -444,55 +578,57 @@ const ProjectDetails = () => {
 
                   {project.solutions && (
                     <div>
-                      <h4 className={`text-sm font-semibold mb-2 ${drakeMode ? 'text-gray-300' : 'text-gray-700'
-                        }`}>
-                        Solutions
+                      <h4 className="text-xs font-bold uppercase tracking-wider text-emerald-400 mb-1.5">
+                        {isFr ? 'Architecture & Solution Apportée' : 'Solutions'}
                       </h4>
-                      <p className={`text-sm ${drakeMode ? 'text-gray-400' : 'text-gray-600'
-                        }`}>
+                      <p
+                        className={`text-xs sm:text-sm leading-relaxed ${
+                          dark ? 'text-gray-300' : 'text-gray-600'
+                        }`}
+                      >
                         {project.solutions}
                       </p>
                     </div>
                   )}
-                </aside>
+                </SpotlightCard>
               )}
             </div>
           </div>
 
           {/* Premium CTA Section */}
           <div className="mt-20">
-            <div className={`relative overflow-hidden rounded-3xl p-8 md:p-12 ${drakeMode
-              ? 'bg-gradient-to-br from-violet-600/20 via-[#0d0d1a] to-pink-500/20 border border-violet-500/30'
-              : 'bg-gradient-to-br from-violet-600 via-purple-600 to-pink-500 text-white shadow-2xl shadow-violet-500/20'
-              }`}>
-              {/* Decorative elements */}
-              <div className="absolute top-0 right-0 -u-translate-y-1/2 u-translate-x-1/2 w-64 h-64 bg-white/10 rounded-full blur-3xl pointer-events-none"></div>
-              <div className="absolute bottom-0 left-0 u-translate-y-1/2 -u-translate-x-1/2 w-64 h-64 bg-pink-500/10 rounded-full blur-3xl pointer-events-none"></div>
-
+            <div
+              className={`relative overflow-hidden rounded-3xl p-8 md:p-12 ${
+                dark
+                  ? 'bg-gradient-to-br from-violet-600/20 via-[#0d0d1a] to-pink-500/20 border border-violet-500/30'
+                  : 'bg-gradient-to-br from-violet-600 via-purple-600 to-pink-500 text-white shadow-2xl shadow-violet-500/20'
+              }`}
+            >
               <div className="relative z-10 flex flex-col lg:flex-row items-center justify-between gap-8 text-center lg:text-left">
                 <div className="max-w-2xl">
-                  <h2 className="text-3xl md:text-4xl font-bold mb-4 tracking-tight text-white">
+                  <h2 className="text-3xl md:text-4xl font-bold mb-3 tracking-tight text-white font-head">
                     {t('contact.work_together', { defaultValue: 'Interested in this project?' })}
                   </h2>
-                  <p className={`text-lg md:text-xl ${drakeMode ? 'text-gray-300' : 'text-violet-50'}`}>
-                    {t('contact.subtitle', { defaultValue: "Want to discuss similar projects or have questions about the implementation? Let's build something amazing together." })}
+                  <p className={`text-base md:text-lg ${dark ? 'text-gray-300' : 'text-violet-50'}`}>
+                    {t('contact.subtitle')}
                   </p>
                 </div>
 
                 <div className="flex flex-col sm:flex-row gap-4 w-full sm:w-auto shrink-0">
                   <Link
                     to="/#contact"
-                    className={`inline-flex items-center justify-center gap-2 px-8 py-4 rounded-2xl font-bold transition-all duration-300 transform hover:scale-105 active:scale-95 ${drakeMode
-                      ? 'bg-gradient-to-r from-violet-500 to-pink-500 text-white shadow-lg shadow-violet-500/25'
-                      : 'bg-white text-violet-700 hover:bg-violet-50 shadow-xl'
-                      }`}
+                    className={`inline-flex items-center justify-center gap-2 px-8 py-4 rounded-2xl font-bold transition-all duration-300 transform hover:scale-105 ${
+                      dark
+                        ? 'bg-gradient-to-r from-violet-500 to-pink-500 text-white shadow-lg shadow-violet-500/25'
+                        : 'bg-white text-violet-700 hover:bg-violet-50 shadow-xl'
+                    }`}
                   >
                     <MessageSquare className="w-5 h-5" />
                     {t('contact.get_in_touch', { defaultValue: 'Get In Touch' })}
                   </Link>
                   <button
                     onClick={handleBack}
-                    className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-2xl font-bold transition-all duration-300 transform hover:scale-105 active:scale-95 border-2 border-white/25 hover:bg-white/10 text-white backdrop-blur-sm"
+                    className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-2xl font-bold transition-all duration-300 transform hover:scale-105 border-2 border-white/25 hover:bg-white/10 text-white backdrop-blur-sm"
                   >
                     <Rocket className="w-5 h-5" />
                     {t('portfolio.view_more', { defaultValue: 'View More Projects' })}

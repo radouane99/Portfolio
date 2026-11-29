@@ -262,19 +262,42 @@ function ProjectForm({ project = null, onSave, onCancel, loading = false }) {
         )}
       </div>
 
-      {/* GitHub URL */}
-      <div>
-        <label className="block text-sm font-semibold text-white mb-2">
-          GitHub URL
-        </label>
-        <input
-          type="url"
-          name="github_url"
-          value={formData.github_url}
-          onChange={handleInputChange}
-          className="w-full px-4 py-3 rounded-xl bg-white/5 border-2 border-white/10 focus:border-cyan-400 text-white placeholder-gray-400 focus:outline-none transition-all"
-          placeholder="https://github.com/username/repo"
-        />
+      {/* GitHub URL & Private Repository Toggle */}
+      <div className="space-y-3">
+        <div className="flex items-center justify-between">
+          <label className="block text-sm font-semibold text-white">
+            GitHub URL
+          </label>
+          <label className="cursor-target inline-flex items-center gap-2 text-xs font-semibold text-amber-300 cursor-pointer">
+            <input
+              type="checkbox"
+              checked={formData.github_url === 'private'}
+              onChange={(e) =>
+                setFormData((prev) => ({
+                  ...prev,
+                  github_url: e.target.checked ? 'private' : '',
+                }))
+              }
+              className="rounded border-white/20 bg-white/10 text-violet-500 focus:ring-violet-500"
+            />
+            <span>🔒 Private / Confidential Repository</span>
+          </label>
+        </div>
+
+        {formData.github_url !== 'private' ? (
+          <input
+            type="url"
+            name="github_url"
+            value={formData.github_url}
+            onChange={handleInputChange}
+            className="w-full px-4 py-3 rounded-xl bg-white/5 border-2 border-white/10 focus:border-violet-400 text-white placeholder-gray-400 focus:outline-none transition-all"
+            placeholder="https://github.com/username/repo"
+          />
+        ) : (
+          <div className="px-4 py-3 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-300 text-xs font-mono">
+            🔒 This project will display a &quot;Private Repo / Code Privé&quot; badge on the portfolio.
+          </div>
+        )}
       </div>
 
       {/* Live URL */}

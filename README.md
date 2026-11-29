@@ -1,245 +1,82 @@
-# EL-ASRI — Professional Portfolio Website
+<div align="center">
 
-A modern, full-featured portfolio website built with React and Vite, showcasing the work and skills of Radouane El-ASRI. Features a beautiful single-page design with dark mode, multi-language support, dynamic project management, and a comprehensive admin dashboard.
+# ⚡ Radouane EL-ASRI — Engineering Portfolio
 
+**Full-Stack Software Engineer • AI & Open-Weight LLMs • ISTQB® Certified Tester**  
+📍 Fez, Morocco 🇲🇦 | 🌐 **[Live Portfolio: radouane.elasri.cloud](https://radouane.elasri.cloud)**
 
-## 🌟 Features
+[![Live Website](https://img.shields.io/badge/Website-radouane.elasri.cloud-8b5cf6?style=for-the-badge&logo=googlechrome&logoColor=white)](https://radouane.elasri.cloud)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-Radouane_EL--ASRI-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://linkedin.com/in/radouane-elasri)
+[![React 19](https://img.shields.io/badge/React-19.1-61DAFB?style=for-the-badge&logo=react&logoColor=black)](https://react.dev)
+[![Tailwind v4](https://img.shields.io/badge/Tailwind_CSS-v4-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white)](https://tailwindcss.com)
+[![Supabase](https://img.shields.io/badge/Supabase-Full--Stack-3ECF8E?style=for-the-badge&logo=supabase&logoColor=white)](https://supabase.com)
 
-### Core Features
-- **Modern Single-Page Design** - Smooth scrolling navigation between sections
-- **Smart Dark Mode ("Drake Mode")** - Automatic system theme detection + manual toggle with persistent storage
-- **Interactive Project Gallery** - Premium image slider with smooth Framer Motion transitions and full-screen lightbox
-- **Multi-Language Support** - English and French (i18next)
-- **Responsive Design** - Fully optimized for mobile, tablet, and desktop
-- **Custom Animations** - GSAP animations, custom target-cursor effects, and smooth transitions
-- **Preloader** - Elegant loading animation on initial page load
-- **AI Portfolio Assistant** - Responsive AI chatbot powered by Google Gemini 2.5 Flash and Supabase Edge Functions
+![Social Preview](./public/og-preview.jpg)
 
-### Portfolio Sections
-1. **Home** - Hero section with profile photo, introduction, and premium CTA buttons
-2. **About** - Work experience and education timeline with animated tech loops
-3. **Skills/Projects** - Dynamic project showcase with advanced filtering and deep-dive detail pages
-4. **Certificates** - Dedicated page for professional certifications with verification links
-5. **AI ChatBot** - Interactive assistant for quick questions about skills, projects, and contact info
-6. **Contact** - Premium contact form with Web3Forms integration and social links
-
-### Admin Dashboard
-- **Protected Routes** - Secure authentication via Supabase
-- **Project Management** - Add, edit, and manage portfolio projects with **unlimited gallery images**
-- **Technology Management** - Manage technology stack with image uploads
-- **Certificate Management** - Upload and organize certificates
-- **AI Configuration** - Deploy and manage AI Edge Functions
-- **Real-time Updates** - Changes reflect immediately on the portfolio via Supabase listeners
-
-### Technical Features
-- **Centralized Theme Architecture** - Global `ThemeContext` managing "Drake Mode" across all pages and hooks
-- **Supabase Integration** - High-performance backend database and storage for projects, technologies, and certificates
-- **Dynamic Content** - All portfolio content managed through a unified Supabase schema
-- **Asset Storage** - Automated bucket management for project galleries and tech logos
-- **Edge Functions** - Serverless AI logic for the Portfolio Assistant
-- **Form Handling** - Secured contact form with Web3Forms API integration
-
-## 🛠️ Tech Stack
-
-### Frontend
-- **React 19** - Modern React with hooks
-- **Vite 7** - Fast build tool and dev server
-- **Tailwind CSS 4** - Utility-first CSS framework
-- **React Router DOM** - Client-side routing
-- **Framer Motion** - Animation library
-- **GSAP** - Advanced animations
-- **i18next** - Internationalization
-- **Lucide React** - Icon library
-- **React Icons** - Additional icons
-
-### Backend & Services
-- **Supabase** - Backend as a Service (Database, Auth, Storage, Edge Functions)
-- **Google AI Studio** - Gemini 2.5 Flash for the AI assistant
-- **Web3Forms** - Contact form handling
-
-### Development Tools
-- **ESLint** - Code linting
-- **TypeScript Types** - Type definitions for React
-
-## 📸 Screen Tests (Cyber-Elegant Redesign)
-
-### Desktop View
-![Desktop View - Portfolio](./screenshots/desktop-portfolio.png)
-![Desktop View - Portfolio](./screenshots/desktop-dashboard.png)
-![Desktop View - Admin Dashboard](./screenshots/desktop-admin.png)
-
-
-> **Note**: Screenshot image files are located in the `screenshots/` directory of this repository.
-
-
-### Technology Icons
-- React, Node.js, TypeScript, Python, Java, AngularJS
-- Spring Boot, PostgreSQL, Supabase, MongoDB
-- Tailwind CSS, Figma, GitHub, Selenium
-- And many more technology logos in `src/assets/img/`
-
-### Project Images
-- `src/assets/img/Healthcare.jpg` - Default project image
-- Project images are stored in Supabase Storage and can be managed via the dashboard
-
-### UI Elements
-- Hand icon, arrow icons, download icon
-- Menu icons (light/dark variants)
-- Various UI component icons
-
-## 📋 Prerequisites
-
-- **npm** or **yarn**
-- **Supabase Account** - For backend services
-- **Web3Forms API Key** - For contact form (optional)
-
-## 🚀 Installation
-
-1. **Clone the repository**
-   ```bash
-   git clone <repository-url>
-   cd Portfolio
-   ```
-
-2. **Install dependencies**
-   ```bash
-   npm install
-   ```
-
-3. **Set up environment variables**
-   Create a `.env` file in the root directory:
-   ```env
-   VITE_SUPABASE_URL=your_supabase_url
-   VITE_SUPABASE_ANON_KEY=your_supabase_anon_key
-   VITE_WEB3FORMS_KEY=your_web3forms_key
-GOOGLE_API_KEY=your_google_ai_studio_key (set in Supabase Secrets)
-   ```
-
-4. **Set up Supabase**
-   - Create a Supabase project
-   - Run the migration scripts in `supabase/` directory
-   - Set up storage buckets for images
-   - See `SUPABASE_SETUP.md` for detailed instructions
-
-5. **Start development server**
-   ```bash
-   npm run dev
-   ```
-
-## 📜 Available Scripts
-
-- `npm run dev` - Start Vite development server
-- `npm run build` - Build production bundle
-- `npm run preview` - Preview production build locally
-- `npm run lint` - Run ESLint
-- `npm run predeploy` - Build before deployment
-- `npm run deploy` - Deploy to GitHub Pages
-
-## 📁 Project Structure
-
-```
-Portfolio/
-├── public/                 # Static assets
-├── src/
-│   ├── assets/
-│   │   └── img/           # Images (profile photos, logos, icons)
-│   ├── components/        # React components
-│   │   ├── Home.jsx       # Hero section with profile photo
-│   │   ├── About.jsx      # Work experience & education
-│   │   ├── MySkills.jsx   # Projects showcase
-│   │   ├── Contact.jsx    # Contact form & footer
-│   │   ├── Navbar.jsx     # Navigation bar
-│   │   ├── Preloader.jsx  # Loading animation
-│   │   └── dashboard/     # Admin dashboard components
-│   ├── contexts/          # React contexts (Auth, Theme)
-│   ├── hooks/             # Custom hooks (TargetCursor, LogoLoop)
-│   ├── lib/               # Utilities (Supabase client, storage)
-│   ├── locales/           # Translation files (en, fr)
-│   ├── pages/             # Page components
-│   ├── services/          # API services (projects, certificates, technologies)
-│   ├── App.jsx            # Main app component with routing
-│   ├── main.jsx           # React entry point
-│   └── index.css          # Tailwind CSS imports
-├── supabase/              # Database migrations and Edge Functions
-│   ├── functions/         # Supabase Edge Functions
-│   │   └── portfolio-chat # AI assistant logic
-│   └── migrations/        # SQL schema migrations
-├── index.html             # HTML entry point
-├── vite.config.js         # Vite configuration
-├── package.json           # Dependencies
-└── README.md             # This file
-```
-
-## 🎨 Customization
-
-### Profile Photo
-Replace `src/assets/img/Radouane.jpg` with your own profile photo. The image should be square or portrait orientation for best results.
-
-### Colors & Themes
-- **Light mode background**: `#eff9ff` (Soft Slate Blue)
-- **Dark mode background**: `#050A30` (Deep Space Navy)
-- **Accent colors**: Cyan (`#22d3ee`) and Blue (`#2563eb`)
-- **Glassmorphism**: Extensive use of backdrop-blur and semi-transparent layers for a premium feel
-- **Global Tokens**: Colors are managed via `ThemeContext` and standardized Tailwind classes
-
-### Content Management
-- **Projects**: Manage via `/dashboard/projects`
-- **Technologies**: Manage via `/dashboard/technologies`
-- **Certificates**: Manage via `/dashboard/certificates`
-- **Profile Info**: Edit in `src/components/Home.jsx` and `src/components/About.jsx`
-
-### Translations
-Edit translation files in:
-- `src/locales/en/translation.json`
-- `src/locales/fr/translation.json`
-
-## 🌐 Deployment
-
-The project is configured for GitHub Pages deployment:
-- Base path: `/`
-- Build output: `dist/`
-- Deploy command: `npm run deploy`
-
-See `GITHUB_PAGES_SETUP.md` for detailed deployment instructions.
-
-## 📝 Additional Documentation
-
-- `SUPABASE_SETUP.md` - Supabase configuration guide
-- `SUPABASE_STORAGE_SETUP.md` - Image storage setup
-- `DASHBOARD_SETUP.md` - Admin dashboard setup
-- `TECHNOLOGIES_SETUP.md` - Technology management guide
-- `ENV_SETUP.md` - Environment variables configuration
-- `QUICK_START.md` - Quick start guide
-
-## 🎯 Key Features Explained
-
-### Dark Mode (Drake Mode)
-Toggle between light and dark themes using the theme button in the navbar. The entire UI adapts with appropriate color schemes.
-
-### Custom Cursor
-Interactive custom cursor that follows mouse movement with smooth animations.
-
-### Smooth Scrolling
-Navigation links smoothly scroll to sections using anchor links (`#home`, `#about`, etc.).
-
-### Dynamic Projects
-Projects are fetched from Supabase and can be filtered by category (Full-stack, AI/ML, Data).
-
-### Multi-language
-Switch between English and French using the language switcher in the navbar.
-
-## 📞 Contact
-
-- **Email**: radouane.elasri@usmba.ac.ma
-- **Phone**: +212 6 09 36 53 49
-- **Location**: FEZ, Morocco
-- **GitHub**: [radouane99](https://github.com/radouane99)
-- **LinkedIn**: [radouaneelasri](https://www.linkedin.com/in/radouaneelasri)
-
-## 📄 License
-
-MIT License - see LICENSE file for details.
+</div>
 
 ---
 
-Built with ❤️ by  Radouane EL-ASRI
+## 🏆 Flagship Highlights & Hackathon Awards
+
+- 🥇 **1st Place Winner** — **Build with Gemma AI Hackathon** (*Technopark Casablanca, July 2026* • GDGC ENSAB × Google Gemma Team × AI Crafters)
+- 🚀 **Galactic Problem Solver** — **2026 NASA Space Apps Challenge** (*November 2026* • Certified by NASA Program Scientist Marc Kuchner)
+- 🇲🇦 **Selected National AI Talent** — **Rally IA Future Lab (RallyIA Hackathon)** (*Merzouga, June 2026* • Ministry of Digital Transition — *AI Made in Morocco*)
+- 🛡️ **ISTQB® Certified Tester (CTFL)** — International Software Testing Certification (*GASQ*)
+- 🎓 **ENCG ERP (PFA 2025/2026 — UPF × ENCG Fès - USMBA)** — Full-Stack Integrated ERP for total administrative and academic (*scolarité*) digitalization
+
+---
+
+## ✨ Key Portfolio Features
+
+1. **Interactive 3D & Glassmorphic UI/UX**
+   - Custom Geometric Vector SVG Brand Monogram (`BrandLogo.jsx`)
+   - Ambient Mouse-Following Spotlight & Constellation Canvas (`InteractiveBackground.jsx`)
+   - 3D Perspective Tilt + Radial Mouse Spotlight Cards (`SpotlightCard.jsx`)
+   - Right-side Scroll-Spy Section Dots (`ScrollSpyDots.jsx`) & Custom GSAP Target Cursor (`TargetCursor.jsx`)
+2. **Developer-First Experience**
+   - **`⌘K / Ctrl+K` Global Command Palette** (`CommandPalette.jsx`) for instant navigation, CV download, vCard export, and theme/language switching
+   - **Engineering DNA Bento Grid** (`EngineeringBento.jsx`) with an interactive CLI terminal (`$ whoami`, `$ hackathons`, `$ stack`, `$ contact`) & live GitHub API activity pulse
+3. **AI Portfolio Assistant (Gemini 2.5 Flash)**
+   - Integrated AI Chatbot (`ChatBot.jsx`) powered by a Supabase Edge Function (`supabase/functions/portfolio-chat/index.ts`) with resilient local knowledge fallback
+4. **Full-Stack Admin Dashboard (`/dashboard`)**
+   - Protected by Supabase Auth (Email/Password + Google & GitHub OAuth)
+   - Complete CRUD management for **Projects**, **Hackathons & Certificates**, **Technologies**, **Resume/CV PDF Uploader**, and **Recruiter Engagement Analytics**
+5. **Local & National SEO Architecture (Fès & Morocco)**
+   - Rich `Schema.org` JSON-LD `@graph` (`Person`, `ProfessionalService`, `ItemList`, `FAQPage`), `hreflang="fr-MA"`, `sitemap.xml`, and `robots.txt`
+
+---
+
+## 🛠️ Tech Stack
+
+| Layer | Technologies |
+| :--- | :--- |
+| **Frontend & UI** | React 19, Vite 7, Tailwind CSS v4, Framer Motion, GSAP, Lucide Icons |
+| **Backend & Cloud** | Supabase (PostgreSQL, Auth, Storage, Deno Edge Functions), Node.js, Spring Boot |
+| **AI & Automation** | Google Gemini 2.5 Flash, Google Gemma Open-Weight LLMs, Python, Selenium E2E |
+| **Internationalization** | `i18next` & `react-i18next` (Bilingual Français / English) |
+
+---
+
+## 🚀 Quick Start
+
+```bash
+# 1. Install dependencies
+npm install
+
+# 2. Start local development server
+npm run dev
+
+# 3. Build & deploy to GitHub Pages (radouane.elasri.cloud)
+npm run build
+npm run deploy
+```
+
+---
+
+## 📬 Contact
+
+- **Website:** [https://radouane.elasri.cloud](https://radouane.elasri.cloud)
+- **Email:** [radouane.elasri@usmba.ac.ma](mailto:radouane.elasri@usmba.ac.ma)
+- **LinkedIn:** [linkedin.com/in/radouane-elasri](https://linkedin.com/in/radouane-elasri)
+- **GitHub:** [github.com/radouane99](https://github.com/radouane99)

@@ -269,6 +269,86 @@ export default function ServicesWorkflow() {
             })}
           </div>
         </div>
+
+        {/* Semantic SEO FAQ & Regional Expertise Block (Fès & Maroc) */}
+        <div className="mt-20 max-w-4xl mx-auto reveal">
+          <div className="text-center mb-10">
+            <span
+              className={`text-xs font-mono font-bold uppercase tracking-widest ${
+                dark ? 'text-violet-400' : 'text-violet-600'
+              }`}
+            >
+              {isFr ? 'Questions Fréquentes • Fès & Maroc' : 'FAQ • Software Engineering in Fez & Morocco'}
+            </span>
+            <h3
+              className={`text-2xl sm:text-3xl font-bold font-head mt-1 ${
+                dark ? 'text-white' : 'text-gray-900'
+              }`}
+            >
+              {isFr
+                ? 'Expertise en Développement Web, ERP & IA au Maroc'
+                : 'Full-Stack, ERP & AI Development Expertise'}
+            </h3>
+          </div>
+
+          <div className="space-y-3.5">
+            {[
+              {
+                q: isFr
+                  ? 'Quels types de systèmes ERP et applications web développez-vous à Fès et au Maroc ?'
+                  : 'What types of ERP systems and web applications do you build in Fez and Morocco?',
+                a: isFr
+                  ? "Basé à Fès (Maroc), je conçois et développe des systèmes ERP sur mesure (comme ENCG ERP pour la digitalisation totale administrative et de la scolarité de l'ENCG Fès), des plateformes SaaS Full-Stack (React 19, TypeScript, Node.js, Spring Boot, PostgreSQL, Supabase) et des portails métiers sécurisés (RBAC) pour les institutions et entreprises à Fès, Casablanca, Rabat et à l'international."
+                  : 'Based in Fez, Morocco, I architect and build custom ERP platforms (such as ENCG ERP for the full administrative and academic digitalization of ENCG Fez), scalable SaaS web apps (React 19, TypeScript, Node.js, Spring Boot, PostgreSQL, Supabase), and secure role-based enterprise portals across Morocco and remotely.',
+              },
+              {
+                q: isFr
+                  ? 'Pourquoi choisir un développeur Full-Stack certifié ISTQB® avec une expertise IA ?'
+                  : 'Why work with an ISTQB® Certified Full-Stack & AI Engineer?',
+                a: isFr
+                  ? "La combinaison du développement Full-Stack, de l'Intelligence Artificielle (1er Prix au Build with Gemma Hackathon Casablanca, Rally IA Merzouga, NASA Space Apps) et de la certification internationale ISTQB® (tests automatisés Python/Selenium) garantit des applications modernes, intelligentes et livrées sans bugs critiques."
+                  : 'Combining Full-Stack engineering, award-winning AI integration (1st Place Build with Gemma Hackathon Casablanca, Rally IA Merzouga, NASA Space Apps), and international ISTQB® QA certification (automated Python/Selenium testing) ensures intelligent products shipped with zero critical defects.',
+              },
+              {
+                q: isFr
+                  ? 'Êtes-vous disponible pour des projets Freelance, stages PFE ou opportunités Ingénieur au Maroc ?'
+                  : 'Are you available for Freelance projects, internships, or Software Engineering roles in Morocco?',
+                a: isFr
+                  ? "Oui, je suis disponible à Fès et en télétravail partout au Maroc (Casablanca, Rabat, Tanger...) et à l'étranger pour des missions de développement Full-Stack, conception d'ERP, intégration IA ou opportunités d'ingénierie logicielle."
+                  : 'Yes, I am available in Fez and remotely across Morocco (Casablanca, Rabat, Tangier) and internationally for Full-Stack development, custom ERP engineering, AI integration, and software engineering opportunities.',
+              },
+            ].map((faq, i) => (
+              <details
+                key={i}
+                className={`cursor-target group rounded-2xl border p-5 transition-all duration-300 ${
+                  dark
+                    ? 'bg-white/[0.03] border-white/10 open:border-violet-500/40 open:bg-white/[0.05]'
+                    : 'bg-white border-violet-100 open:border-violet-300 shadow-2xs'
+                }`}
+              >
+                <summary
+                  className={`font-head font-bold text-sm sm:text-base cursor-pointer list-none flex items-center justify-between gap-4 ${
+                    dark ? 'text-white' : 'text-gray-900'
+                  }`}
+                >
+                  <span>{faq.q}</span>
+                  <span className="text-violet-400 font-mono text-lg transition-transform duration-300 group-open:rotate-45">
+                    +
+                  </span>
+                </summary>
+                <p
+                  className={`mt-3 pt-3 border-t text-xs sm:text-sm leading-relaxed ${
+                    dark
+                      ? 'border-white/10 text-gray-300'
+                      : 'border-violet-100 text-gray-600'
+                  }`}
+                >
+                  {faq.a}
+                </p>
+              </details>
+            ))}
+          </div>
+        </div>
       </div>
     </div>
   );
