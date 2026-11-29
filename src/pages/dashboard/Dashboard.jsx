@@ -9,7 +9,7 @@ import { getCertificates } from '../../services/certificatesService'
 import { getTechnologies } from '../../services/technologiesService'
 import { getHackathons } from '../../services/hackathonsService'
 import { getResumeUrl, uploadResume, resetToDefaultResume } from '../../services/resumeService'
-import { getAnalytics } from '../../services/analyticsService'
+import { getAnalytics, fetchGlobalAnalytics, getSavedGaId, saveGaId } from '../../services/analyticsService'
 
 function Dashboard() {
   const { user } = useAuth()
@@ -26,12 +26,25 @@ function Dashboard() {
   const [cvUploading, setCvUploading] = useState(false)
   const [cvMessage, setCvMessage] = useState(null)
   const [analytics, setAnalytics] = useState(() => getAnalytics())
+  const [gaInput, setGaInput] = useState(() => getSavedGaId())
+  const [gaSavedMsg, setGaSavedMsg] = useState(false)
 
   useEffect(() => {
     loadCounts()
     getResumeUrl().then((url) => setResumeUrl(url))
     setAnalytics(getAnalytics())
+    fetchGlobalAnalytics().then((globalData) => {
+      if (globalData) setAnalytics(globalData)
+    })
   }, [])
+
+  const handleSaveGaId = (e) => {
+    e.preventDefault()
+    const saved = saveGaId(gaInput)
+    setGaInput(saved)
+    setGaSavedMsg(true)
+    setTimeout(() => setGaSavedMsg(false), 2500)
+  }
 
   const handleCvUpload = async (e) => {
     const file = e.target.files?.[0]
@@ -188,9 +201,9 @@ function Dashboard() {
               </span>
             </div>
 
-            <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-5">
               {[
-                { label: 'Portfolio Visits', value: analytics.pageViews, icon: Eye, color: 'text-violet-400' },
+                { label: 'Total Global Visits', value: analytics.pageViews, icon: Eye, color: 'text-violet-400' },
                 { label: 'CV / Resume Opens', value: analytics.cvOpens, icon: FileText, color: 'text-pink-400' },
                 { label: 'Hackathon Cert Views', value: analytics.hackathonCertViews, icon: Trophy, color: 'text-amber-400' },
                 { label: 'WhatsApp / Contact Clicks', value: analytics.whatsappClicks, icon: MessageCircle, color: 'text-emerald-400' },
@@ -216,6 +229,42 @@ function Dashboard() {
                 )
               })}
             </div>
+
+            {/* Optional Google Analytics 4 (GA4) Quick Connect */}
+            <form
+              onSubmit={handleSaveGaId}
+              className={`pt-4 border-t flex flex-col sm:flex-row sm:items-center justify-between gap-3 ${
+                isDarkMode ? 'border-white/10' : 'border-slate-200'
+              }`}
+            >
+              <div className="text-xs">
+                <span className={`font-bold ${isDarkMode ? 'text-violet-300' : 'text-violet-700'}`}>
+                  Google Analytics 4 (Optional):
+                </span>{' '}
+                <span className={isDarkMode ? 'text-gray-400' : 'text-gray-500'}>
+                  Global visitor counters work automatically above. Paste a GA4 Measurement ID (G-XXXXXXX) for detailed geographic reports.
+                </span>
+              </div>
+              <div className="flex items-center gap-2 shrink-0">
+                <input
+                  type="text"
+                  value={gaInput}
+                  onChange={(e) => setGaInput(e.target.value)}
+                  placeholder="G-XXXXXXXXXX"
+                  className={`px-3 py-1.5 rounded-xl text-xs font-mono border focus:outline-none ${
+                    isDarkMode
+                      ? 'bg-white/5 border-white/15 text-white placeholder-gray-500 focus:border-violet-400'
+                      : 'bg-white border-slate-300 text-gray-900 placeholder-gray-400 focus:border-violet-500'
+                  }`}
+                />
+                <button
+                  type="submit"
+                  className="cursor-target px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-gradient-to-r from-violet-600 to-pink-500 text-white hover:opacity-95"
+                >
+                  {gaSavedMsg ? 'Saved ✓' : 'Connect GA4'}
+                </button>
+              </div>
+            </form>
           </div>
 
           {/* User Information, Resume / CV Manager & Quick Navigation */}
