@@ -12,7 +12,8 @@ import {
   Users,
   Code,
   MessageSquare,
-  Rocket
+  Rocket,
+  Lock
 } from 'lucide-react'
 import { Link } from 'react-router-dom'
 
@@ -204,19 +205,34 @@ const ProjectDetails = () => {
                   </a>
                 )}
 
-                {project.github_url && project.github_url !== '#' && (
-                  <a
-                    href={project.github_url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={`group inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl font-medium border transition-all duration-300 ${drakeMode
-                      ? 'border-[#334155] hover:bg-[#050A30] text-[#cbd5e1] hover:text-white'
-                      : 'border-gray-300 hover:bg-white text-black hover:text-black shadow-sm hover:shadow'
-                      }`}
+                {project.is_private_repo || project.github_url === 'private' ? (
+                  <div
+                    className={`inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl font-mono text-xs sm:text-sm font-semibold border ${
+                      drakeMode
+                        ? 'bg-amber-500/10 border-amber-500/30 text-amber-300'
+                        : 'bg-amber-50 border-amber-200 text-amber-800'
+                    }`}
                   >
-                    <Github className="w-4 h-4" />
-                    <span>View Source Code</span>
-                  </a>
+                    <Lock className="w-4 h-4 shrink-0" />
+                    <span>Private Repository (Confidential Institutional Code)</span>
+                  </div>
+                ) : (
+                  project.github_url &&
+                  project.github_url !== '#' && (
+                    <a
+                      href={project.github_url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={`group inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl font-medium border transition-all duration-300 ${
+                        drakeMode
+                          ? 'border-[#334155] hover:bg-[#050A30] text-[#cbd5e1] hover:text-white'
+                          : 'border-gray-300 hover:bg-white text-black hover:text-black shadow-sm hover:shadow'
+                      }`}
+                    >
+                      <Github className="w-4 h-4" />
+                      <span>View Source Code</span>
+                    </a>
+                  )
                 )}
               </div>
             </div>

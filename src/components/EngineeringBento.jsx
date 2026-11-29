@@ -72,6 +72,12 @@ export default function EngineeringBento() {
     followers: 15,
     topRepos: [
       {
+        name: 'ENCG-ERP-PFA (Private 🔒)',
+        description: 'Integrated Academic & Administrative ERP for total digitalization of ENCG Fez (PFA 2025/2026)',
+        language: 'TypeScript / React',
+        url: '#projects',
+      },
+      {
         name: 'Portfolio',
         description: 'Full-Stack React 19 + Supabase + Gemini AI Portfolio with Admin Dashboard',
         language: 'JavaScript',

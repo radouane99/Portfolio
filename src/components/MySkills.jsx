@@ -14,6 +14,7 @@ import {
   Search,
   X,
   Eye,
+  Lock,
 } from 'lucide-react';
 import LogoLoop from '../hooks/LogoLoop';
 import {
@@ -27,7 +28,7 @@ import {
   SiGithub,
 } from 'react-icons/si';
 import { useTranslation } from 'react-i18next';
-import { getProjects } from '../services/projectsService';
+import { getProjects, ENCG_ERP_PROJECT } from '../services/projectsService';
 import { useTheme } from '../contexts/ThemeContext';
 import SpotlightCard from './SpotlightCard';
 
@@ -59,6 +60,20 @@ const ProjectsSection = () => {
   const isFr = i18n.language?.startsWith('fr');
 
   const FALLBACK_PROJECTS = [
+    {
+      id: ENCG_ERP_PROJECT.id,
+      title: ENCG_ERP_PROJECT.title,
+      description: ENCG_ERP_PROJECT.tagline,
+      image: ENCG_ERP_PROJECT.image_url,
+      technologies: ['React', 'Node.js', 'PostgreSQL', 'TypeScript', 'Tailwind CSS', 'Supabase'],
+      category: 'fullstack',
+      status: 'completed',
+      featured: true,
+      isPrivateRepo: true,
+      year: '2026',
+      liveUrl: '#',
+      githubUrl: 'private',
+    },
     {
       id: 'p1',
       title: t('portfolio.fb_p1_title'),
@@ -137,10 +152,14 @@ const ProjectsSection = () => {
               status: 'completed',
               liveUrl: project.live_url || '#',
               githubUrl: project.github_url || '#',
-              featured: false,
-              year: project.created_at
+              isPrivateRepo:
+                Boolean(project.is_private_repo) ||
+                project.github_url === 'private' ||
+                (project.title || '').toLowerCase().includes('encg erp'),
+              featured: Boolean(project.featured) || (project.title || '').toLowerCase().includes('encg erp'),
+              year: project.year || (project.created_at
                 ? new Date(project.created_at).getFullYear().toString()
-                : '2024',
+                : '2026'),
               highlights: [],
             };
           });
@@ -240,7 +259,8 @@ const ProjectsSection = () => {
     const description = project.description || '';
     const techs = project.technologies_data || project.technologies || [];
     const hasLive = project.liveUrl && project.liveUrl !== '#';
-    const hasGithub = project.githubUrl && project.githubUrl !== '#';
+    const isPrivate = Boolean(project.isPrivateRepo) || project.githubUrl === 'private';
+    const hasGithub = !isPrivate && project.githubUrl && project.githubUrl !== '#';
 
     return (
       <SpotlightCard
@@ -397,22 +417,40 @@ const ProjectsSection = () => {
               </a>
             )}
 
-            {/* GitHub Code Compact Button */}
-            {hasGithub && (
-              <a
-                href={project.githubUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                title={t('portfolio.view_code')}
-                aria-label={t('portfolio.view_code')}
-                className={`cursor-target inline-flex items-center justify-center p-2.5 rounded-xl border transition-all duration-300 hover:scale-105 ${
+            {/* GitHub Code Compact Button or Private Repo Badge */}
+            {isPrivate ? (
+              <span
+                title={
+                  isFr
+                    ? 'Dépôt Git Privé (Projet Institutionnel Confidentiel — ENCG Fès)'
+                    : 'Private Git Repository (Confidential Institutional ERP — ENCG Fez)'
+                }
+                className={`inline-flex items-center gap-1.5 px-3 py-2.5 rounded-xl text-xs font-mono font-semibold border select-none ${
                   drakeMode
-                    ? 'bg-white/5 text-gray-300 border-white/15 hover:bg-white/15 hover:text-white'
-                    : 'bg-violet-50/70 text-gray-700 border-violet-200 hover:bg-violet-100 hover:text-violet-800'
+                    ? 'bg-amber-500/10 text-amber-300 border-amber-500/30'
+                    : 'bg-amber-50 text-amber-700 border-amber-200'
                 }`}
               >
-                <Github className="w-4 h-4" />
-              </a>
+                <Lock className="w-3.5 h-3.5 shrink-0" />
+                <span>{isFr ? 'Code Privé' : 'Private Repo'}</span>
+              </span>
+            ) : (
+              hasGithub && (
+                <a
+                  href={project.githubUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  title={t('portfolio.view_code')}
+                  aria-label={t('portfolio.view_code')}
+                  className={`cursor-target inline-flex items-center justify-center p-2.5 rounded-xl border transition-all duration-300 hover:scale-105 ${
+                    drakeMode
+                      ? 'bg-white/5 text-gray-300 border-white/15 hover:bg-white/15 hover:text-white'
+                      : 'bg-violet-50/70 text-gray-700 border-violet-200 hover:bg-violet-100 hover:text-violet-800'
+                  }`}
+                >
+                  <Github className="w-4 h-4" />
+                </a>
+              )
             )}
           </div>
         </div>

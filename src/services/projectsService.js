@@ -1,5 +1,47 @@
 import { supabase } from '../lib/supabase'
 import { uploadImage, deleteImage, getImageUrl, STORAGE_BUCKETS } from '../lib/storage'
+import encgErpImage from '../assets/img/encg-erp-pfa.jpg'
+
+export const ENCG_ERP_PROJECT = {
+  id: 'encg-erp-pfa',
+  title: 'ENCG ERP — Système Intégré de Gestion Académique & Scolarité (PFA)',
+  tagline: 'Conception et réalisation d’un ERP complet pour la digitalisation totale (Administration & Scolarité) de l’ENCG Fès (UPF × USMBA).',
+  description:
+    "Projet de Fin d'Année (PFA 2025/2026 — Université Privée de Fès × ENCG Fès - USMBA, évalué par le Jury Pr. Oussama LAZAAR et Pr. Marwan KZADRI).\n\nENCG ERP est une plateforme intégrée moderne et sécurisée assurant la digitalisation totale des flux administratifs et de la scolarité de l'ENCG Fès : gestion des étudiants, inscriptions, notes, délibérations, emplois du temps, demandes administratives (attestations, relevés), gestion des enseignants et tableaux de bord décisionnels avec contrôle d'accès strict par rôles (RBAC).",
+  features: [
+    'Digitalisation complète de la Scolarité (Inscriptions, Dossiers étudiants, Notes & Délibérations)',
+    'Gestion Administrative automatisée (Génération d’attestations, Relevés de notes & Demandes en ligne)',
+    'Portails dédiés multi-rôles (Administration, Scolarité, Enseignants, Étudiants) avec sécurité RBAC',
+    'Planification académique (Filières, Semestres, Modules, Emplois du temps & Absences)',
+    'Tableaux de bord analytiques & Statistiques académiques en temps réel',
+    'Traçabilité, sécurité des données institutionnelles et export PDF/Excel officiel'
+  ],
+  duration: 'Année Universitaire 2025 / 2026 (PFA)',
+  team_size: 'Réalisé par Radouane EL-ASRI (Jury : Pr. O. LAZAAR & Pr. M. KZADRI)',
+  role: 'Concepteur & Ingénieur Full-Stack (PFA)',
+  challenges:
+    "Centraliser et sécuriser l'ensemble des processus complexes de la scolarité et de l'administration universitaire dans un seul ERP fluide, tout en garantissant la confidentialité des données académiques et des permissions multi-acteurs.",
+  solutions:
+    "Architecture modulaire Full-Stack avec contrôle d'accès granulaire basé sur les rôles (RBAC), automatisation de la génération documentaire officielle et base de données relationnelle optimisée.",
+  image_url: encgErpImage,
+  gallery_urls: [encgErpImage],
+  technologies: [
+    { name: 'React', image_url: 'https://raw.githubusercontent.com/devicons/devicon/master/icons/react/react-original.svg' },
+    { name: 'Node.js', image_url: 'https://raw.githubusercontent.com/devicons/devicon/master/icons/nodejs/nodejs-original.svg' },
+    { name: 'PostgreSQL', image_url: 'https://raw.githubusercontent.com/devicons/devicon/master/icons/postgresql/postgresql-original.svg' },
+    { name: 'TypeScript', image_url: 'https://raw.githubusercontent.com/devicons/devicon/master/icons/typescript/typescript-original.svg' },
+    { name: 'Tailwind CSS', image_url: 'https://raw.githubusercontent.com/devicons/devicon/master/icons/tailwindcss/tailwindcss-original.svg' },
+    { name: 'Supabase', image_url: 'https://raw.githubusercontent.com/devicons/devicon/master/icons/supabase/supabase-original.svg' }
+  ],
+  category: 'fullstack',
+  status: 'completed',
+  featured: true,
+  is_private_repo: true,
+  year: '2026',
+  github_url: 'private',
+  live_url: '#',
+  created_at: '2026-06-30T10:00:00Z'
+}
 
 /**
  * Get all projects with their technologies
@@ -52,12 +94,21 @@ export async function getProjects() {
       }
     })
 
-    return { data: projectsWithUrls, error: null }
+    // Ensure flagship PFA project (ENCG ERP) is always included at the top if not already in DB
+    const hasEncgErp = projectsWithUrls.some((p) =>
+      (p.title || '').toLowerCase().includes('encg erp')
+    )
+    const finalProjects = hasEncgErp
+      ? projectsWithUrls
+      : [ENCG_ERP_PROJECT, ...projectsWithUrls]
+
+    return { data: finalProjects, error: null }
   } catch (error) {
     console.error('Error fetching projects, using fallback:', error)
     
     // Robust fallback data for when Supabase is unreachable
     const fallbackProjects = [
+      ENCG_ERP_PROJECT,
       {
         id: 'fallback-1',
         title: 'ENS Fès — Academic Digitalization Platform',
@@ -119,6 +170,9 @@ export async function getProjects() {
  * @returns {Promise<{data: Object|null, error: Error|null}>}
  */
 export async function getProjectById(id) {
+  if (id === 'encg-erp-pfa' || id === 'p0') {
+    return { data: ENCG_ERP_PROJECT, error: null }
+  }
   try {
     const { data, error } = await supabase
       .from('projects')
