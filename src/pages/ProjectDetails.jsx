@@ -30,6 +30,7 @@ import TechBadge from '../components/TechBadge'
 import ErrorState from '../components/ErrorState'
 import ProjectGallery from '../components/ProjectGallery'
 import SpotlightCard from '../components/SpotlightCard'
+import SEOHead from '../components/SEOHead'
 
 import { useTheme } from '../contexts/ThemeContext'
 import { useTranslation } from 'react-i18next'
@@ -137,7 +138,19 @@ const ProjectDetails = () => {
           dark ? 'bg-[#08080f] text-white' : 'bg-[#f8f7ff] text-gray-900'
         }`}
       >
-        <Navbar />
+        <SEOHead
+        path={`/projects/${id}`}
+        title={
+          project?.title
+            ? `${project.title} | Radouane EL-ASRI — Portfolio Ingénieur Logiciel Fès`
+            : undefined
+        }
+        description={
+          project?.tagline ||
+          (project?.description ? project.description.substring(0, 160) : undefined)
+        }
+      />
+      <Navbar />
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-32">
           <div className="animate-pulse space-y-8">
             <div className={`h-80 rounded-3xl ${dark ? 'bg-white/5' : 'bg-violet-100'}`} />
@@ -156,7 +169,19 @@ const ProjectDetails = () => {
           dark ? 'bg-[#08080f] text-white' : 'bg-[#f8f7ff] text-gray-900'
         }`}
       >
-        <Navbar />
+        <SEOHead
+        path={`/projects/${id}`}
+        title={
+          project?.title
+            ? `${project.title} | Radouane EL-ASRI — Portfolio Ingénieur Logiciel Fès`
+            : undefined
+        }
+        description={
+          project?.tagline ||
+          (project?.description ? project.description.substring(0, 160) : undefined)
+        }
+      />
+      <Navbar />
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-32">
           <ErrorState
             message={error || (isFr ? 'Projet introuvable' : 'Project not found')}
@@ -179,6 +204,18 @@ const ProjectDetails = () => {
         dark ? 'bg-[#08080f] text-white' : 'bg-[#f8f7ff] text-gray-900'
       }`}
     >
+      <SEOHead
+        path={`/projects/${id}`}
+        title={
+          project?.title
+            ? `${project.title} | Radouane EL-ASRI — Portfolio Ingénieur Logiciel Fès`
+            : undefined
+        }
+        description={
+          project?.tagline ||
+          (project?.description ? project.description.substring(0, 160) : undefined)
+        }
+      />
       <Navbar />
 
       <main className="px-6 lg:px-12 xl:px-16 pt-32 lg:pt-36 pb-20">

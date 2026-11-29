@@ -8,6 +8,7 @@ import { getCertificates } from '../services/certificatesService'
 import { getHackathons } from '../services/hackathonsService'
 import Navbar from '../components/Navbar'
 import Footer from '../components/Footer'
+import SEOHead from '../components/SEOHead'
 import { useTheme } from '../contexts/ThemeContext'
 import istqbLogo from '../assets/img/ISTQB.png'
 
@@ -73,6 +74,14 @@ function CertificatesPage() {
         dark ? 'bg-[#08080f] text-white' : 'bg-[#f8f7ff] text-gray-900'
       }`}
     >
+      <SEOHead
+        path="/certificates"
+        title={
+          i18n.language?.startsWith('fr')
+            ? 'Certificats ISTQB® & Prix Hackathons (NASA, Google Gemma, Rally IA) | Radouane EL-ASRI'
+            : 'ISTQB® Certificates & Hackathon Awards (NASA, Google Gemma, Rally IA) | Radouane EL-ASRI'
+        }
+      />
       <Navbar />
 
       <div

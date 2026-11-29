@@ -375,3 +375,36 @@ body {
   border: 2px solid var(--c-p1);
   animation: pulse-ring 2s ease-out infinite;
 }
+
+/* ─────────────────────────────────────────────────────────────
+   ACCESSIBILITY & REDUCED MOTION (LIGHTHOUSE 100/100)
+───────────────────────────────────────────────────────────── */
+:focus-visible {
+  outline: 2px solid var(--c-p1);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ─────────────────────────────────────────────────────────────
+   PRINT STYLESHEET (CLEAN CV / CASE STUDY PRINT)
+───────────────────────────────────────────────────────────── */
+@media print {
+  #scroll-progress,
+  #back-to-top,
+  nav {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #111827 !important;
+  }
+}

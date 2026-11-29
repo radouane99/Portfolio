@@ -10,7 +10,9 @@ import Footer from './Footer';
 
 const Contact = () => {
   const { isDarkMode: drakeMode } = useTheme();
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const isFr = i18n.language?.startsWith('fr');
+  const [selectedTopic, setSelectedTopic] = useState('fullstack_erp');
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -18,6 +20,29 @@ const Contact = () => {
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [result, setResult] = useState(null);
+
+  const inquiryTopics = [
+    {
+      id: 'career',
+      label: isFr ? '💼 Opportunité CDI / Stage Ingénieur' : '💼 Engineering Role / Internship',
+      subject: 'Engineering Opportunity / Recruitment Inquiry',
+    },
+    {
+      id: 'fullstack_erp',
+      label: isFr ? '🏢 Projet ERP / Web Full-Stack' : '🏢 Custom ERP / Full-Stack Project',
+      subject: 'Custom ERP / Full-Stack Development Project',
+    },
+    {
+      id: 'ai_llm',
+      label: isFr ? '🤖 Intégration IA & Agents LLMs' : '🤖 AI Integration & LLM Agents',
+      subject: 'AI Integration & Custom LLM Solution',
+    },
+    {
+      id: 'qa_istqb',
+      label: isFr ? '🛡️ Tests Logiciels & QA (ISTQB®)' : '🛡️ Automated QA & ISTQB® Testing',
+      subject: 'QA Automation & ISTQB Software Testing',
+    },
+  ];
 
   // Read the key from Vite env (must start with VITE_)
   const WEB3FORMS_KEY = import.meta.env.VITE_WEB3FORMS_KEY;
@@ -37,6 +62,10 @@ const Contact = () => {
     try {
       const form = new FormData(e.target);
       form.append("access_key", WEB3FORMS_KEY);
+      const activeTopicObj = inquiryTopics.find((tp) => tp.id === selectedTopic);
+      if (activeTopicObj) {
+        form.append("subject", `[Portfolio] ${activeTopicObj.subject}`);
+      }
 
       const response = await fetch("https://api.web3forms.com/submit", {
         method: "POST",
@@ -263,6 +292,34 @@ const Contact = () => {
               : 'bg-white border-violet-200 card-hover-light'
               }`}>
               <form onSubmit={handleSubmit} className="space-y-6">
+                {/* Smart Inquiry Type Pills */}
+                <div className="space-y-2.5">
+                  <label className={`block text-xs font-mono font-bold uppercase tracking-wider ${drakeMode ? 'text-violet-400' : 'text-violet-600'}`}>
+                    {isFr ? 'Sujet de votre demande' : 'What can I help you with?'}
+                  </label>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                    {inquiryTopics.map((topic) => {
+                      const active = selectedTopic === topic.id;
+                      return (
+                        <button
+                          key={topic.id}
+                          type="button"
+                          onClick={() => setSelectedTopic(topic.id)}
+                          className={`cursor-target px-3.5 py-2.5 rounded-xl text-xs font-semibold text-left border transition-all duration-200 ${
+                            active
+                              ? 'bg-gradient-to-r from-violet-600 to-pink-500 text-white border-transparent shadow-md shadow-violet-500/20'
+                              : drakeMode
+                                ? 'bg-white/5 border-white/10 text-gray-300 hover:border-violet-400/50 hover:text-white'
+                                : 'bg-violet-50/60 border-violet-200 text-gray-700 hover:border-violet-400 hover:text-violet-700'
+                          }`}
+                        >
+                          {topic.label}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+
                 {/* Name Field */}
                 <div className="space-y-2">
                   <label className={`flex items-center gap-2 text-sm font-semibold ${drakeMode ? 'text-violet-400' : 'text-violet-600'}`}>

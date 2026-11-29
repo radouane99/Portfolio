@@ -15,6 +15,7 @@ import Preloader from './Preloader.jsx'
 import ChatBot from './ChatBot.jsx'
 import InteractiveBackground from './InteractiveBackground.jsx'
 import ScrollSpyDots from './ScrollSpyDots.jsx'
+import SEOHead from './SEOHead.jsx'
 import TargetCursor from '../hooks/TargetCursor'
 import { useTheme } from '../contexts/ThemeContext'
 import { trackEvent } from '../services/analyticsService'
@@ -93,6 +94,9 @@ function Portfolio() {
       width: '100vw',
       position: 'relative',
     }}>
+      {/* Dynamic SPA SEO Controller */}
+      <SEOHead path="/" />
+
       {/* Scroll progress bar */}
       <div id="scroll-progress" />
 

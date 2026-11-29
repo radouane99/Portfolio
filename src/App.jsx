@@ -7,7 +7,7 @@ import { AuthProvider } from './contexts/AuthContext'
 import { ThemeProvider } from './contexts/ThemeContext'
 import Portfolio from './components/Portfolio.jsx'
 import ProtectedRoute from './components/dashboard/ProtectedRoute.jsx'
-import { trackEvent } from './services/analyticsService'
+import { trackEvent, initGoogleAnalytics } from './services/analyticsService'
 
 // Lazy-loaded routes for optimal initial bundle size & Lighthouse performance
 const Login = lazy(() => import('./pages/auth/Login.jsx'))
@@ -36,6 +36,7 @@ function RouteLoader() {
 
 function App() {
   useEffect(() => {
+    initGoogleAnalytics()
     if (!sessionStorage.getItem('visit-tracked')) {
       trackEvent('pageViews')
       sessionStorage.setItem('visit-tracked', 'true')
