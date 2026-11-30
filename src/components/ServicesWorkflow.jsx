@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import {
   Code2,
@@ -11,15 +11,86 @@ import {
   Layers,
   Cpu,
   Rocket,
+  Calculator,
+  Clock,
 } from 'lucide-react';
+import { SiWhatsapp } from 'react-icons/si';
 import { useTranslation } from 'react-i18next';
 import { useTheme } from '../contexts/ThemeContext';
 import SpotlightCard from './SpotlightCard';
+import { trackEvent } from '../services/analyticsService';
 
 export default function ServicesWorkflow() {
   const { isDarkMode: dark } = useTheme();
   const { t, i18n } = useTranslation();
   const isFr = i18n.language?.startsWith('fr');
+  const [selectedSolution, setSelectedSolution] = useState('erp');
+  const [selectedScope, setSelectedScope] = useState('complete');
+
+  const solutionOptions = [
+    {
+      id: 'erp',
+      label: isFr ? '🏛️ Système ERP & Scolarité / Gestion' : '🏛️ Custom ERP & Academic/Enterprise System',
+      stack: 'React 19 • TypeScript • Node.js / Spring Boot • PostgreSQL • RBAC JWT • Générateur PDF',
+      deliverable: isFr
+        ? 'Portails multi-acteurs (Admin, Scolarité, Utilisateurs), moteur de calcul & génération de documents officiels PDF.'
+        : 'Multi-role portals (Admin, Staff, Users), automated business rules engine & official PDF document generator.',
+    },
+    {
+      id: 'saas',
+      label: isFr ? '💻 Application Web Full-Stack / SaaS' : '💻 Full-Stack Web App / SaaS Platform',
+      stack: 'React 19 / Next.js • TypeScript • Tailwind CSS • Supabase / Node.js • PostgreSQL',
+      deliverable: isFr
+        ? 'Plateforme web responsive haute performance, authentification OAuth/JWT, Dashboard temps réel & SEO.'
+        : 'High-performance responsive web application, OAuth/JWT authentication, real-time Dashboard & technical SEO.',
+    },
+    {
+      id: 'ai',
+      label: isFr ? '🤖 Intégration IA & Agents LLMs (Gemma / RAG)' : '🤖 AI Integration & Custom LLM Agents',
+      stack: 'Google Gemma / Gemini • Python • FastAPI / Edge Functions • Vector DB RAG',
+      deliverable: isFr
+        ? 'Assistant IA conversationnel connecté à vos données métiers, automatisation intelligente & zéro hallucination.'
+        : 'Domain-specific conversational AI assistant connected to your business data with intelligent workflow automation.',
+    },
+    {
+      id: 'qa',
+      label: isFr ? '🛡️ Audit QA & Tests Automatisés (ISTQB®)' : '🛡️ Automated QA & ISTQB® Software Testing',
+      stack: 'Normes ISTQB® CTFL • Python • Selenium WebDriver • CI/CD GitHub Actions',
+      deliverable: isFr
+        ? 'Suite de tests E2E automatisés, cahier de recette certifié ISTQB®, détection de régressions & rapport qualité.'
+        : 'Automated end-to-end Selenium test suite, ISTQB® certified test plan, regression hunting & QA audit report.',
+    },
+  ];
+
+  const scopeOptions = [
+    {
+      id: 'mvp',
+      label: isFr ? '⚡ MVP / Prototype Rapide' : '⚡ Rapid MVP / Prototype',
+      duration: isFr ? '2 à 4 Semaines' : '2 to 4 Weeks',
+      focus: isFr ? 'Validation rapide du cœur métier & mise en ligne initiale' : 'Core feature validation & rapid production launch',
+    },
+    {
+      id: 'complete',
+      label: isFr ? '🏢 Système Complet Multi-Rôles (RBAC)' : '🏢 Full Production Multi-Role System',
+      duration: isFr ? '1 à 3 Mois' : '1 to 3 Months',
+      focus: isFr ? 'Architecture complète, sécurité RBAC, tableaux de bord KPI & tests QA ISTQB®' : 'Complete architecture, RBAC security, KPI dashboards & ISTQB® QA testing',
+    },
+    {
+      id: 'consulting',
+      label: isFr ? '👨‍💻 Renfort Ingénierie / Stage PFE / CDI' : '👨‍💻 Engineering Role / Consulting / Internship',
+      duration: isFr ? 'Disponibilité Immédiate (Fès / Maroc / Remote)' : 'Immediate Availability (Fez / Morocco / Remote)',
+      focus: isFr ? 'Intégration au sein de votre équipe technique en présentiel ou télétravail' : 'Seamless integration into your engineering team on-site or remotely',
+    },
+  ];
+
+  const activeSolution = solutionOptions.find((s) => s.id === selectedSolution) || solutionOptions[0];
+  const activeScope = scopeOptions.find((s) => s.id === selectedScope) || scopeOptions[1];
+
+  const whatsappSpecUrl = `https://wa.me/212609365349?text=${encodeURIComponent(
+    isFr
+      ? `Bonjour Radouane, j'ai configuré un besoin sur votre portfolio :\n• Solution : ${activeSolution.label}\n• Envergure : ${activeScope.label} (${activeScope.duration})\n• Stack : ${activeSolution.stack}\nJe souhaite en discuter avec vous.`
+      : `Hello Radouane, I configured a project inquiry on your portfolio:\n• Solution: ${activeSolution.label}\n• Scope: ${activeScope.label} (${activeScope.duration})\n• Stack: ${activeSolution.stack}\nI would love to discuss this with you.`
+  )}`;
 
   const services = [
     {
@@ -268,6 +339,182 @@ export default function ServicesWorkflow() {
               );
             })}
           </div>
+        </div>
+
+        {/* Interactive Project & Architecture Configurator (Devis Express) */}
+        <div className="mt-20 reveal">
+          <SpotlightCard
+            maxTilt={2}
+            className={`rounded-3xl p-6 sm:p-9 border ${
+              dark
+                ? 'bg-gradient-to-br from-violet-950/35 via-[#0d0d1a] to-pink-950/25 border-violet-500/35'
+                : 'bg-gradient-to-br from-violet-50 via-white to-pink-50/60 border-violet-200 shadow-lg'
+            }`}
+          >
+            <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-8">
+              <div>
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-mono uppercase tracking-wider font-bold bg-violet-500/15 text-violet-400 border border-violet-500/30 mb-2">
+                  <Calculator className="w-3.5 h-3.5" />
+                  {isFr ? 'Configurateur Interactif de Projet' : 'Interactive Project Configurator'}
+                </span>
+                <h3 className={`text-2xl sm:text-3xl font-bold font-head ${dark ? 'text-white' : 'text-gray-900'}`}>
+                  {isFr
+                    ? 'Simulez l’Architecture & le Planning de Votre Projet'
+                    : 'Configure Your Project Architecture & Timeline'}
+                </h3>
+              </div>
+              <span
+                className={`inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold border self-start lg:self-auto ${
+                  dark
+                    ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30'
+                    : 'bg-emerald-50 text-emerald-700 border-emerald-200'
+                }`}
+              >
+                <Clock className="w-3.5 h-3.5" />
+                {isFr ? 'Estimation Instantanée • Fès & Maroc' : 'Instant Technical Blueprint'}
+              </span>
+            </div>
+
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-7">
+              {/* Left 7 Cols: Step 1 & Step 2 Selectors */}
+              <div className="lg:col-span-7 space-y-6">
+                <div>
+                  <label
+                    className={`block text-xs font-mono font-bold uppercase tracking-wider mb-3 ${
+                      dark ? 'text-violet-300' : 'text-violet-700'
+                    }`}
+                  >
+                    {isFr ? '1. Choisissez le type de solution' : '1. Select Solution Type'}
+                  </label>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    {solutionOptions.map((opt) => {
+                      const active = opt.id === selectedSolution;
+                      return (
+                        <button
+                          key={opt.id}
+                          type="button"
+                          onClick={() => setSelectedSolution(opt.id)}
+                          className={`cursor-target p-3.5 rounded-2xl text-left text-xs sm:text-sm font-semibold transition-all duration-200 border ${
+                            active
+                              ? 'bg-gradient-to-r from-violet-600 to-pink-500 text-white border-transparent shadow-lg shadow-violet-500/20 scale-[1.01]'
+                              : dark
+                                ? 'bg-white/5 text-gray-300 border-white/10 hover:border-violet-400/40 hover:text-white'
+                                : 'bg-white text-gray-800 border-violet-200 hover:border-violet-400 shadow-2xs'
+                          }`}
+                        >
+                          {opt.label}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+
+                <div>
+                  <label
+                    className={`block text-xs font-mono font-bold uppercase tracking-wider mb-3 ${
+                      dark ? 'text-violet-300' : 'text-violet-700'
+                    }`}
+                  >
+                    {isFr ? '2. Envergure & Mode de Collaboration' : '2. Project Scope & Engagement'}
+                  </label>
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                    {scopeOptions.map((sc) => {
+                      const active = sc.id === selectedScope;
+                      return (
+                        <button
+                          key={sc.id}
+                          type="button"
+                          onClick={() => setSelectedScope(sc.id)}
+                          className={`cursor-target p-3.5 rounded-2xl text-left transition-all duration-200 border ${
+                            active
+                              ? 'bg-gradient-to-r from-violet-600 to-pink-500 text-white border-transparent shadow-lg shadow-violet-500/20 scale-[1.01]'
+                              : dark
+                                ? 'bg-white/5 text-gray-300 border-white/10 hover:border-violet-400/40 hover:text-white'
+                                : 'bg-white text-gray-800 border-violet-200 hover:border-violet-400 shadow-2xs'
+                          }`}
+                        >
+                          <div className="text-xs font-bold">{sc.label}</div>
+                          <div
+                            className={`text-[11px] font-mono mt-1 ${
+                              active ? 'text-violet-100' : dark ? 'text-violet-400' : 'text-violet-600'
+                            }`}
+                          >
+                            {sc.duration}
+                          </div>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              </div>
+
+              {/* Right 5 Cols: Live Blueprint Output Card */}
+              <div
+                className={`lg:col-span-5 rounded-2xl p-6 border flex flex-col justify-between ${
+                  dark ? 'bg-black/35 border-white/10' : 'bg-white border-violet-200 shadow-sm'
+                }`}
+              >
+                <div className="space-y-4">
+                  <div className="flex items-center justify-between border-b pb-3 border-violet-500/20">
+                    <span className="text-xs font-mono uppercase tracking-wider text-violet-400 font-bold">
+                      {isFr ? 'Architecture Recommandée' : 'Recommended Blueprint'}
+                    </span>
+                    <span className="text-xs font-bold text-emerald-400 font-mono">
+                      {activeScope.duration}
+                    </span>
+                  </div>
+
+                  <div>
+                    <div className={`text-xs font-semibold mb-1 ${dark ? 'text-gray-400' : 'text-gray-500'}`}>
+                      {isFr ? 'Stack Technique Cible :' : 'Target Tech Stack:'}
+                    </div>
+                    <div
+                      className={`text-xs sm:text-sm font-mono font-semibold p-3 rounded-xl border ${
+                        dark
+                          ? 'bg-violet-500/10 border-violet-500/25 text-violet-200'
+                          : 'bg-violet-50 border-violet-200 text-violet-900'
+                      }`}
+                    >
+                      {activeSolution.stack}
+                    </div>
+                  </div>
+
+                  <div>
+                    <div className={`text-xs font-semibold mb-1 ${dark ? 'text-gray-400' : 'text-gray-500'}`}>
+                      {isFr ? 'Livrables & Garantie Qualité :' : 'Deliverables & QA Guarantee:'}
+                    </div>
+                    <p className={`text-xs sm:text-sm leading-relaxed ${dark ? 'text-gray-300' : 'text-gray-700'}`}>
+                      {activeSolution.deliverable}
+                    </p>
+                  </div>
+                </div>
+
+                <div className="mt-6 pt-4 border-t border-violet-500/20 flex flex-col sm:flex-row gap-2.5">
+                  <a
+                    href={whatsappSpecUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() => trackEvent('whatsappClicks')}
+                    className="cursor-target flex-1 inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-xs sm:text-sm font-bold bg-gradient-to-r from-[#25D366] to-[#128C7E] text-white shadow-lg shadow-[#25D366]/20 hover:opacity-95 transition-all"
+                  >
+                    <SiWhatsapp className="w-4 h-4" />
+                    <span>{isFr ? 'Envoyer sur WhatsApp' : 'Send via WhatsApp'}</span>
+                  </a>
+                  <a
+                    href="#contact"
+                    className={`cursor-target inline-flex items-center justify-center gap-1.5 px-4 py-3 rounded-xl text-xs sm:text-sm font-bold border transition-all ${
+                      dark
+                        ? 'bg-white/5 hover:bg-white/10 border-white/15 text-white'
+                        : 'bg-violet-50 hover:bg-violet-100 border-violet-200 text-violet-800'
+                    }`}
+                  >
+                    <span>{isFr ? 'Formulaire' : 'Contact Form'}</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </a>
+                </div>
+              </div>
+            </div>
+          </SpotlightCard>
         </div>
 
         {/* Semantic SEO FAQ & Regional Expertise Block (Fès & Maroc) */}

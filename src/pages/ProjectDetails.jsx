@@ -700,6 +700,131 @@ const ProjectDetails = () => {
                       </div>
                     )
                   })()}
+
+                  {/* 3-Tier Technical System Architecture Blueprint (ENCG ERP) */}
+                  <div
+                    className={`rounded-3xl p-6 sm:p-7 border ${
+                      dark
+                        ? 'bg-white/[0.03] border-white/10'
+                        : 'bg-white border-violet-100 shadow-sm'
+                    }`}
+                  >
+                    <div className="flex flex-wrap items-center justify-between gap-2 mb-5">
+                      <div>
+                        <span className="text-[11px] font-mono uppercase tracking-widest text-cyan-400 font-bold">
+                          {isFr
+                            ? '📐 Schéma d’Architecture Logicielle 3-Tiers'
+                            : '📐 3-Tier Software Architecture Blueprint'}
+                        </span>
+                        <h3 className="text-lg sm:text-xl font-bold font-head mt-0.5">
+                          {isFr
+                            ? 'Flux de Données, Sécurité RBAC & Persistance (ENCG Fès)'
+                            : 'Data Flow, RBAC Security & Persistence Layer'}
+                        </h3>
+                      </div>
+                      <span
+                        className={`px-3 py-1 rounded-full text-xs font-mono font-semibold border ${
+                          dark
+                            ? 'bg-violet-500/15 text-violet-300 border-violet-500/30'
+                            : 'bg-violet-50 text-violet-700 border-violet-200'
+                        }`}
+                      >
+                        REST • JWT/RBAC • PostgreSQL
+                      </span>
+                    </div>
+
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-4 relative">
+                      {[
+                        {
+                          tier: 'TIER 01 • PRESENTATION',
+                          title: isFr ? 'Portails Clients & UI Réactive' : 'Client Portals & Reactive UI',
+                          badge: 'React 19 • TypeScript • Tailwind',
+                          points: isFr
+                            ? [
+                                '4 Portails isolés (Direction, Scolarité, Enseignant, Étudiant)',
+                                'Tableaux de bord KPI dynamiques & formulaires validés',
+                                'Génération et prévisualisation instantanée de documents',
+                              ]
+                            : [
+                                '4 isolated role portals (Direction, Registry, Faculty, Student)',
+                                'Dynamic KPI charts & client-side schema validation',
+                                'Instant official PDF preview and status notifications',
+                              ],
+                          accent: 'from-violet-500 to-purple-600',
+                        },
+                        {
+                          tier: 'TIER 02 • CORE ENGINE & RBAC',
+                          title: isFr ? 'Logique Métier & Sécurité JWT' : 'Business Engine & JWT Security',
+                          badge: 'API REST • Guard RBAC • Moteur PDF',
+                          points: isFr
+                            ? [
+                                'Middleware RBAC strict + Authentification JWT chiffrée',
+                                'Moteur de calcul des délibérations (S1–S10, compensations)',
+                                'Générateur automatisé d’attestations, relevés & PV de Jury',
+                              ]
+                            : [
+                                'Strict RBAC authorization middleware & encrypted JWT auth',
+                                'Automated S1–S10 deliberation & grade calculation engine',
+                                'Official PDF generator for transcripts, certificates & Jury minutes',
+                              ],
+                          accent: 'from-pink-500 to-rose-500',
+                        },
+                        {
+                          tier: 'TIER 03 • DATA & AUDIT QA',
+                          title: isFr ? 'Persistance & Audit Immuable' : 'Persistence & Immutable Audit',
+                          badge: 'PostgreSQL • RLS • Normes ISTQB®',
+                          points: isFr
+                            ? [
+                                'Schéma relationnel normalisé (Filières, Semestres, Notes)',
+                                'Journal d’audit horodaté (traçabilité de chaque action)',
+                                'Tests de non-régression certifiés selon les standards ISTQB®',
+                              ]
+                            : [
+                                'Normalized relational schema (Programs, Semesters, Grades)',
+                                'Timestamped audit trail logging every sensitive mutation',
+                                'End-to-end regression validation under ISTQB® QA standards',
+                              ],
+                          accent: 'from-cyan-500 to-blue-600',
+                        },
+                      ].map((layer, lIdx) => (
+                        <div
+                          key={lIdx}
+                          className={`rounded-2xl p-5 border flex flex-col justify-between ${
+                            dark
+                              ? 'bg-black/30 border-white/10 hover:border-violet-500/40'
+                              : 'bg-violet-50/40 border-violet-200 hover:border-violet-400'
+                          } transition-all`}
+                        >
+                          <div>
+                            <div className="flex items-center justify-between gap-2 mb-2">
+                              <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-violet-400">
+                                {layer.tier}
+                              </span>
+                            </div>
+                            <h4 className="font-head font-bold text-base mb-2">{layer.title}</h4>
+                            <div
+                              className={`inline-block px-2.5 py-1 rounded-lg text-[11px] font-mono font-semibold bg-gradient-to-r ${layer.accent} text-white mb-4`}
+                            >
+                              {layer.badge}
+                            </div>
+                            <ul className="space-y-2">
+                              {layer.points.map((pt, pIdx) => (
+                                <li
+                                  key={pIdx}
+                                  className={`text-xs leading-relaxed flex items-start gap-2 ${
+                                    dark ? 'text-gray-300' : 'text-gray-700'
+                                  }`}
+                                >
+                                  <span className="text-violet-400 font-bold">•</span>
+                                  <span>{pt}</span>
+                                </li>
+                              ))}
+                            </ul>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
                 </section>
               )}
 

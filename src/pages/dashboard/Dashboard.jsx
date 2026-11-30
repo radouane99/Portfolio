@@ -67,6 +67,30 @@ function Dashboard() {
     setMessages((prev) => prev.filter((m) => m.id !== id))
   }
 
+  const handleExportLeadsCsv = () => {
+    if (!messages.length) return
+    const headers = ['Date', 'Name', 'Email', 'Subject', 'Status', 'Message']
+    const rows = messages.map((m) => [
+      m.created_at ? new Date(m.created_at).toISOString() : '',
+      `"${String(m.name || '').replace(/"/g, '""')}"`,
+      `"${String(m.email || '').replace(/"/g, '""')}"`,
+      `"${String(m.subject || '').replace(/"/g, '""')}"`,
+      m.is_read ? 'Read' : 'Unread',
+      `"${String(m.message || '').replace(/"/g, '""').replace(/\r?\n/g, ' ')}"`,
+    ])
+    const csvContent =
+      '\uFEFF' + [headers.join(','), ...rows.map((r) => r.join(','))].join('\r\n')
+    const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' })
+    const url = URL.createObjectURL(blob)
+    const link = document.createElement('a')
+    link.href = url
+    link.setAttribute('download', `Radouane_Portfolio_Leads_${new Date().toISOString().slice(0, 10)}.csv`)
+    document.body.appendChild(link)
+    link.click()
+    document.body.removeChild(link)
+    URL.revokeObjectURL(url)
+  }
+
   const handleSaveGaId = (e) => {
     e.preventDefault()
     const saved = saveGaId(gaInput)
@@ -336,6 +360,21 @@ function Dashboard() {
                   </p>
                 </div>
               </div>
+
+              {messages.length > 0 && (
+                <button
+                  type="button"
+                  onClick={handleExportLeadsCsv}
+                  className={`cursor-target inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold border transition-all ${
+                    isDarkMode
+                      ? 'bg-white/5 hover:bg-white/10 border-white/15 text-violet-300'
+                      : 'bg-violet-50 hover:bg-violet-100 border-violet-200 text-violet-700'
+                  }`}
+                >
+                  <FileText className="w-3.5 h-3.5" />
+                  Export Leads (.CSV)
+                </button>
+              )}
             </div>
 
             {messages.length === 0 ? (

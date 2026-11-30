@@ -62,15 +62,25 @@ export default function CommandPalette({ isOpen, onClose }) {
 
   const actions = [
     {
+      id: 'encg-erp',
+      label: '🏛️ Open Flagship PFA Case Study: ENCG ERP (UPF × ENCG Fès)',
+      category: 'Flagship PFA',
+      icon: FolderKanban,
+      action: () => {
+        onClose(false);
+        navigate('/projects/encg-erp-pfa');
+      },
+    },
+    {
       id: 'hackathons',
-      label: 'View Hackathons (NASA Space Apps, Gemma AI, Rally IA)',
+      label: '🏆 View Hackathons (NASA Space Apps, Gemma AI 1st Place, Rally IA)',
       category: 'Navigation',
       icon: Trophy,
       action: () => jumpTo('hackathons'),
     },
     {
       id: 'projects',
-      label: 'Explore Featured Projects',
+      label: 'Explore All Featured Projects',
       category: 'Navigation',
       icon: FolderKanban,
       action: () => jumpTo('projects'),
@@ -84,7 +94,7 @@ export default function CommandPalette({ isOpen, onClose }) {
     },
     {
       id: 'services',
-      label: 'Solutions, Services & Engineering Workflow',
+      label: 'Solutions, Project Configurator & Engineering Workflow',
       category: 'Navigation',
       icon: Code2,
       action: () => jumpTo('services'),
@@ -98,7 +108,7 @@ export default function CommandPalette({ isOpen, onClose }) {
     },
     {
       id: 'certificates',
-      label: 'Open All Official Certificates & Diplomas',
+      label: 'Open All Official Certificates & Diplomas (/certificates)',
       category: 'Credentials',
       icon: Award,
       action: () => {
@@ -114,6 +124,20 @@ export default function CommandPalette({ isOpen, onClose }) {
       action: () => {
         onClose(false);
         window.open(resumePDF, '_blank', 'noopener,noreferrer');
+      },
+    },
+    {
+      id: 'whatsapp',
+      label: '💬 Chat on WhatsApp Direct (+212 609-365349)',
+      category: 'Actions',
+      icon: Mail,
+      action: () => {
+        onClose(false);
+        window.open(
+          'https://wa.me/212609365349?text=Bonjour%20Radouane,%20j%27ai%20visit%C3%A9%20votre%20portfolio%20et%20je%20souhaite%20discuter%20avec%20vous.',
+          '_blank',
+          'noopener,noreferrer'
+        );
       },
     },
     {

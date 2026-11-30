@@ -6,6 +6,7 @@ import { motion, AnimatePresence } from 'framer-motion'
 
 import { getCertificates } from '../services/certificatesService'
 import { getHackathons } from '../services/hackathonsService'
+import { trackEvent } from '../services/analyticsService'
 import Navbar from '../components/Navbar'
 import Footer from '../components/Footer'
 import SEOHead from '../components/SEOHead'
@@ -41,8 +42,9 @@ function CertificatesPage() {
       id: `cert-${c.id}`,
       type: 'certificate',
       title: c.title,
-      subtitle: 'Official Certification',
+      subtitle: 'Official Certification • Verified Credential',
       image_url: c.image_url || (c.title?.toLowerCase().includes('istqb') ? istqbLogo : null),
+      download_url: c.image_url || (c.title?.toLowerCase().includes('istqb') ? istqbLogo : null),
       verify_url: c.show_url,
       date: c.created_at
         ? new Date(c.created_at).toLocaleDateString(i18n.language?.startsWith('fr') ? 'fr-FR' : 'en-US', {
@@ -58,8 +60,9 @@ function CertificatesPage() {
       subtitle: `${h.organizer || 'Hackathon'} ${h.award ? `• ${h.award}` : ''}`,
       award: h.award,
       image_url: h.certificate_image_url || h.image_url,
+      download_url: h.certificate_url || h.certificate_image_url || h.image_url,
       verify_url: h.certificate_url || h.project_url,
-      date: h.event_date || '2024',
+      date: h.event_date || '2026',
     })),
   ]
 
@@ -236,7 +239,10 @@ function CertificatesPage() {
 
                     <div className={`flex gap-2.5 pt-4 border-t ${dark ? 'border-white/10' : 'border-violet-100'}`}>
                       <button
-                        onClick={() => setSelectedItem(item)}
+                        onClick={() => {
+                          trackEvent('hackathonCertViews')
+                          setSelectedItem(item)
+                        }}
                         className="cursor-target flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-gradient-to-r from-violet-500 to-pink-500 text-white hover:shadow-lg hover:shadow-violet-500/25 transition-all"
                       >
                         <Eye className="w-4 h-4" />
@@ -248,6 +254,7 @@ function CertificatesPage() {
                           href={item.verify_url}
                           target="_blank"
                           rel="noopener noreferrer"
+                          onClick={() => trackEvent('hackathonCertViews')}
                           className={`cursor-target inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold border transition-all ${
                             dark
                               ? 'bg-white/5 border-white/15 text-gray-200 hover:border-violet-400'
@@ -259,10 +266,11 @@ function CertificatesPage() {
                         </a>
                       )}
 
-                      {item.image_url && (
+                      {item.download_url && (
                         <a
-                          href={item.image_url}
+                          href={item.download_url}
                           download
+                          onClick={() => trackEvent('hackathonCertViews')}
                           className={`cursor-target p-2.5 rounded-xl border transition-all ${
                             dark
                               ? 'bg-white/5 border-white/15 text-gray-300 hover:text-white'
