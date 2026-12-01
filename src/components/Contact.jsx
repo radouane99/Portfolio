@@ -254,8 +254,8 @@ const Contact = () => {
                       }`}
                   >
                     <div className={`p-3 rounded-xl transition-all duration-300 group-hover:scale-110 ${drakeMode
-                      ? 'bg-indigo-50/700/20 text-indigo-500'
-                      : 'bg-indigo-50/700/10 text-indigo-700'
+                      ? 'bg-indigo-600/20 text-indigo-500'
+                      : 'bg-indigo-600/10 text-indigo-700'
                       }`}>
                       {item.icon}
                     </div>
@@ -311,7 +311,7 @@ const Contact = () => {
                     onClick={() => setShowQrModal(true)}
                     className={`cursor-target inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold border transition-all duration-300 hover:scale-[1.02] ${
                       drakeMode
-                        ? 'bg-indigo-50/700/20 hover:bg-indigo-50/700/30 border-indigo-500/40 text-indigo-200'
+                        ? 'bg-indigo-600/20 hover:bg-indigo-600/30 border-indigo-500/40 text-indigo-200'
                         : 'bg-indigo-700 hover:bg-indigo-700 border-violet-600 text-white shadow-xs'
                     }`}
                   >
@@ -466,7 +466,7 @@ const Contact = () => {
                   target="_blank"
                   rel="noopener noreferrer"
                   className={`cursor-target flex items-center gap-2 px-5 py-2.5 rounded-xl font-medium transition-all duration-300 transform hover:scale-105 border ${drakeMode
-                    ? 'bg-white/5 text-gray-300 hover:bg-indigo-50/700/20 hover:text-white border-white/10 hover:border-indigo-500/50'
+                    ? 'bg-white/5 text-gray-300 hover:bg-indigo-600/20 hover:text-white border-white/10 hover:border-indigo-500/50'
                     : 'bg-white text-gray-700 hover:bg-indigo-50/70 hover:text-indigo-700 border-zinc-200'
                     }`}
                 >
@@ -504,7 +504,7 @@ const Contact = () => {
               <X className="w-5 h-5" />
             </button>
 
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-mono uppercase tracking-wider font-bold bg-indigo-50/700/15 text-indigo-500 border border-indigo-500/30 mb-3">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-mono uppercase tracking-wider font-bold bg-indigo-600/15 text-indigo-500 border border-indigo-500/30 mb-3">
               <QrCode className="w-3.5 h-3.5" />
               {isFr ? 'Carte de Visite Numérique' : 'Digital Business Card'}
             </span>

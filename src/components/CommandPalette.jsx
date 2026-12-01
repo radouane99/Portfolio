@@ -241,7 +241,7 @@ export default function CommandPalette({ isOpen, onClose }) {
                     onClick={item.action}
                     className={`cursor-target w-full flex items-center justify-between px-4 py-3 rounded-2xl text-left text-sm transition-all ${
                       dark
-                        ? 'hover:bg-indigo-50/700/20 text-gray-200 hover:text-white'
+                        ? 'hover:bg-indigo-600/20 text-gray-200 hover:text-white'
                         : 'hover:bg-indigo-50/70 text-gray-700 hover:text-indigo-700'
                     }`}
                   >
@@ -249,7 +249,7 @@ export default function CommandPalette({ isOpen, onClose }) {
                       <div
                         className={`p-2 rounded-xl ${
                           dark
-                            ? 'bg-indigo-50/700/15 text-indigo-300'
+                            ? 'bg-indigo-600/15 text-indigo-300'
                             : 'bg-indigo-50 text-indigo-700'
                         }`}
                       >

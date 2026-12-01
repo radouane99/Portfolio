@@ -260,7 +260,7 @@ export default function EngineeringBento() {
                     radouane@elasri.cloud:~
                   </span>
                 </div>
-                <span className="text-[10px] font-mono uppercase tracking-wider px-2 py-0.5 rounded bg-indigo-50/700/20 text-indigo-300 border border-indigo-500/30">
+                <span className="text-[10px] font-mono uppercase tracking-wider px-2 py-0.5 rounded bg-indigo-600/20 text-indigo-300 border border-indigo-500/30">
                   Interactive CLI
                 </span>
               </div>
@@ -390,7 +390,7 @@ export default function EngineeringBento() {
                       to="/projects/encg-erp-pfa"
                       className={`cursor-target px-4 py-2 rounded-xl border transition-all hover:scale-105 ${
                         dark
-                          ? 'bg-indigo-50/700/15 border-indigo-500/35 text-indigo-200 hover:bg-indigo-50/700/25'
+                          ? 'bg-indigo-600/15 border-indigo-500/35 text-indigo-200 hover:bg-indigo-600/25'
                           : 'bg-indigo-50 border-indigo-300 text-indigo-800 hover:bg-violet-200'
                       }`}
                     >
@@ -431,7 +431,7 @@ export default function EngineeringBento() {
                           'bg-white/5',
                           'bg-indigo-900/60',
                           'bg-indigo-700/80',
-                          'bg-indigo-50/700',
+                          'bg-indigo-600',
                           'bg-indigo-500 shadow-[0_0_8px_rgba(236,72,153,0.6)]',
                         ];
                         const colorsLight = [

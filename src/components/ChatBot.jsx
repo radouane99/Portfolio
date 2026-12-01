@@ -586,7 +586,7 @@ const ChatBot = () => {
                                                     <div className={`w-7 h-7 sm:w-9 sm:h-9 rounded-full flex items-center justify-center flex-shrink-0 shadow-md ${msg.role === 'user'
                                                         ? 'bg-indigo-700 text-white'
                                                         : drakeMode
-                                                            ? 'bg-indigo-50/700/20 text-indigo-300 border border-indigo-500/30'
+                                                            ? 'bg-indigo-600/20 text-indigo-300 border border-indigo-500/30'
                                                             : 'bg-indigo-50 text-indigo-700 border border-zinc-200'
                                                         }`}>
                                                         {msg.role === 'user' ? <User className="w-3 h-3 sm:w-4 sm:h-4" /> : <Bot className="w-3 h-3 sm:w-4 sm:h-4" />}
@@ -622,7 +622,7 @@ const ChatBot = () => {
                                                                         onClick={() => handleActionClick(act)}
                                                                         className={`cursor-target inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-[11px] font-semibold transition-all duration-200 border ${
                                                                             drakeMode
-                                                                                ? 'bg-indigo-50/700/20 hover:bg-indigo-50/700/35 text-indigo-200 border-indigo-500/30'
+                                                                                ? 'bg-indigo-600/20 hover:bg-indigo-600/35 text-indigo-200 border-indigo-500/30'
                                                                                 : 'bg-white hover:bg-indigo-50 text-indigo-700 border-zinc-200 shadow-xs'
                                                                         }`}
                                                                     >
@@ -645,7 +645,7 @@ const ChatBot = () => {
                                             >
                                                 <div className="flex gap-2 sm:gap-3" style={{ maxWidth: dimensions.messageMaxWidth }}>
                                                     <div className={`w-7 h-7 sm:w-9 sm:h-9 rounded-full flex items-center justify-center ${drakeMode
-                                                        ? 'bg-indigo-50/700/20 text-indigo-300 border border-indigo-500/30'
+                                                        ? 'bg-indigo-600/20 text-indigo-300 border border-indigo-500/30'
                                                         : 'bg-indigo-50 text-indigo-700 border border-zinc-200'
                                                         }`}>
                                                         <Bot className="w-3 h-3 sm:w-4 sm:h-4" />
@@ -658,17 +658,17 @@ const ChatBot = () => {
                                                             <motion.div
                                                                 animate={{ y: [0, -4, 0] }}
                                                                 transition={{ duration: 0.6, repeat: Infinity, delay: 0 }}
-                                                                className={`w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full ${drakeMode ? 'bg-violet-400' : 'bg-indigo-50/700'}`}
+                                                                className={`w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full ${drakeMode ? 'bg-violet-400' : 'bg-indigo-600'}`}
                                                             />
                                                             <motion.div
                                                                 animate={{ y: [0, -4, 0] }}
                                                                 transition={{ duration: 0.6, repeat: Infinity, delay: 0.2 }}
-                                                                className={`w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full ${drakeMode ? 'bg-violet-400' : 'bg-indigo-50/700'}`}
+                                                                className={`w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full ${drakeMode ? 'bg-violet-400' : 'bg-indigo-600'}`}
                                                             />
                                                             <motion.div
                                                                 animate={{ y: [0, -4, 0] }}
                                                                 transition={{ duration: 0.6, repeat: Infinity, delay: 0.4 }}
-                                                                className={`w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full ${drakeMode ? 'bg-violet-400' : 'bg-indigo-50/700'}`}
+                                                                className={`w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full ${drakeMode ? 'bg-violet-400' : 'bg-indigo-600'}`}
                                                             />
                                                         </div>
                                                     </div>
@@ -694,7 +694,7 @@ const ChatBot = () => {
                                                             whileTap={{ scale: 0.98 }}
                                                             onClick={() => handleQuickQuestion(question)}
                                                             className={`p-2 sm:p-3 text-xs rounded-lg sm:rounded-xl text-left transition-all duration-300 ${drakeMode
-                                                                ? 'bg-white/5 hover:bg-indigo-50/700/20 border border-indigo-500/20 hover:border-indigo-500/40 text-gray-200'
+                                                                ? 'bg-white/5 hover:bg-indigo-600/20 border border-indigo-500/20 hover:border-indigo-500/40 text-gray-200'
                                                                 : 'bg-indigo-50/70 hover:bg-indigo-50 border border-zinc-200 hover:border-indigo-300 text-gray-700'
                                                                 }`}
                                                         >

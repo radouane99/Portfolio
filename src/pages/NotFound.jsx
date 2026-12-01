@@ -31,7 +31,7 @@ export default function NotFound() {
         </Link>
       </div>
 
-      <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-mono font-bold uppercase tracking-widest mb-4 bg-indigo-50/700/15 text-indigo-500 border border-indigo-500/30">
+      <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-mono font-bold uppercase tracking-widest mb-4 bg-indigo-600/15 text-indigo-500 border border-indigo-500/30">
         <Rocket className="w-3.5 h-3.5" />
         Galactic Problem Solver • Error 404
       </div>

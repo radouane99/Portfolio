@@ -239,7 +239,7 @@ export default function ServicesWorkflow() {
                     <span
                       className={`px-3 py-1 rounded-full text-xs font-mono font-bold border ${
                         dark
-                          ? 'bg-indigo-50/700/15 text-indigo-300 border-indigo-500/30'
+                          ? 'bg-indigo-600/15 text-indigo-300 border-indigo-500/30'
                           : 'bg-indigo-50/70 text-indigo-700 border-zinc-200'
                       }`}
                     >
@@ -318,7 +318,7 @@ export default function ServicesWorkflow() {
                     <div
                       className={`p-2.5 rounded-xl ${
                         dark
-                          ? 'bg-indigo-50/700/15 text-indigo-300'
+                          ? 'bg-indigo-600/15 text-indigo-300'
                           : 'bg-indigo-50/70 text-indigo-700'
                       }`}
                     >
@@ -353,7 +353,7 @@ export default function ServicesWorkflow() {
           >
             <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-8">
               <div>
-                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-mono uppercase tracking-wider font-bold bg-indigo-50/700/15 text-indigo-500 border border-indigo-500/30 mb-2">
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-mono uppercase tracking-wider font-bold bg-indigo-600/15 text-indigo-500 border border-indigo-500/30 mb-2">
                   <Calculator className="w-3.5 h-3.5" />
                   {isFr ? 'Configurateur Interactif de Projet' : 'Interactive Project Configurator'}
                 </span>
@@ -471,7 +471,7 @@ export default function ServicesWorkflow() {
                     <div
                       className={`text-xs sm:text-sm font-mono font-semibold p-3 rounded-xl border ${
                         dark
-                          ? 'bg-indigo-50/700/10 border-indigo-500/25 text-indigo-200'
+                          ? 'bg-indigo-600/10 border-indigo-500/25 text-indigo-200'
                           : 'bg-indigo-50/70 border-zinc-200 text-indigo-950'
                       }`}
                     >

@@ -174,7 +174,7 @@ export default function Hackathons() {
                     {/* Project Built Tag */}
                     {hack.project_name && (
                       <div className="absolute bottom-3 left-4 z-10">
-                        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-semibold backdrop-blur-md bg-indigo-50/700/30 border border-indigo-500/40 text-white">
+                        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-semibold backdrop-blur-md bg-indigo-600/30 border border-indigo-500/40 text-white">
                           <Rocket className="w-3.5 h-3.5 text-indigo-200" />
                           {hack.project_name}
                         </span>
@@ -224,7 +224,7 @@ export default function Hackathons() {
                             key={i}
                             className={`px-2.5 py-1 text-xs font-medium rounded-lg border ${
                               dark
-                                ? 'bg-indigo-50/700/10 text-indigo-300 border-indigo-500/25'
+                                ? 'bg-indigo-600/10 text-indigo-300 border-indigo-500/25'
                                 : 'bg-indigo-50/70 text-indigo-700 border-zinc-200'
                             }`}
                           >
@@ -278,7 +278,7 @@ export default function Hackathons() {
             to="/certificates"
             className={`cursor-target inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full text-sm font-semibold border transition-all duration-300 hover:scale-105 ${
               dark
-                ? 'bg-white/5 border-indigo-500/30 text-indigo-300 hover:bg-indigo-50/700/15 hover:border-indigo-500'
+                ? 'bg-white/5 border-indigo-500/30 text-indigo-300 hover:bg-indigo-600/15 hover:border-indigo-500'
                 : 'bg-white border-zinc-200 text-indigo-700 hover:bg-indigo-50/70 shadow-sm'
             }`}
           >

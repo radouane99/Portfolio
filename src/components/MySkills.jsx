@@ -349,7 +349,7 @@ const ProjectsSection = () => {
                       key={techId}
                       className={`inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-medium rounded-lg border transition-all duration-300 ${
                         drakeMode
-                          ? 'bg-indigo-50/700/10 text-indigo-300 border-indigo-500/25'
+                          ? 'bg-indigo-600/10 text-indigo-300 border-indigo-500/25'
                           : 'bg-indigo-50/70 text-indigo-700 border-zinc-200'
                       }`}
                       title={techName}

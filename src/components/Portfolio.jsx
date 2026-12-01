@@ -15,6 +15,7 @@ import Preloader from './Preloader.jsx';
 import ChatBot from './ChatBot.jsx';
 import InteractiveBackground from './InteractiveBackground.jsx';
 import SEOHead from './SEOHead.jsx';
+import { SpringScrollProgress, SectionReveal } from './ScrollChoreography.jsx';
 import { useTheme } from '../contexts/ThemeContext';
 import { trackEvent } from '../services/analyticsService';
 
@@ -22,6 +23,7 @@ function Portfolio() {
   const { isDarkMode: dark } = useTheme();
   const location = useLocation();
   const [loading, setLoading] = useState(() => !sessionStorage.getItem('has-loaded'));
+  const [showFloatingWa, setShowFloatingWa] = useState(false);
 
   /* Preloader */
   useEffect(() => {
@@ -74,15 +76,23 @@ function Portfolio() {
     return () => obs.disconnect();
   }, [loading]);
 
-  /* Back-to-top Button */
+  /* Back-to-top Button & Floating WhatsApp visibility (keeps Hero clean on mobile) */
   useEffect(() => {
     const btn = document.getElementById('back-to-top');
-    if (!btn) return;
-    const onScroll = () => btn.classList.toggle('visible', window.scrollY > 480);
+    const onScroll = () => {
+      const passedHero = window.scrollY > 420;
+      setShowFloatingWa(passedHero);
+      if (btn) btn.classList.toggle('visible', passedHero);
+    };
+    onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
-    btn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
+    const onClickTop = () => window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (btn) btn.addEventListener('click', onClickTop);
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      if (btn) btn.removeEventListener('click', onClickTop);
+    };
+  }, [loading]);
 
   if (loading) return <Preloader />;
 
@@ -96,8 +106,8 @@ function Portfolio() {
       {/* Dynamic SPA SEO Controller */}
       <SEOHead path="/" />
 
-      {/* Thin 2px Scroll Progress Bar */}
-      <div id="scroll-progress" />
+      {/* Physics-Spring GPU Scroll Progress Bar */}
+      <SpringScrollProgress />
 
       {/* Clean Subtle Dark Ambient */}
       <InteractiveBackground />
@@ -109,28 +119,44 @@ function Portfolio() {
           <Home />
         </section>
         <section id="about">
-          <About />
+          <SectionReveal>
+            <About />
+          </SectionReveal>
         </section>
         <section id="engineering">
-          <EngineeringBento />
+          <SectionReveal>
+            <EngineeringBento />
+          </SectionReveal>
         </section>
         <section id="services">
-          <ServicesWorkflow />
+          <SectionReveal>
+            <ServicesWorkflow />
+          </SectionReveal>
         </section>
         <section id="skills">
-          <TechSkills />
+          <SectionReveal>
+            <TechSkills />
+          </SectionReveal>
         </section>
         <section id="projects">
-          <MySkills />
+          <SectionReveal>
+            <MySkills />
+          </SectionReveal>
         </section>
         <section id="hackathons">
-          <Hackathons />
+          <SectionReveal>
+            <Hackathons />
+          </SectionReveal>
         </section>
         <section id="insights">
-          <InsightsTestimonials />
+          <SectionReveal>
+            <InsightsTestimonials />
+          </SectionReveal>
         </section>
         <section id="contact">
-          <Contact />
+          <SectionReveal>
+            <Contact />
+          </SectionReveal>
         </section>
       </main>
 
@@ -141,14 +167,18 @@ function Portfolio() {
         </svg>
       </button>
 
-      {/* Discreet Floating WhatsApp Direct Button (Bottom-Left) */}
+      {/* Discreet Floating WhatsApp Direct Button (Reveals after Hero so mobile stats stay clean) */}
       <a
         href="https://wa.me/212609365349?text=Bonjour%20Radouane,%20j'ai%20visit%C3%A9%20votre%20portfolio%20et%20je%20souhaite%20discuter%20avec%20vous."
         target="_blank"
         rel="noopener noreferrer"
         onClick={() => trackEvent('whatsappClicks')}
         aria-label="Chat on WhatsApp"
-        className="group fixed bottom-5 left-5 z-[9990] flex items-center"
+        className={`group fixed bottom-5 left-5 z-[9990] flex items-center transition-all duration-300 ${
+          showFloatingWa
+            ? 'opacity-100 translate-y-0 pointer-events-auto'
+            : 'opacity-0 translate-y-4 pointer-events-none lg:opacity-100 lg:translate-y-0 lg:pointer-events-auto'
+        }`}
       >
         <div className="relative w-12 h-12 rounded-full flex items-center justify-center text-white shadow-lg transition-all duration-200 group-hover:scale-105 bg-[#25D366] hover:bg-[#1ebe5d] border border-white/20">
           <SiWhatsapp className="w-6 h-6" />

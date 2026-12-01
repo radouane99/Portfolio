@@ -327,7 +327,7 @@ const ProjectDetails = () => {
               onClick={handleBack}
               className={`cursor-target group inline-flex items-center gap-2.5 px-5 py-2.5 rounded-2xl transition-all duration-300 transform hover:scale-105 border ${
                 dark
-                  ? 'bg-white/5 hover:bg-indigo-50/700/20 text-indigo-300 hover:text-white border-indigo-500/30'
+                  ? 'bg-white/5 hover:bg-indigo-600/20 text-indigo-300 hover:text-white border-indigo-500/30'
                   : 'bg-white text-indigo-700 hover:text-indigo-800 shadow-sm hover:shadow-md border-zinc-200'
               }`}
               aria-label="Back to projects"
@@ -344,7 +344,7 @@ const ProjectDetails = () => {
                 onClick={() => window.print()}
                 className={`cursor-target inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-semibold border transition-all duration-300 ${
                   dark
-                    ? 'bg-indigo-50/700/15 border-indigo-500/35 text-indigo-200 hover:bg-indigo-50/700/25'
+                    ? 'bg-indigo-600/15 border-indigo-500/35 text-indigo-200 hover:bg-indigo-600/25'
                     : 'bg-indigo-50/70 border-zinc-200 text-indigo-800 hover:bg-indigo-50 shadow-sm'
                 }`}
               >
@@ -394,7 +394,7 @@ const ProjectDetails = () => {
                   <span
                     className={`inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider border ${
                       dark
-                        ? 'bg-indigo-50/700/15 text-indigo-300 border-indigo-500/30'
+                        ? 'bg-indigo-600/15 text-indigo-300 border-indigo-500/30'
                         : 'bg-indigo-50 text-indigo-700 border-zinc-200'
                     }`}
                   >
@@ -572,7 +572,7 @@ const ProjectDetails = () => {
                             <div
                               className={`p-2.5 rounded-xl ${
                                 dark
-                                  ? 'bg-indigo-50/700/15 text-indigo-300'
+                                  ? 'bg-indigo-600/15 text-indigo-300'
                                   : 'bg-indigo-50/70 text-indigo-700'
                               }`}
                             >
@@ -703,7 +703,7 @@ const ProjectDetails = () => {
                                 key={wIdx}
                                 className="flex items-start gap-2.5 text-xs sm:text-sm"
                               >
-                                <span className="w-5 h-5 rounded-full bg-indigo-50/700/20 text-indigo-500 flex items-center justify-center text-[11px] font-bold shrink-0 mt-0.5">
+                                <span className="w-5 h-5 rounded-full bg-indigo-600/20 text-indigo-500 flex items-center justify-center text-[11px] font-bold shrink-0 mt-0.5">
                                   {wIdx + 1}
                                 </span>
                                 <span className={dark ? 'text-gray-300' : 'text-gray-700'}>
@@ -741,7 +741,7 @@ const ProjectDetails = () => {
                       <span
                         className={`px-3 py-1 rounded-full text-xs font-mono font-semibold border ${
                           dark
-                            ? 'bg-indigo-50/700/15 text-indigo-300 border-indigo-500/30'
+                            ? 'bg-indigo-600/15 text-indigo-300 border-indigo-500/30'
                             : 'bg-indigo-50/70 text-indigo-700 border-zinc-200'
                         }`}
                       >
@@ -865,7 +865,7 @@ const ProjectDetails = () => {
                           <div
                             className={`p-2 rounded-xl shrink-0 ${
                               dark
-                                ? 'bg-indigo-50/700/15 text-indigo-300'
+                                ? 'bg-indigo-600/15 text-indigo-300'
                                 : 'bg-indigo-50/70 text-indigo-700'
                             }`}
                           >

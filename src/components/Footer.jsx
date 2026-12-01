@@ -233,7 +233,7 @@ const Footer = () => {
                   title={`${social.name} (${social.handle})`}
                   className={`cursor-target group flex items-center gap-2 px-3.5 py-2.5 rounded-xl border text-xs font-semibold transition-all duration-300 hover:-translate-y-1 ${
                     dark
-                      ? 'bg-white/[0.04] border-white/10 text-gray-300 hover:bg-indigo-50/700/20 hover:text-white hover:border-indigo-500/50'
+                      ? 'bg-white/[0.04] border-white/10 text-gray-300 hover:bg-indigo-600/20 hover:text-white hover:border-indigo-500/50'
                       : 'bg-white border-zinc-200/90 text-gray-700 hover:bg-indigo-700 hover:text-white hover:border-violet-600 shadow-sm'
                   }`}
                 >
@@ -264,7 +264,7 @@ const Footer = () => {
                         : 'text-gray-600 hover:text-indigo-700'
                     }`}
                   >
-                    <span className="w-1.5 h-1.5 rounded-full bg-indigo-50/700/60 group-hover:bg-indigo-500 group-hover:scale-125 transition-all" />
+                    <span className="w-1.5 h-1.5 rounded-full bg-indigo-600/60 group-hover:bg-indigo-500 group-hover:scale-125 transition-all" />
                     {link.name}
                   </a>
                 </li>
@@ -298,7 +298,7 @@ const Footer = () => {
                     <span
                       className={`text-[10px] font-mono px-2 py-0.5 rounded-md font-semibold ${
                         dark
-                          ? 'bg-indigo-50/700/15 text-indigo-300'
+                          ? 'bg-indigo-600/15 text-indigo-300'
                           : 'bg-indigo-50 text-indigo-700'
                       }`}
                     >
@@ -343,7 +343,7 @@ const Footer = () => {
                       copied
                         ? 'bg-emerald-500/20 text-emerald-400'
                         : dark
-                          ? 'bg-indigo-50/700/15 text-indigo-300 hover:bg-indigo-50/700/30'
+                          ? 'bg-indigo-600/15 text-indigo-300 hover:bg-indigo-600/30'
                           : 'bg-indigo-50 text-indigo-700 hover:bg-violet-200'
                     }`}
                   >
@@ -381,7 +381,7 @@ const Footer = () => {
                 <div
                   className={`p-2 rounded-xl transition-colors ${
                     dark
-                      ? 'bg-indigo-50/700/15 text-indigo-300 group-hover:bg-indigo-50/700 group-hover:text-white'
+                      ? 'bg-indigo-600/15 text-indigo-300 group-hover:bg-indigo-600 group-hover:text-white'
                       : 'bg-indigo-50/70 text-indigo-700 group-hover:bg-indigo-700 group-hover:text-white'
                   }`}
                 >

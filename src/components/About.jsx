@@ -1,9 +1,10 @@
 import React, { useState, useEffect, useMemo, useRef } from 'react';
+import { motion } from 'framer-motion';
 import { GraduationCap, Briefcase, Calendar, MapPin, Award, Code } from 'lucide-react';
-import LogoLoop from '../hooks/LogoLoop';
 import { useTranslation } from 'react-i18next';
 import { useTheme } from '../contexts/ThemeContext';
 import SpotlightCard from './SpotlightCard';
+import { ScrollTimelineWrapper, VelocityTechMarquee } from './ScrollChoreography';
 
 // --- Icônes locales (recommandé: unifier) ---
 import reactIcon from '../assets/img/physics.png';
@@ -261,7 +262,7 @@ const WorkHistory = () => {
             key={tech}
             className={`cursor-target flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border transition-all duration-300 hover:scale-105 ${
               isDarkMode
-                ? 'bg-indigo-50/700/10 border-indigo-500/20 hover:border-indigo-500'
+                ? 'bg-indigo-600/10 border-indigo-500/20 hover:border-indigo-500'
                 : 'bg-indigo-50/70 border-zinc-200 hover:border-indigo-500'
             }`}
           >
@@ -309,7 +310,7 @@ const WorkHistory = () => {
           {/* Work Experience Section */}
           <div className="space-y-8">
             <div className="flex items-center gap-4 mb-8 reveal">
-              <div className={`p-3 rounded-2xl ${isDarkMode ? 'bg-indigo-50/700/10 text-indigo-500' : 'bg-indigo-50/70 text-indigo-700'}`}>
+              <div className={`p-3 rounded-2xl ${isDarkMode ? 'bg-indigo-600/10 text-indigo-500' : 'bg-indigo-50/70 text-indigo-700'}`}>
                 <Briefcase className="w-8 h-8" />
               </div>
               <h3 className={`text-3xl font-bold font-head ${isDarkMode ? 'text-white' : 'text-gray-900'}`}>
@@ -317,18 +318,24 @@ const WorkHistory = () => {
               </h3>
             </div>
 
-            <div className="relative pl-6 border-l-2 border-indigo-500/30 space-y-8">
+            <ScrollTimelineWrapper dark={isDarkMode}>
               {experiences.map((exp, index) => {
                 const companyLogo = getCompanyLogo(exp.company);
                 return (
-                  <div key={`${exp.role}-${exp.company}`} className="relative">
-                    {/* Glowing Timeline Node */}
-                    <span className={`absolute -left-[31px] top-7 w-3.5 h-3.5 rounded-full border-2 ${
-                      isDarkMode ? 'bg-indigo-50/700 border-[#09090b] shadow-[0_0_12px_#8b5cf6]' : 'bg-indigo-700 border-white shadow'
+                  <motion.div
+                    key={`${exp.role}-${exp.company}`}
+                    initial={{ opacity: 0, y: 22 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, amount: 0.12 }}
+                    transition={{ duration: 0.55, delay: index * 0.07, ease: [0.16, 1, 0.3, 1] }}
+                    className="relative"
+                  >
+                    {/* Crisp Timeline Node */}
+                    <span className={`absolute -left-[22px] sm:-left-[30px] top-7 w-3 h-3 rounded-full border-2 z-10 ${
+                      isDarkMode ? 'bg-indigo-500 border-[#09090b] shadow-[0_0_10px_rgba(99,102,241,0.7)]' : 'bg-indigo-700 border-white shadow-xs'
                     }`} />
                     <Card
-                      className={`card-hover reveal ${isDarkMode ? 'bg-white/4 border-white/8 card-hover-dark text-white' : 'bg-white border-zinc-200 card-hover-light text-gray-900'}`}
-                      style={{ transitionDelay: `${index * 80}ms` }}
+                      className={`card-hover ${isDarkMode ? 'bg-zinc-900/50 border-zinc-800/90 card-hover-dark text-white' : 'bg-white border-zinc-200 card-hover-light text-gray-900'}`}
                     >
                     {/* Header with Company Logo */}
                     <div className={`p-6 border-b ${isDarkMode ? 'border-white/8' : 'border-zinc-200'}`}>
@@ -344,7 +351,7 @@ const WorkHistory = () => {
                           <p className={`text-base font-semibold mb-2 ${isDarkMode ? 'text-indigo-500' : 'text-indigo-700'}`}>{exp.company}</p>
                         </div>
 
-                        <span className={`px-3 py-1 text-xs font-bold rounded-full border ${isDarkMode ? 'bg-indigo-50/700/20 text-indigo-300 border-indigo-500/30' : 'bg-indigo-50 text-indigo-700 border-zinc-200'}`}>
+                        <span className={`px-3 py-1 text-xs font-bold rounded-full border ${isDarkMode ? 'bg-indigo-600/20 text-indigo-300 border-indigo-500/30' : 'bg-indigo-50 text-indigo-700 border-zinc-200'}`}>
                           {exp.type}
                         </span>
                       </div>
@@ -372,7 +379,7 @@ const WorkHistory = () => {
                         <div className="space-y-2">
                           {exp.achievements.map((achievement) => (
                             <div key={achievement} className="flex items-start gap-3 group">
-                              <div className={`w-1.5 h-1.5 rounded-full mt-2 flex-shrink-0 ${isDarkMode ? 'bg-violet-400' : 'bg-indigo-50/700'}`} />
+                              <div className={`w-1.5 h-1.5 rounded-full mt-2 flex-shrink-0 ${isDarkMode ? 'bg-violet-400' : 'bg-indigo-600'}`} />
                               <p className={`flex-1 text-sm ${isDarkMode ? 'text-gray-400' : 'text-gray-600'} group-hover:translate-x-1 transition-transform duration-300`}>
                                 {achievement}
                               </p>
@@ -390,16 +397,16 @@ const WorkHistory = () => {
                       </div>
                     </div>
                   </Card>
-                  </div>
+                  </motion.div>
                 );
               })}
-            </div>
+            </ScrollTimelineWrapper>
           </div>
 
           {/* Education Section */}
           <div className="space-y-8">
-            <div className="flex items-center gap-4 mb-8 reveal">
-              <div className={`p-3 rounded-2xl ${isDarkMode ? 'bg-indigo-500/10 text-indigo-400' : 'bg-pink-50 text-pink-600'}`}>
+            <div className="flex items-center gap-4 mb-8">
+              <div className={`p-3 rounded-2xl ${isDarkMode ? 'bg-indigo-500/10 text-indigo-400' : 'bg-indigo-50 text-indigo-700'}`}>
                 <GraduationCap className="w-8 h-8" />
               </div>
               <h3 className={`text-3xl font-bold font-head ${isDarkMode ? 'text-white' : 'text-gray-900'}`}>
@@ -407,18 +414,24 @@ const WorkHistory = () => {
               </h3>
             </div>
 
-            <div className="relative pl-6 border-l-2 border-pink-500/30 space-y-8">
+            <ScrollTimelineWrapper dark={isDarkMode}>
               {(showAllEducation ? education : education.slice(0, 3)).map((edu, index) => {
                 const institutionLogo = getCompanyLogo(edu.institution);
                 return (
-                <div key={`${edu.degree}-${edu.institution}`} className="relative">
-                  {/* Glowing Timeline Node */}
-                  <span className={`absolute -left-[31px] top-7 w-3.5 h-3.5 rounded-full border-2 ${
-                    isDarkMode ? 'bg-indigo-500 border-[#09090b] shadow-[0_0_12px_#ec4899]' : 'bg-pink-600 border-white shadow'
+                <motion.div
+                  key={`${edu.degree}-${edu.institution}`}
+                  initial={{ opacity: 0, y: 22 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.12 }}
+                  transition={{ duration: 0.55, delay: index * 0.07, ease: [0.16, 1, 0.3, 1] }}
+                  className="relative"
+                >
+                  {/* Crisp Timeline Node */}
+                  <span className={`absolute -left-[22px] sm:-left-[30px] top-7 w-3 h-3 rounded-full border-2 z-10 ${
+                    isDarkMode ? 'bg-indigo-400 border-[#09090b] shadow-[0_0_10px_rgba(99,102,241,0.7)]' : 'bg-indigo-700 border-white shadow-xs'
                   }`} />
                 <Card
-                  className={`card-hover reveal visible ${isDarkMode ? 'bg-white/4 border-white/8 card-hover-dark text-white' : 'bg-white border-zinc-200 card-hover-light text-gray-900'}`}
-                  style={{ transitionDelay: `${index * 80}ms` }}
+                  className={`card-hover ${isDarkMode ? 'bg-zinc-900/50 border-zinc-800/90 card-hover-dark text-white' : 'bg-white border-zinc-200 card-hover-light text-gray-900'}`}
                 >
                   <div className={`p-6 border-b ${isDarkMode ? 'border-white/8' : 'border-zinc-200'}`}>
                     <div className="flex items-start justify-between mb-3">
@@ -435,7 +448,7 @@ const WorkHistory = () => {
                       </div>
                       <span className={`px-3 py-1 text-xs font-semibold rounded-full border ${
                         edu.statusKey === 'progress'
-                          ? isDarkMode ? 'bg-indigo-50/700/20 text-indigo-300 border-indigo-500/30' : 'bg-indigo-50 text-indigo-700 border-zinc-200'
+                          ? isDarkMode ? 'bg-indigo-600/20 text-indigo-300 border-indigo-500/30' : 'bg-indigo-50 text-indigo-700 border-zinc-200'
                           : isDarkMode ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30' : 'bg-emerald-100 text-emerald-700 border-emerald-200'
                       }`}>
                         {edu.status}
@@ -464,7 +477,7 @@ const WorkHistory = () => {
                       </h4>
                       <div className="flex flex-wrap gap-2">
                         {edu.courses.map((course) => (
-                          <span key={course} className={`px-3 py-1 text-xs rounded-full border transition-all duration-300 hover:scale-105 ${isDarkMode ? 'bg-indigo-50/700/10 text-indigo-300 border-indigo-500/20 hover:border-indigo-500' : 'bg-indigo-50/70 text-indigo-700 border-zinc-200 hover:border-indigo-500'}`}>
+                          <span key={course} className={`px-3 py-1 text-xs rounded-full border transition-all duration-300 hover:scale-105 ${isDarkMode ? 'bg-indigo-600/10 text-indigo-300 border-indigo-500/20 hover:border-indigo-500' : 'bg-indigo-50/70 text-indigo-700 border-zinc-200 hover:border-indigo-500'}`}>
                             {course}
                           </span>
                         ))}
@@ -480,21 +493,21 @@ const WorkHistory = () => {
                     </div>
                   </div>
                 </Card>
-                </div>
+                </motion.div>
               );
               })}
-            </div>
+            </ScrollTimelineWrapper>
 
             {education.length > 3 && (
               <div className="flex justify-center mt-6">
                 <button
                   onClick={() => setShowAllEducation(!showAllEducation)}
                   className={`
-                    px-6 py-2.5 rounded-full font-bold text-sm transition-all duration-300
-                    flex items-center gap-2
-                    ${isDarkMode 
-                      ? 'bg-indigo-500/10 text-pink-300 hover:bg-indigo-500/20 border border-pink-500/30' 
-                      : 'bg-pink-50 text-pink-600 hover:bg-pink-100 border border-pink-200'}
+                    px-6 py-2.5 rounded-xl font-semibold text-sm transition-all duration-200
+                    flex items-center gap-2 border
+                    ${isDarkMode
+                      ? 'bg-zinc-900 text-zinc-200 hover:border-indigo-500 border-zinc-800'
+                      : 'bg-white text-zinc-900 hover:border-zinc-950 border-zinc-300 shadow-2xs'}
                   `}
                 >
                   {showAllEducation ? t('about.show_less') : t('about.view_all_education')}
@@ -505,33 +518,18 @@ const WorkHistory = () => {
 
         </div>
 
-        {/* Removed View All Button - Everything is now visible for clarity */}
-
-        {/* Logo Loop Section */}
-        <div className="mt-20 reveal">
-          <div className={`text-center mb-8`}>
-            <h3 className={`text-xl font-semibold mb-1 font-head ${isDarkMode ? 'text-gray-200' : 'text-gray-800'}`}>
+        {/* Scroll-Velocity Interactive Tech Marquee */}
+        <div className="mt-20">
+          <div className="text-center mb-6">
+            <h3 className={`text-lg font-semibold mb-1 font-head ${isDarkMode ? 'text-zinc-200' : 'text-zinc-800'}`}>
               {t('about.tech_title')}
             </h3>
-            <p className={`text-sm ${isDarkMode ? 'text-gray-500' : 'text-gray-500'}`}>
+            <p className="text-xs font-mono uppercase tracking-wider text-zinc-500">
               {t('about.tech_subtitle')}
             </p>
           </div>
 
-          <div className="cursor-target">
-            <LogoLoop
-              logos={techLogos}
-              speed={120}
-              direction="left"
-              logoHeight={48}
-              gap={40}
-              hoverSpeed={0}
-              scaleOnHover
-              fadeOut
-              fadeOutColor={isDarkMode ? '#09090b' : '#fafafa'}
-              ariaLabel="Technology partners"
-            />
-          </div>
+          <VelocityTechMarquee items={techLogos} dark={isDarkMode} />
         </div>
       </div>
     </div>

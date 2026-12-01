@@ -222,7 +222,7 @@ export default function InsightsTestimonials() {
                       <span
                         className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full font-bold ${
                           dark
-                            ? 'bg-indigo-50/700/15 text-indigo-300 border border-indigo-500/30'
+                            ? 'bg-indigo-600/15 text-indigo-300 border border-indigo-500/30'
                             : 'bg-indigo-50/70 text-indigo-700 border border-zinc-200'
                         }`}
                       >
@@ -404,7 +404,7 @@ export default function InsightsTestimonials() {
                     <Link
                       to={activeArticle.projectLink}
                       onClick={() => setActiveArticle(null)}
-                      className="cursor-target inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold border border-indigo-500/40 bg-indigo-50/700/15 text-indigo-300 hover:bg-indigo-50/700/25"
+                      className="cursor-target inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold border border-indigo-500/40 bg-indigo-600/15 text-indigo-300 hover:bg-indigo-600/25"
                     >
                       <span>{isFr ? '🏛️ Voir l’étude de cas ENCG ERP' : '🏛️ Open ENCG ERP Case Study'}</span>
                       <ArrowUpRight className="w-4 h-4" />

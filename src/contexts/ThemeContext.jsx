@@ -38,6 +38,14 @@ export function ThemeProvider({ children }) {
     } else {
       document.documentElement.classList.remove('dark')
     }
+
+    // Sync mobile browser status bar color (iOS Safari / Android Chrome)
+    const metaTheme = document.querySelector('meta[name="theme-color"]')
+    if (metaTheme) {
+      metaTheme.setAttribute('content', isDarkMode ? '#09090b' : '#fafafa')
+    }
+
+    return () => mediaQuery.removeEventListener('change', handleChange)
   }, [isDarkMode])
 
   const toggleTheme = () => {
