@@ -168,7 +168,7 @@ export default function InsightsTestimonials() {
   return (
     <div
       className={`py-24 px-4 sm:px-6 relative overflow-hidden ${
-        dark ? 'bg-[#08080f]' : 'bg-[#f8f7ff]'
+        dark ? 'bg-[#09090b]' : 'bg-[#fafafa]'
       }`}
     >
       <div className="max-w-7xl mx-auto relative z-10">
@@ -214,16 +214,16 @@ export default function InsightsTestimonials() {
                     onClick={() => setActiveArticle(art)}
                     className={`cursor-target cursor-pointer group rounded-3xl p-6 border h-full flex flex-col ${
                       dark
-                        ? 'bg-white/[0.04] border-white/10 hover:border-violet-500/40'
-                        : 'bg-white border-violet-100 hover:border-violet-300 shadow-sm'
+                        ? 'bg-white/[0.04] border-white/10 hover:border-indigo-500/40'
+                        : 'bg-white border-zinc-200 hover:border-indigo-300 shadow-sm'
                     }`}
                   >
                     <div className="flex items-center justify-between text-xs mb-4">
                       <span
                         className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full font-bold ${
                           dark
-                            ? 'bg-violet-500/15 text-violet-300 border border-violet-500/30'
-                            : 'bg-violet-50 text-violet-700 border border-violet-200'
+                            ? 'bg-indigo-50/700/15 text-indigo-300 border border-indigo-500/30'
+                            : 'bg-indigo-50/70 text-indigo-700 border border-zinc-200'
                         }`}
                       >
                         <Icon className="w-3.5 h-3.5" />
@@ -240,7 +240,7 @@ export default function InsightsTestimonials() {
                     </div>
 
                     <h3
-                      className={`text-lg font-bold font-head mb-3 leading-snug group-hover:text-violet-400 transition-colors ${
+                      className={`text-lg font-bold font-head mb-3 leading-snug group-hover:text-indigo-500 transition-colors ${
                         dark ? 'text-white' : 'text-gray-900'
                       }`}
                     >
@@ -258,8 +258,8 @@ export default function InsightsTestimonials() {
                     <div
                       className={`pt-4 border-t flex items-center justify-between text-xs font-bold ${
                         dark
-                          ? 'border-white/10 text-violet-300'
-                          : 'border-violet-100 text-violet-700'
+                          ? 'border-white/10 text-indigo-300'
+                          : 'border-zinc-200 text-indigo-700'
                       }`}
                     >
                       <span>{isFr ? "Lire l'article complet" : 'Read Full Article'}</span>
@@ -298,12 +298,12 @@ export default function InsightsTestimonials() {
                 maxTilt={3}
                 className={`cursor-target rounded-3xl p-6 border h-full flex flex-col ${
                   dark
-                    ? 'bg-white/[0.03] border-white/10 hover:border-pink-500/40'
-                    : 'bg-white border-violet-100 hover:border-violet-300 shadow-sm'
+                    ? 'bg-white/[0.03] border-white/10 hover:border-indigo-500/40'
+                    : 'bg-white border-zinc-200 hover:border-indigo-300 shadow-sm'
                 }`}
               >
                 <div className="flex items-center justify-between mb-4">
-                  <Quote className="w-8 h-8 text-violet-500/40" />
+                  <Quote className="w-8 h-8 text-indigo-600/40" />
                   <span
                     className={`px-2.5 py-1 rounded-full text-[11px] font-semibold ${
                       dark
@@ -326,13 +326,13 @@ export default function InsightsTestimonials() {
 
                 <div
                   className={`pt-4 border-t ${
-                    dark ? 'border-white/10' : 'border-violet-100'
+                    dark ? 'border-white/10' : 'border-zinc-200'
                   }`}
                 >
                   <div className={`font-bold text-sm ${dark ? 'text-white' : 'text-gray-900'}`}>
                     {item.author}
                   </div>
-                  <div className={`text-xs ${dark ? 'text-violet-400' : 'text-violet-600'}`}>
+                  <div className={`text-xs ${dark ? 'text-indigo-500' : 'text-indigo-700'}`}>
                     {item.role}
                   </div>
                 </div>
@@ -359,8 +359,8 @@ export default function InsightsTestimonials() {
               onClick={(e) => e.stopPropagation()}
               className={`relative max-w-2xl w-full rounded-3xl border p-6 sm:p-8 shadow-2xl max-h-[85vh] overflow-y-auto ${
                 dark
-                  ? 'bg-[#0d0d1a] border-violet-500/30 text-white'
-                  : 'bg-white border-violet-200 text-gray-900'
+                  ? 'bg-[#111114] border-indigo-500/30 text-white'
+                  : 'bg-white border-zinc-200 text-gray-900'
               }`}
             >
               <button
@@ -372,7 +372,7 @@ export default function InsightsTestimonials() {
                 <X className="w-5 h-5" />
               </button>
 
-              <div className="flex items-center gap-3 text-xs font-mono text-violet-400 mb-3">
+              <div className="flex items-center gap-3 text-xs font-mono text-indigo-500 mb-3">
                 <span>{activeArticle.tag}</span>
                 <span>•</span>
                 <span>{activeArticle.date}</span>
@@ -404,7 +404,7 @@ export default function InsightsTestimonials() {
                     <Link
                       to={activeArticle.projectLink}
                       onClick={() => setActiveArticle(null)}
-                      className="cursor-target inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold border border-violet-500/40 bg-violet-500/15 text-violet-300 hover:bg-violet-500/25"
+                      className="cursor-target inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold border border-indigo-500/40 bg-indigo-50/700/15 text-indigo-300 hover:bg-indigo-50/700/25"
                     >
                       <span>{isFr ? '🏛️ Voir l’étude de cas ENCG ERP' : '🏛️ Open ENCG ERP Case Study'}</span>
                       <ArrowUpRight className="w-4 h-4" />
@@ -412,7 +412,7 @@ export default function InsightsTestimonials() {
                   )}
                   <button
                     onClick={() => setActiveArticle(null)}
-                    className="px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-gradient-to-r from-violet-500 to-pink-500 text-white"
+                    className="px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-indigo-700 hover:bg-indigo-600 text-white"
                   >
                     {isFr ? 'Fermer' : 'Close'}
                   </button>

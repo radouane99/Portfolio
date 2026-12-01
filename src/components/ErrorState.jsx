@@ -27,7 +27,7 @@ const ErrorState = ({ message, onRetry, onBack }) => {
           <button
             type="button"
             onClick={onRetry}
-            className="inline-flex items-center justify-center px-5 py-2.5 rounded-xl text-sm font-semibold shadow-sm transition-all bg-gradient-to-r from-violet-500 to-pink-500 hover:opacity-95 text-white"
+            className="inline-flex items-center justify-center px-5 py-2.5 rounded-xl text-sm font-semibold shadow-sm transition-all bg-indigo-700 hover:bg-indigo-600 text-white"
           >
             Try again
           </button>

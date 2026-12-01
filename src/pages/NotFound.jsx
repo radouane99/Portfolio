@@ -11,17 +11,17 @@ export default function NotFound() {
   return (
     <div
       className={`min-h-screen flex flex-col items-center justify-center px-6 py-16 text-center relative overflow-hidden font-sans ${
-        dark ? 'bg-[#08080f] text-white' : 'bg-[#f8f7ff] text-gray-900'
+        dark ? 'bg-[#09090b] text-white' : 'bg-[#fafafa] text-gray-900'
       }`}
       style={
         dark
           ? {
               background:
-                'radial-gradient(ellipse 80% 50% at 50% 0%, rgba(139,92,246,0.18) 0%, transparent 65%), #08080f',
+                'radial-gradient(ellipse 80% 50% at 50% 0%, rgba(139,92,246,0.18) 0%, transparent 65%), #09090b',
             }
           : {
               background:
-                'radial-gradient(ellipse 80% 50% at 50% 0%, rgba(139,92,246,0.09) 0%, transparent 65%), #f8f7ff',
+                'radial-gradient(ellipse 80% 50% at 50% 0%, rgba(139,92,246,0.09) 0%, transparent 65%), #fafafa',
             }
       }
     >
@@ -31,7 +31,7 @@ export default function NotFound() {
         </Link>
       </div>
 
-      <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-mono font-bold uppercase tracking-widest mb-4 bg-violet-500/15 text-violet-400 border border-violet-500/30">
+      <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-mono font-bold uppercase tracking-widest mb-4 bg-indigo-50/700/15 text-indigo-500 border border-indigo-500/30">
         <Rocket className="w-3.5 h-3.5" />
         Galactic Problem Solver • Error 404
       </div>
@@ -56,7 +56,7 @@ export default function NotFound() {
       <div className="flex flex-wrap items-center justify-center gap-3">
         <Link
           to="/"
-          className="inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl text-sm font-semibold text-white bg-gradient-to-r from-violet-600 to-pink-500 hover:shadow-xl hover:shadow-violet-500/25 transition-all hover:scale-105"
+          className="inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl text-sm font-semibold text-white bg-indigo-700 hover:bg-indigo-600 hover:shadow-xl hover:shadow-indigo-500/25 transition-all hover:scale-105"
         >
           <Home className="w-4 h-4" />
           Back to Portfolio
@@ -66,8 +66,8 @@ export default function NotFound() {
           to="/certificates"
           className={`inline-flex items-center gap-2 px-5 py-3.5 rounded-2xl text-sm font-semibold border transition-all hover:scale-105 ${
             dark
-              ? 'bg-white/5 border-white/15 text-gray-200 hover:border-violet-400'
-              : 'bg-white border-violet-200 text-violet-700 hover:bg-violet-50 shadow-sm'
+              ? 'bg-white/5 border-white/15 text-gray-200 hover:border-indigo-500'
+              : 'bg-white border-zinc-200 text-indigo-700 hover:bg-indigo-50/70 shadow-sm'
           }`}
         >
           <Trophy className="w-4 h-4 text-amber-400" />
@@ -80,11 +80,11 @@ export default function NotFound() {
           rel="noopener noreferrer"
           className={`inline-flex items-center gap-2 px-5 py-3.5 rounded-2xl text-sm font-semibold border transition-all hover:scale-105 ${
             dark
-              ? 'bg-white/5 border-white/15 text-gray-200 hover:border-violet-400'
-              : 'bg-white border-violet-200 text-violet-700 hover:bg-violet-50 shadow-sm'
+              ? 'bg-white/5 border-white/15 text-gray-200 hover:border-indigo-500'
+              : 'bg-white border-zinc-200 text-indigo-700 hover:bg-indigo-50/70 shadow-sm'
           }`}
         >
-          <FileText className="w-4 h-4 text-violet-400" />
+          <FileText className="w-4 h-4 text-indigo-500" />
           Open Resume (PDF)
         </a>
       </div>

@@ -1,8 +1,6 @@
 import { useState, useEffect } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
-import logoLight from "../assets/img/1.png";
-import logoDark from "../assets/img/2.png";
 import { useTranslation } from 'react-i18next';
 import LanguageSwitcher from './LanguageSwitcher';
 import CommandPalette from './CommandPalette';
@@ -32,12 +30,10 @@ const Navbar = () => {
 
   const isHome = location.pathname === '/' || location.pathname === '/Portfolio';
 
-  /* ── scroll events ─────────────────────────────────────────── */
   useEffect(() => {
     const onScroll = () => {
-      setScrolled(window.scrollY > 40);
+      setScrolled(window.scrollY > 30);
 
-      // Active section detection
       for (const item of [...NAV_ITEMS].reverse()) {
         const el = document.getElementById(item.id);
         if (el && window.scrollY >= el.offsetTop - 120) {
@@ -58,7 +54,6 @@ const Navbar = () => {
 
   const handleLinkClick = (e, item) => {
     if (item.external) {
-      // let default navigation happen
       setMenuOpen(false);
       return;
     }
@@ -73,33 +68,33 @@ const Navbar = () => {
 
   return (
     <>
-      {/* ── Main Nav ──────────────────────────────────────────── */}
-      <motion.nav
-        initial={{ y: -80, opacity: 0 }}
-        animate={{ y: 0, opacity: 1 }}
-        transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-        className={`w-full fixed top-0 left-0 right-0 z-50 px-6 lg:px-12 xl:px-16 py-4
-          flex items-center justify-between transition-all duration-500 ${scrolled
-            ? dark
-              ? 'glass border-b border-white/8 shadow-2xl shadow-black/30'
-              : 'bg-white/80 backdrop-blur-xl border-b border-violet-100 shadow-lg'
-            : 'bg-transparent'
+      <nav
+        className={`w-full fixed top-0 left-0 right-0 z-50 px-6 lg:px-10 xl:px-16 py-3.5
+          flex items-center justify-between transition-all duration-300 ${
+            scrolled
+              ? dark
+                ? 'bg-[#09090b]/85 backdrop-blur-xl border-b border-zinc-800/80'
+                : 'bg-white/90 backdrop-blur-xl border-b border-zinc-200/80'
+              : 'bg-transparent'
           }`}
       >
         <a
           href={isHome ? '#home' : '/'}
-          onClick={(e) => isHome ? scrollTo(e, 'home') : (e.preventDefault(), navigate('/'))}
-          className="cursor-target flex items-center gap-2 group"
+          onClick={(e) => (isHome ? scrollTo(e, 'home') : (e.preventDefault(), navigate('/')))}
+          className="flex items-center gap-2 group"
           aria-label="Home"
         >
           <BrandLogo size="md" showSubtitle={true} />
         </a>
 
-        {/* Desktop Links – pill container */}
-        <ul className={`hidden md:flex items-center gap-1 rounded-full px-3 py-2 border
-          ${dark
-            ? 'glass border-white/10'
-            : 'bg-white/70 border-violet-100 backdrop-blur-md'}`}>
+        {/* Clean Desktop Navigation */}
+        <ul
+          className={`hidden md:flex items-center gap-0.5 rounded-full px-1.5 py-1 border ${
+            dark
+              ? 'bg-zinc-900/75 border-zinc-800 backdrop-blur-md'
+              : 'bg-white/90 border-zinc-200 backdrop-blur-md shadow-2xs'
+          }`}
+        >
           {NAV_ITEMS.map((item) => {
             const isActive = activeNav === item.id && isHome && !item.external;
             return (
@@ -107,19 +102,23 @@ const Navbar = () => {
                 <a
                   href={item.external || (isHome ? `#${item.id}` : `/#${item.id}`)}
                   onClick={(e) => handleLinkClick(e, item)}
-                  className={`relative cursor-target px-4 py-2 rounded-full text-sm font-medium
-                    transition-all duration-300 inline-block ${isActive
-                      ? 'text-white'
+                  className={`relative px-3.5 py-1.5 rounded-full text-xs lg:text-[13px] font-medium transition-colors inline-block ${
+                    isActive
+                      ? dark
+                        ? 'text-zinc-950'
+                        : 'text-white'
                       : dark
-                        ? 'text-gray-400 hover:text-white'
-                        : 'text-gray-600 hover:text-violet-700'
-                    }`}
+                        ? 'text-zinc-400 hover:text-zinc-100'
+                        : 'text-zinc-600 hover:text-zinc-950'
+                  }`}
                 >
                   {isActive && (
                     <motion.span
                       layoutId="nav-pill"
-                      className="absolute inset-0 rounded-full bg-gradient-to-r from-violet-500 to-pink-500"
-                      transition={{ type: 'spring', stiffness: 380, damping: 30 }}
+                      className={`absolute inset-0 rounded-full ${
+                        dark ? 'bg-zinc-100' : 'bg-zinc-950'
+                      }`}
+                      transition={{ type: 'spring', stiffness: 420, damping: 34 }}
                     />
                   )}
                   <span className="relative z-10">{t(item.labelKey)}</span>
@@ -129,156 +128,155 @@ const Navbar = () => {
           })}
         </ul>
 
-        {/* Right Controls */}
+        {/* Right Controls (Restrained — does not compete with Hero Primary CTA) */}
         <div className="flex items-center gap-2">
-          {/* Command Palette Trigger (Ctrl+K) */}
           <button
             type="button"
             onClick={() => setCmdOpen(true)}
             aria-label="Open command palette"
             title="Quick Command Palette (Ctrl+K)"
-            className={`cursor-target hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border text-xs font-mono font-semibold transition-all duration-300 hover:scale-105 ${
+            className={`hidden sm:inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border text-xs font-mono font-medium transition-colors ${
               dark
-                ? 'glass border-white/10 text-gray-300 hover:text-violet-300 hover:border-violet-400/50'
-                : 'bg-white/70 border-violet-100 text-gray-600 hover:text-violet-700 hover:border-violet-300'
+                ? 'border-zinc-800 bg-zinc-900/80 text-zinc-400 hover:text-zinc-100 hover:border-zinc-700'
+                : 'border-zinc-200 bg-white text-zinc-600 hover:text-zinc-950 hover:border-zinc-400'
             }`}
           >
             <span>⌘K</span>
           </button>
 
-          {/* Theme toggle */}
           <button
             onClick={toggleTheme}
             aria-label="Toggle theme"
-            className={`cursor-target p-2.5 rounded-xl border transition-all duration-300 hover:scale-110
-              ${dark
-                ? 'glass border-white/10 text-violet-300 hover:text-white hover:border-violet-400/50'
-                : 'bg-white/70 border-violet-100 text-violet-600 hover:border-violet-300 hover:bg-violet-50'}`}
+            className={`p-2 rounded-lg border transition-colors ${
+              dark
+                ? 'border-zinc-800 bg-zinc-900/80 text-zinc-300 hover:text-white hover:border-zinc-700'
+                : 'border-zinc-200 bg-white text-zinc-700 hover:text-zinc-950 hover:border-zinc-400'
+            }`}
           >
             {dark ? (
-              /* Sun */
-              <svg className="h-5 w-5" fill="currentColor" viewBox="0 0 20 20">
-                <path fillRule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" clipRule="evenodd" />
+              <svg className="h-4 w-4" fill="currentColor" viewBox="0 0 20 20">
+                <path
+                  fillRule="evenodd"
+                  d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z"
+                  clipRule="evenodd"
+                />
               </svg>
             ) : (
-              /* Moon */
-              <svg className="h-5 w-5" fill="currentColor" viewBox="0 0 20 20">
+              <svg className="h-4 w-4" fill="currentColor" viewBox="0 0 20 20">
                 <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z" />
               </svg>
             )}
           </button>
 
-          {/* Language (desktop) */}
-          <div className="hidden md:block"><LanguageSwitcher compact /></div>
+          <div className="hidden md:block">
+            <LanguageSwitcher compact />
+          </div>
 
-          {/* Hire me button (desktop) */}
+          {/* Subtle Secondary Contact Button (No duplicate neon CTA) */}
           <a
             href="#contact"
-            onClick={(e) => isHome ? scrollTo(e, 'contact') : (e.preventDefault(), navigate('/#contact'))}
-            className={`hidden lg:inline-flex cursor-target items-center gap-2 px-5 py-2.5 rounded-full
-              text-sm font-semibold transition-all duration-300
-              bg-gradient-to-r from-violet-500 to-pink-500 text-white
-              hover:shadow-lg hover:shadow-violet-500/30 hover:scale-105`}
+            onClick={(e) =>
+              isHome ? scrollTo(e, 'contact') : (e.preventDefault(), navigate('/#contact'))
+            }
+            className={`hidden lg:inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-semibold border transition-colors ${
+              dark
+                ? 'border-zinc-700 bg-zinc-900 text-zinc-100 hover:border-indigo-500 hover:text-white'
+                : 'border-zinc-300 bg-white text-zinc-900 hover:border-zinc-950'
+            }`}
           >
-            {t('nav.explore', { defaultValue: 'Hire me' })}
-            <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
-              <path strokeLinecap="round" strokeLinejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
-            </svg>
+            {t('nav.explore', { defaultValue: 'Contact' })}
           </a>
 
-          {/* Language (mobile) */}
-          <div className="md:hidden"><LanguageSwitcher compact /></div>
+          <div className="md:hidden">
+            <LanguageSwitcher compact />
+          </div>
 
-          {/* Hamburger */}
           <button
-            className="cursor-target md:hidden p-2.5 rounded-xl transition-all duration-300"
+            className={`md:hidden p-2 rounded-lg border transition-colors ${
+              dark
+                ? 'border-zinc-800 text-zinc-200'
+                : 'border-zinc-200 bg-white text-zinc-800'
+            }`}
             onClick={() => setMenuOpen(true)}
             aria-label="Open menu"
           >
-            <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24"
-              stroke={dark ? 'white' : '#374151'} strokeWidth={2}>
+            <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
               <path strokeLinecap="round" strokeLinejoin="round" d="M4 6h16M4 12h16M4 18h16" />
             </svg>
           </button>
         </div>
-      </motion.nav>
+      </nav>
 
-      {/* ── Mobile Menu ───────────────────────────────────────── */}
+      {/* Mobile Slide-Over Menu */}
       <AnimatePresence>
         {menuOpen && (
           <>
-            {/* Backdrop */}
             <motion.div
-              key="backdrop"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              className="fixed inset-0 z-40 bg-black/50 backdrop-blur-sm"
               onClick={() => setMenuOpen(false)}
+              className="fixed inset-0 z-[9990] bg-black/50 backdrop-blur-xs md:hidden"
             />
-            {/* Panel */}
             <motion.div
-              key="panel"
               initial={{ x: '100%' }}
               animate={{ x: 0 }}
               exit={{ x: '100%' }}
-              transition={{ type: 'spring', stiffness: 300, damping: 30 }}
-              className={`fixed top-0 right-0 bottom-0 z-50 w-72 flex flex-col py-20 px-8 shadow-2xl
-                ${dark ? 'bg-[#0d0d1a] border-l border-white/8' : 'bg-white border-l border-violet-100'}`}
+              transition={{ type: 'spring', damping: 28, stiffness: 280 }}
+              className={`fixed top-0 right-0 bottom-0 w-72 z-[9995] p-6 border-l flex flex-col md:hidden ${
+                dark
+                  ? 'bg-zinc-950 border-zinc-800 text-zinc-100'
+                  : 'bg-white border-zinc-200 text-zinc-950'
+              }`}
             >
-              {/* Close */}
-              <button
-                onClick={() => setMenuOpen(false)}
-                className={`absolute top-5 right-5 p-2 rounded-xl transition-colors
-                  ${dark ? 'text-gray-400 hover:text-white' : 'text-gray-600 hover:text-gray-900'}`}
-              >
-                <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
-                </svg>
-              </button>
-
-              {NAV_ITEMS.map((item, i) => (
-                <motion.a
-                  key={item.key}
-                  initial={{ opacity: 0, x: 20 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: i * 0.06 }}
-                  href={item.external || (isHome ? `#${item.id}` : `/#${item.id}`)}
-                  onClick={(e) => handleLinkClick(e, item)}
-                  className={`text-lg font-medium py-4 border-b flex items-center gap-3
-                    transition-all duration-300 hover:pl-2
-                    ${dark
-                      ? 'border-white/8 text-gray-300 hover:text-violet-300'
-                      : 'border-violet-100 text-gray-700 hover:text-violet-700'}`}
+              <div className="flex items-center justify-between mb-8">
+                <BrandLogo size="sm" showSubtitle={false} />
+                <button
+                  onClick={() => setMenuOpen(false)}
+                  aria-label="Close menu"
+                  className={`p-2 rounded-lg border ${
+                    dark ? 'border-zinc-800 text-zinc-400' : 'border-zinc-200 text-zinc-600'
+                  }`}
                 >
-                  {t(item.labelKey)}
-                </motion.a>
-              ))}
+                  ✕
+                </button>
+              </div>
 
-              <div className="mt-6"><LanguageSwitcher /></div>
+              <div className="flex flex-col gap-1.5 flex-1">
+                {NAV_ITEMS.map((item) => {
+                  const isActive = activeNav === item.id && isHome && !item.external;
+                  return (
+                    <a
+                      key={item.key}
+                      href={item.external || (isHome ? `#${item.id}` : `/#${item.id}`)}
+                      onClick={(e) => handleLinkClick(e, item)}
+                      className={`px-4 py-3 rounded-xl text-sm font-medium transition-colors ${
+                        isActive
+                          ? dark
+                            ? 'bg-zinc-100 text-zinc-950 font-semibold'
+                            : 'bg-zinc-950 text-white font-semibold'
+                          : dark
+                            ? 'text-zinc-300 hover:bg-zinc-900'
+                            : 'text-zinc-700 hover:bg-zinc-100'
+                      }`}
+                    >
+                      {t(item.labelKey)}
+                    </a>
+                  );
+                })}
+              </div>
 
-              <motion.a
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.35 }}
-                href="#contact"
-                onClick={(e) => scrollTo(e, 'contact')}
-                className="mt-8 flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl
-                  font-semibold text-sm text-white
-                  bg-gradient-to-r from-violet-500 to-pink-500
-                  hover:shadow-lg hover:shadow-violet-500/30 transition-all duration-300"
-              >
-                {t('nav.contact')}
-              </motion.a>
+              <div className={`pt-4 border-t ${dark ? 'border-zinc-800' : 'border-zinc-200'}`}>
+                <LanguageSwitcher />
+              </div>
             </motion.div>
           </>
         )}
       </AnimatePresence>
 
-      {/* Global Command Palette (Ctrl+K) */}
       <CommandPalette
         isOpen={cmdOpen}
-        onClose={(val) => setCmdOpen(typeof val === 'boolean' ? val : false)}
+        onClose={(next) => setCmdOpen(typeof next === 'boolean' ? next : false)}
       />
     </>
   );

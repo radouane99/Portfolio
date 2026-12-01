@@ -204,17 +204,17 @@ export default function CommandPalette({ isOpen, onClose }) {
             onClick={(e) => e.stopPropagation()}
             className={`w-full max-w-xl rounded-3xl border shadow-2xl overflow-hidden ${
               dark
-                ? 'bg-[#0d0d1a] border-violet-500/30 text-white'
-                : 'bg-white border-violet-200 text-gray-900'
+                ? 'bg-[#111114] border-indigo-500/30 text-white'
+                : 'bg-white border-zinc-200 text-gray-900'
             }`}
           >
             {/* Search Input */}
             <div
               className={`flex items-center gap-3 px-5 py-4 border-b ${
-                dark ? 'border-white/10' : 'border-violet-100'
+                dark ? 'border-white/10' : 'border-zinc-200'
               }`}
             >
-              <Search className="w-5 h-5 text-violet-400 shrink-0" />
+              <Search className="w-5 h-5 text-indigo-500 shrink-0" />
               <input
                 type="text"
                 autoFocus
@@ -241,16 +241,16 @@ export default function CommandPalette({ isOpen, onClose }) {
                     onClick={item.action}
                     className={`cursor-target w-full flex items-center justify-between px-4 py-3 rounded-2xl text-left text-sm transition-all ${
                       dark
-                        ? 'hover:bg-violet-500/20 text-gray-200 hover:text-white'
-                        : 'hover:bg-violet-50 text-gray-700 hover:text-violet-700'
+                        ? 'hover:bg-indigo-50/700/20 text-gray-200 hover:text-white'
+                        : 'hover:bg-indigo-50/70 text-gray-700 hover:text-indigo-700'
                     }`}
                   >
                     <div className="flex items-center gap-3">
                       <div
                         className={`p-2 rounded-xl ${
                           dark
-                            ? 'bg-violet-500/15 text-violet-300'
-                            : 'bg-violet-100 text-violet-600'
+                            ? 'bg-indigo-50/700/15 text-indigo-300'
+                            : 'bg-indigo-50 text-indigo-700'
                         }`}
                       >
                         <Icon className="w-4 h-4" />

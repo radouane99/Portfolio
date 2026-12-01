@@ -103,7 +103,7 @@ export default function ServicesWorkflow() {
       deliverables: isFr
         ? ['Applications React 19 / Next.js & TypeScript', 'APIs RESTful Node.js, Spring Boot & Supabase', 'Tableaux de bord Admin & Temps réel']
         : ['React 19 / Next.js & TypeScript Web Apps', 'Node.js, Spring Boot & Supabase APIs', 'Real-time Admin Dashboards & Portals'],
-      gradient: 'from-violet-500 to-purple-600',
+      gradient: 'from-zinc-800 to-zinc-950',
     },
     {
       icon: Bot,
@@ -181,7 +181,7 @@ export default function ServicesWorkflow() {
   return (
     <div
       className={`py-24 px-4 sm:px-6 relative overflow-hidden ${
-        dark ? 'bg-[#08080f]' : 'bg-[#f8f7ff]'
+        dark ? 'bg-[#09090b]' : 'bg-[#fafafa]'
       }`}
     >
       <div className="max-w-7xl mx-auto relative z-10">
@@ -226,8 +226,8 @@ export default function ServicesWorkflow() {
                   maxTilt={3}
                   className={`cursor-target rounded-3xl p-7 border h-full flex flex-col ${
                     dark
-                      ? 'bg-white/[0.04] border-white/10 hover:border-violet-500/40'
-                      : 'bg-white border-violet-100 hover:border-violet-300 shadow-sm'
+                      ? 'bg-white/[0.04] border-white/10 hover:border-indigo-500/40'
+                      : 'bg-white border-zinc-200 hover:border-indigo-300 shadow-sm'
                   }`}
                 >
                   <div className="flex items-start justify-between gap-4 mb-5">
@@ -239,8 +239,8 @@ export default function ServicesWorkflow() {
                     <span
                       className={`px-3 py-1 rounded-full text-xs font-mono font-bold border ${
                         dark
-                          ? 'bg-violet-500/15 text-violet-300 border-violet-500/30'
-                          : 'bg-violet-50 text-violet-700 border-violet-200'
+                          ? 'bg-indigo-50/700/15 text-indigo-300 border-indigo-500/30'
+                          : 'bg-indigo-50/70 text-indigo-700 border-zinc-200'
                       }`}
                     >
                       {srv.badge}
@@ -265,7 +265,7 @@ export default function ServicesWorkflow() {
 
                   <div
                     className={`mt-auto pt-5 border-t space-y-2.5 ${
-                      dark ? 'border-white/10' : 'border-violet-100'
+                      dark ? 'border-white/10' : 'border-zinc-200'
                     }`}
                   >
                     {srv.deliverables.map((item, i) => (
@@ -286,7 +286,7 @@ export default function ServicesWorkflow() {
           <div className="text-center mb-12">
             <span
               className={`text-xs font-mono font-bold uppercase tracking-widest ${
-                dark ? 'text-violet-400' : 'text-violet-600'
+                dark ? 'text-indigo-500' : 'text-indigo-700'
               }`}
             >
               {isFr ? 'Méthodologie de Travail' : 'Engineering Methodology'}
@@ -309,8 +309,8 @@ export default function ServicesWorkflow() {
                   maxTilt={4}
                   className={`cursor-target relative rounded-2xl p-6 border ${
                     dark
-                      ? 'bg-white/[0.03] border-white/10 hover:border-violet-500/40'
-                      : 'bg-white border-violet-100 hover:border-violet-300 shadow-sm'
+                      ? 'bg-white/[0.03] border-white/10 hover:border-indigo-500/40'
+                      : 'bg-white border-zinc-200 hover:border-indigo-300 shadow-sm'
                   }`}
                 >
                   <div className="flex items-center justify-between mb-4">
@@ -318,8 +318,8 @@ export default function ServicesWorkflow() {
                     <div
                       className={`p-2.5 rounded-xl ${
                         dark
-                          ? 'bg-violet-500/15 text-violet-300'
-                          : 'bg-violet-50 text-violet-600'
+                          ? 'bg-indigo-50/700/15 text-indigo-300'
+                          : 'bg-indigo-50/70 text-indigo-700'
                       }`}
                     >
                       <Icon className="w-5 h-5" />
@@ -347,13 +347,13 @@ export default function ServicesWorkflow() {
             maxTilt={2}
             className={`rounded-3xl p-6 sm:p-9 border ${
               dark
-                ? 'bg-gradient-to-br from-violet-950/35 via-[#0d0d1a] to-pink-950/25 border-violet-500/35'
-                : 'bg-gradient-to-br from-violet-50 via-white to-pink-50/60 border-violet-200 shadow-lg'
+                ? 'bg-zinc-900/70 border-indigo-500/35'
+                : 'bg-white border-zinc-200 shadow-lg'
             }`}
           >
             <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-8">
               <div>
-                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-mono uppercase tracking-wider font-bold bg-violet-500/15 text-violet-400 border border-violet-500/30 mb-2">
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-mono uppercase tracking-wider font-bold bg-indigo-50/700/15 text-indigo-500 border border-indigo-500/30 mb-2">
                   <Calculator className="w-3.5 h-3.5" />
                   {isFr ? 'Configurateur Interactif de Projet' : 'Interactive Project Configurator'}
                 </span>
@@ -381,7 +381,7 @@ export default function ServicesWorkflow() {
                 <div>
                   <label
                     className={`block text-xs font-mono font-bold uppercase tracking-wider mb-3 ${
-                      dark ? 'text-violet-300' : 'text-violet-700'
+                      dark ? 'text-indigo-300' : 'text-indigo-700'
                     }`}
                   >
                     {isFr ? '1. Choisissez le type de solution' : '1. Select Solution Type'}
@@ -396,10 +396,10 @@ export default function ServicesWorkflow() {
                           onClick={() => setSelectedSolution(opt.id)}
                           className={`cursor-target p-3.5 rounded-2xl text-left text-xs sm:text-sm font-semibold transition-all duration-200 border ${
                             active
-                              ? 'bg-gradient-to-r from-violet-600 to-pink-500 text-white border-transparent shadow-lg shadow-violet-500/20 scale-[1.01]'
+                              ? 'bg-indigo-700 hover:bg-indigo-600 text-white border-transparent shadow-lg shadow-indigo-500/20 scale-[1.01]'
                               : dark
-                                ? 'bg-white/5 text-gray-300 border-white/10 hover:border-violet-400/40 hover:text-white'
-                                : 'bg-white text-gray-800 border-violet-200 hover:border-violet-400 shadow-2xs'
+                                ? 'bg-white/5 text-gray-300 border-white/10 hover:border-indigo-500/40 hover:text-white'
+                                : 'bg-white text-gray-800 border-zinc-200 hover:border-indigo-500 shadow-2xs'
                           }`}
                         >
                           {opt.label}
@@ -412,7 +412,7 @@ export default function ServicesWorkflow() {
                 <div>
                   <label
                     className={`block text-xs font-mono font-bold uppercase tracking-wider mb-3 ${
-                      dark ? 'text-violet-300' : 'text-violet-700'
+                      dark ? 'text-indigo-300' : 'text-indigo-700'
                     }`}
                   >
                     {isFr ? '2. Envergure & Mode de Collaboration' : '2. Project Scope & Engagement'}
@@ -427,16 +427,16 @@ export default function ServicesWorkflow() {
                           onClick={() => setSelectedScope(sc.id)}
                           className={`cursor-target p-3.5 rounded-2xl text-left transition-all duration-200 border ${
                             active
-                              ? 'bg-gradient-to-r from-violet-600 to-pink-500 text-white border-transparent shadow-lg shadow-violet-500/20 scale-[1.01]'
+                              ? 'bg-indigo-700 hover:bg-indigo-600 text-white border-transparent shadow-lg shadow-indigo-500/20 scale-[1.01]'
                               : dark
-                                ? 'bg-white/5 text-gray-300 border-white/10 hover:border-violet-400/40 hover:text-white'
-                                : 'bg-white text-gray-800 border-violet-200 hover:border-violet-400 shadow-2xs'
+                                ? 'bg-white/5 text-gray-300 border-white/10 hover:border-indigo-500/40 hover:text-white'
+                                : 'bg-white text-gray-800 border-zinc-200 hover:border-indigo-500 shadow-2xs'
                           }`}
                         >
                           <div className="text-xs font-bold">{sc.label}</div>
                           <div
                             className={`text-[11px] font-mono mt-1 ${
-                              active ? 'text-violet-100' : dark ? 'text-violet-400' : 'text-violet-600'
+                              active ? 'text-violet-100' : dark ? 'text-indigo-500' : 'text-indigo-700'
                             }`}
                           >
                             {sc.duration}
@@ -451,12 +451,12 @@ export default function ServicesWorkflow() {
               {/* Right 5 Cols: Live Blueprint Output Card */}
               <div
                 className={`lg:col-span-5 rounded-2xl p-6 border flex flex-col justify-between ${
-                  dark ? 'bg-black/35 border-white/10' : 'bg-white border-violet-200 shadow-sm'
+                  dark ? 'bg-black/35 border-white/10' : 'bg-white border-zinc-200 shadow-sm'
                 }`}
               >
                 <div className="space-y-4">
-                  <div className="flex items-center justify-between border-b pb-3 border-violet-500/20">
-                    <span className="text-xs font-mono uppercase tracking-wider text-violet-400 font-bold">
+                  <div className="flex items-center justify-between border-b pb-3 border-indigo-500/20">
+                    <span className="text-xs font-mono uppercase tracking-wider text-indigo-500 font-bold">
                       {isFr ? 'Architecture Recommandée' : 'Recommended Blueprint'}
                     </span>
                     <span className="text-xs font-bold text-emerald-400 font-mono">
@@ -471,8 +471,8 @@ export default function ServicesWorkflow() {
                     <div
                       className={`text-xs sm:text-sm font-mono font-semibold p-3 rounded-xl border ${
                         dark
-                          ? 'bg-violet-500/10 border-violet-500/25 text-violet-200'
-                          : 'bg-violet-50 border-violet-200 text-violet-900'
+                          ? 'bg-indigo-50/700/10 border-indigo-500/25 text-indigo-200'
+                          : 'bg-indigo-50/70 border-zinc-200 text-indigo-950'
                       }`}
                     >
                       {activeSolution.stack}
@@ -489,7 +489,7 @@ export default function ServicesWorkflow() {
                   </div>
                 </div>
 
-                <div className="mt-6 pt-4 border-t border-violet-500/20 flex flex-col sm:flex-row gap-2.5">
+                <div className="mt-6 pt-4 border-t border-indigo-500/20 flex flex-col sm:flex-row gap-2.5">
                   <a
                     href={whatsappSpecUrl}
                     target="_blank"
@@ -505,7 +505,7 @@ export default function ServicesWorkflow() {
                     className={`cursor-target inline-flex items-center justify-center gap-1.5 px-4 py-3 rounded-xl text-xs sm:text-sm font-bold border transition-all ${
                       dark
                         ? 'bg-white/5 hover:bg-white/10 border-white/15 text-white'
-                        : 'bg-violet-50 hover:bg-violet-100 border-violet-200 text-violet-800'
+                        : 'bg-indigo-50/70 hover:bg-indigo-50 border-zinc-200 text-indigo-800'
                     }`}
                   >
                     <span>{isFr ? 'Formulaire' : 'Contact Form'}</span>
@@ -522,7 +522,7 @@ export default function ServicesWorkflow() {
           <div className="text-center mb-10">
             <span
               className={`text-xs font-mono font-bold uppercase tracking-widest ${
-                dark ? 'text-violet-400' : 'text-violet-600'
+                dark ? 'text-indigo-500' : 'text-indigo-700'
               }`}
             >
               {isFr ? 'Questions Fréquentes • Fès & Maroc' : 'FAQ • Software Engineering in Fez & Morocco'}
@@ -569,8 +569,8 @@ export default function ServicesWorkflow() {
                 key={i}
                 className={`cursor-target group rounded-2xl border p-5 transition-all duration-300 ${
                   dark
-                    ? 'bg-white/[0.03] border-white/10 open:border-violet-500/40 open:bg-white/[0.05]'
-                    : 'bg-white border-violet-100 open:border-violet-300 shadow-2xs'
+                    ? 'bg-white/[0.03] border-white/10 open:border-indigo-500/40 open:bg-white/[0.05]'
+                    : 'bg-white border-zinc-200 open:border-indigo-300 shadow-2xs'
                 }`}
               >
                 <summary
@@ -579,7 +579,7 @@ export default function ServicesWorkflow() {
                   }`}
                 >
                   <span>{faq.q}</span>
-                  <span className="text-violet-400 font-mono text-lg transition-transform duration-300 group-open:rotate-45">
+                  <span className="text-indigo-500 font-mono text-lg transition-transform duration-300 group-open:rotate-45">
                     +
                   </span>
                 </summary>
@@ -587,7 +587,7 @@ export default function ServicesWorkflow() {
                   className={`mt-3 pt-3 border-t text-xs sm:text-sm leading-relaxed ${
                     dark
                       ? 'border-white/10 text-gray-300'
-                      : 'border-violet-100 text-gray-600'
+                      : 'border-zinc-200 text-gray-600'
                   }`}
                 >
                   {faq.a}

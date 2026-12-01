@@ -74,7 +74,7 @@ function CertificatesPage() {
   return (
     <div
       className={`min-h-screen relative font-sans antialiased ${
-        dark ? 'bg-[#08080f] text-white' : 'bg-[#f8f7ff] text-gray-900'
+        dark ? 'bg-[#09090b] text-white' : 'bg-[#fafafa] text-gray-900'
       }`}
     >
       <SEOHead
@@ -91,8 +91,8 @@ function CertificatesPage() {
         className="min-h-screen pt-32 pb-20 px-4 sm:px-6"
         style={
           dark
-            ? { background: 'radial-gradient(ellipse 80% 50% at 50% 0%, rgba(139,92,246,0.12) 0%, transparent 60%), #08080f' }
-            : { background: 'radial-gradient(ellipse 80% 50% at 50% 0%, rgba(139,92,246,0.06) 0%, transparent 60%), #f8f7ff' }
+            ? { background: 'radial-gradient(ellipse 80% 50% at 50% 0%, rgba(99,102,241,0.06) 0%, transparent 60%), #09090b' }
+            : { background: 'radial-gradient(ellipse 80% 50% at 50% 0%, rgba(67,56,202,0.025) 0%, transparent 60%), #fafafa' }
         }
       >
         <div className="max-w-7xl mx-auto">
@@ -102,8 +102,8 @@ function CertificatesPage() {
               to="/"
               className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold border transition-all duration-300 hover:-translate-x-1 ${
                 dark
-                  ? 'bg-white/5 border-white/10 text-violet-300 hover:border-violet-400'
-                  : 'bg-white border-violet-200 text-violet-700 hover:bg-violet-50 shadow-sm'
+                  ? 'bg-white/5 border-white/10 text-indigo-300 hover:border-indigo-500'
+                  : 'bg-white border-zinc-200 text-indigo-700 hover:bg-indigo-50/70 shadow-sm'
               }`}
             >
               <ArrowLeft className="w-4 h-4" />
@@ -145,10 +145,10 @@ function CertificatesPage() {
                   onClick={() => setActiveTab(tab.id)}
                   className={`cursor-target flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold transition-all duration-300 border ${
                     active
-                      ? 'bg-gradient-to-r from-violet-500 to-pink-500 text-white border-transparent shadow-lg shadow-violet-500/25'
+                      ? 'bg-indigo-700 hover:bg-indigo-600 text-white border-transparent shadow-lg shadow-indigo-500/25'
                       : dark
-                        ? 'bg-white/5 border-white/10 text-gray-300 hover:border-violet-500/40'
-                        : 'bg-white border-violet-200 text-gray-700 hover:border-violet-400'
+                        ? 'bg-white/5 border-white/10 text-gray-300 hover:border-indigo-500/40'
+                        : 'bg-white border-zinc-200 text-gray-700 hover:border-indigo-500'
                   }`}
                 >
                   <Icon className="w-4 h-4" />
@@ -165,7 +165,7 @@ function CertificatesPage() {
                 <div
                   key={i}
                   className={`h-80 rounded-3xl animate-pulse border ${
-                    dark ? 'bg-white/5 border-white/10' : 'bg-white border-violet-100'
+                    dark ? 'bg-white/5 border-white/10' : 'bg-white border-zinc-200'
                   }`}
                 />
               ))}
@@ -187,8 +187,8 @@ function CertificatesPage() {
                   animate={{ opacity: 1, y: 0 }}
                   className={`cursor-target group relative rounded-3xl border overflow-hidden flex flex-col transition-all duration-500 hover:-translate-y-2 ${
                     dark
-                      ? 'bg-white/[0.04] border-white/10 hover:border-violet-500/40 hover:shadow-2xl hover:shadow-violet-500/15'
-                      : 'bg-white border-violet-100 hover:border-violet-300 hover:shadow-2xl hover:shadow-violet-500/10'
+                      ? 'bg-white/[0.04] border-white/10 hover:border-indigo-500/40 hover:shadow-2xl hover:shadow-indigo-500/15'
+                      : 'bg-white border-zinc-200 hover:border-indigo-300 hover:shadow-2xl hover:shadow-indigo-500/10'
                   }`}
                 >
                   {/* Image Preview */}
@@ -200,7 +200,7 @@ function CertificatesPage() {
                         className="w-full h-full object-contain p-3 transform group-hover:scale-105 transition-transform duration-500"
                       />
                     ) : (
-                      <div className="flex flex-col items-center justify-center text-violet-400">
+                      <div className="flex flex-col items-center justify-center text-indigo-500">
                         {item.type === 'hackathon' ? (
                           <Trophy className="w-16 h-16 mb-2 text-amber-400" />
                         ) : (
@@ -214,7 +214,7 @@ function CertificatesPage() {
                       <span
                         className={`px-3 py-1 rounded-full text-xs font-bold shadow ${
                           item.type === 'hackathon'
-                            ? 'bg-gradient-to-r from-amber-500 to-pink-500 text-white'
+                            ? 'bg-amber-600 text-white'
                             : 'bg-gradient-to-r from-violet-500 to-purple-600 text-white'
                         }`}
                       >
@@ -225,7 +225,7 @@ function CertificatesPage() {
 
                   {/* Content */}
                   <div className="p-6 flex-1 flex flex-col">
-                    <p className={`text-xs font-semibold mb-1.5 ${dark ? 'text-violet-400' : 'text-violet-600'}`}>
+                    <p className={`text-xs font-semibold mb-1.5 ${dark ? 'text-indigo-500' : 'text-indigo-700'}`}>
                       {item.subtitle}
                     </p>
                     <h3 className="text-xl font-bold font-head mb-3 leading-snug">
@@ -233,17 +233,17 @@ function CertificatesPage() {
                     </h3>
 
                     <div className={`flex items-center gap-2 text-xs mb-5 mt-auto ${dark ? 'text-gray-400' : 'text-gray-500'}`}>
-                      <Calendar className="w-4 h-4 text-violet-400" />
+                      <Calendar className="w-4 h-4 text-indigo-500" />
                       <span>{item.date}</span>
                     </div>
 
-                    <div className={`flex gap-2.5 pt-4 border-t ${dark ? 'border-white/10' : 'border-violet-100'}`}>
+                    <div className={`flex gap-2.5 pt-4 border-t ${dark ? 'border-white/10' : 'border-zinc-200'}`}>
                       <button
                         onClick={() => {
                           trackEvent('hackathonCertViews')
                           setSelectedItem(item)
                         }}
-                        className="cursor-target flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-gradient-to-r from-violet-500 to-pink-500 text-white hover:shadow-lg hover:shadow-violet-500/25 transition-all"
+                        className="cursor-target flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-indigo-700 hover:bg-indigo-600 text-white hover:shadow-lg hover:shadow-indigo-500/25 transition-all"
                       >
                         <Eye className="w-4 h-4" />
                         {t('certificates_page.preview', { defaultValue: 'Preview' })}
@@ -257,8 +257,8 @@ function CertificatesPage() {
                           onClick={() => trackEvent('hackathonCertViews')}
                           className={`cursor-target inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold border transition-all ${
                             dark
-                              ? 'bg-white/5 border-white/15 text-gray-200 hover:border-violet-400'
-                              : 'bg-violet-50 border-violet-200 text-violet-700 hover:bg-violet-100'
+                              ? 'bg-white/5 border-white/15 text-gray-200 hover:border-indigo-500'
+                              : 'bg-indigo-50/70 border-zinc-200 text-indigo-700 hover:bg-indigo-50'
                           }`}
                         >
                           <ExternalLink className="w-4 h-4" />
@@ -306,7 +306,7 @@ function CertificatesPage() {
               exit={{ scale: 0.9, opacity: 0 }}
               onClick={(e) => e.stopPropagation()}
               className={`relative max-w-3xl w-full rounded-3xl border p-6 sm:p-8 shadow-2xl ${
-                dark ? 'bg-[#0d0d1a] border-violet-500/30 text-white' : 'bg-white border-violet-200 text-gray-900'
+                dark ? 'bg-[#111114] border-indigo-500/30 text-white' : 'bg-white border-zinc-200 text-gray-900'
               }`}
             >
               <button
@@ -317,7 +317,7 @@ function CertificatesPage() {
               </button>
 
               <h3 className="text-2xl font-bold font-head mb-1">{selectedItem.title}</h3>
-              <p className="text-sm text-violet-400 font-semibold mb-6">{selectedItem.subtitle}</p>
+              <p className="text-sm text-indigo-500 font-semibold mb-6">{selectedItem.subtitle}</p>
 
               {selectedItem.image_url && (
                 <div className="rounded-2xl overflow-hidden border border-white/10 bg-black/20 mb-6">
@@ -335,7 +335,7 @@ function CertificatesPage() {
                     href={selectedItem.verify_url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold bg-gradient-to-r from-violet-500 to-pink-500 text-white"
+                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold bg-indigo-700 hover:bg-indigo-600 text-white"
                   >
                     <ExternalLink className="w-4 h-4" />
                     {t('certificates_page.verify', { defaultValue: 'Verify' })}

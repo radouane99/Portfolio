@@ -117,7 +117,7 @@ const Footer = () => {
       className={`relative overflow-hidden font-sans antialiased border-t ${
         dark
           ? 'bg-[#06060c] border-white/10 text-white'
-          : 'bg-[#f4f1ff] border-violet-200/80 text-gray-900'
+          : 'bg-[#f4f1ff] border-zinc-200/80 text-gray-900'
       }`}
     >
       {/* Top Glowing Accent Line */}
@@ -127,12 +127,12 @@ const Footer = () => {
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
         <div
           className={`absolute -top-32 left-1/4 w-[500px] h-[500px] rounded-full blur-[140px] ${
-            dark ? 'bg-violet-600/12' : 'bg-violet-400/15'
+            dark ? 'bg-indigo-700/12' : 'bg-violet-400/15'
           }`}
         />
         <div
           className={`absolute -bottom-32 right-1/4 w-[450px] h-[450px] rounded-full blur-[140px] ${
-            dark ? 'bg-pink-600/10' : 'bg-pink-400/12'
+            dark ? 'bg-pink-600/10' : 'bg-indigo-400/12'
           }`}
         />
       </div>
@@ -142,8 +142,8 @@ const Footer = () => {
         <div
           className={`mb-14 p-6 sm:p-8 rounded-3xl border backdrop-blur-xl flex flex-col lg:flex-row items-center justify-between gap-6 ${
             dark
-              ? 'bg-gradient-to-r from-violet-950/40 via-[#0d0d1a]/90 to-pink-950/30 border-violet-500/25 shadow-2xl shadow-violet-500/10'
-              : 'bg-gradient-to-r from-white via-violet-50/80 to-pink-50/60 border-violet-200 shadow-xl shadow-violet-500/5'
+              ? 'bg-zinc-900/70 border-zinc-800 shadow-lg'
+              : 'bg-white border-zinc-200 shadow-sm'
           }`}
         >
           <div className="text-center lg:text-left space-y-2">
@@ -171,7 +171,7 @@ const Footer = () => {
           <div className="flex flex-wrap items-center justify-center gap-3 shrink-0">
             <a
               href="/#contact"
-              className="cursor-target inline-flex items-center gap-2 px-6 py-3 rounded-2xl text-sm font-semibold text-white bg-gradient-to-r from-violet-600 via-purple-500 to-pink-500 hover:shadow-xl hover:shadow-violet-500/25 transition-all duration-300 hover:scale-105"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl text-sm font-semibold text-white bg-indigo-700 hover:bg-indigo-600 transition-all duration-200"
             >
               <Mail className="w-4 h-4" />
               {t('nav.explore', { defaultValue: 'Contact Me' })}
@@ -182,11 +182,11 @@ const Footer = () => {
               rel="noopener noreferrer"
               className={`cursor-target inline-flex items-center gap-2 px-5 py-3 rounded-2xl text-sm font-semibold border transition-all duration-300 hover:scale-105 ${
                 dark
-                  ? 'bg-white/5 border-white/15 text-gray-200 hover:border-violet-400 hover:text-white'
-                  : 'bg-white border-violet-200 text-violet-700 hover:bg-violet-50 shadow-sm'
+                  ? 'bg-white/5 border-white/15 text-gray-200 hover:border-indigo-500 hover:text-white'
+                  : 'bg-white border-zinc-200 text-indigo-700 hover:bg-indigo-50/70 shadow-sm'
               }`}
             >
-              <FileText className="w-4 h-4 text-violet-400" />
+              <FileText className="w-4 h-4 text-indigo-500" />
               {t('home.resume_button', { defaultValue: 'My Resume' })}
               <ArrowUpRight className="w-4 h-4" />
             </a>
@@ -194,7 +194,7 @@ const Footer = () => {
         </div>
 
         {/* Main 12-Column Footer Architecture */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-violet-500/15">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-indigo-500/15">
           {/* Column 1: Brand Identity, Stack & Socials (4 cols) */}
           <div className="lg:col-span-4 space-y-5">
             <a href="/#home" className="cursor-target inline-block">
@@ -212,8 +212,8 @@ const Footer = () => {
                   key={tech}
                   className={`px-2.5 py-1 rounded-lg text-[11px] font-mono font-semibold border ${
                     dark
-                      ? 'bg-white/[0.03] border-white/10 text-violet-300'
-                      : 'bg-white border-violet-200/80 text-violet-700 shadow-2xs'
+                      ? 'bg-white/[0.03] border-white/10 text-indigo-300'
+                      : 'bg-white border-zinc-200/80 text-indigo-700 shadow-2xs'
                   }`}
                 >
                   {tech}
@@ -233,8 +233,8 @@ const Footer = () => {
                   title={`${social.name} (${social.handle})`}
                   className={`cursor-target group flex items-center gap-2 px-3.5 py-2.5 rounded-xl border text-xs font-semibold transition-all duration-300 hover:-translate-y-1 ${
                     dark
-                      ? 'bg-white/[0.04] border-white/10 text-gray-300 hover:bg-violet-500/20 hover:text-white hover:border-violet-400/50'
-                      : 'bg-white border-violet-200/90 text-gray-700 hover:bg-violet-600 hover:text-white hover:border-violet-600 shadow-sm'
+                      ? 'bg-white/[0.04] border-white/10 text-gray-300 hover:bg-indigo-50/700/20 hover:text-white hover:border-indigo-500/50'
+                      : 'bg-white border-zinc-200/90 text-gray-700 hover:bg-indigo-700 hover:text-white hover:border-violet-600 shadow-sm'
                   }`}
                 >
                   {social.icon}
@@ -248,7 +248,7 @@ const Footer = () => {
           <div className="lg:col-span-2 space-y-4">
             <h4
               className={`text-xs font-mono font-bold uppercase tracking-widest ${
-                dark ? 'text-violet-400' : 'text-violet-700'
+                dark ? 'text-indigo-500' : 'text-indigo-700'
               }`}
             >
               {t('footer.links_title')}
@@ -261,10 +261,10 @@ const Footer = () => {
                     className={`cursor-target group inline-flex items-center gap-2 text-sm font-medium transition-all duration-200 hover:translate-x-1 ${
                       dark
                         ? 'text-gray-400 hover:text-white'
-                        : 'text-gray-600 hover:text-violet-700'
+                        : 'text-gray-600 hover:text-indigo-700'
                     }`}
                   >
-                    <span className="w-1.5 h-1.5 rounded-full bg-violet-500/60 group-hover:bg-pink-500 group-hover:scale-125 transition-all" />
+                    <span className="w-1.5 h-1.5 rounded-full bg-indigo-50/700/60 group-hover:bg-indigo-500 group-hover:scale-125 transition-all" />
                     {link.name}
                   </a>
                 </li>
@@ -276,7 +276,7 @@ const Footer = () => {
           <div className="lg:col-span-3 space-y-4">
             <h4
               className={`text-xs font-mono font-bold uppercase tracking-widest flex items-center gap-1.5 ${
-                dark ? 'text-violet-400' : 'text-violet-700'
+                dark ? 'text-indigo-500' : 'text-indigo-700'
               }`}
             >
               <Trophy className="w-3.5 h-3.5 text-amber-400" />
@@ -289,8 +289,8 @@ const Footer = () => {
                   href={item.href}
                   className={`cursor-target group block p-2.5 rounded-xl border transition-all duration-300 hover:-translate-y-0.5 ${
                     dark
-                      ? 'bg-white/[0.03] border-white/8 hover:border-violet-500/40 hover:bg-white/[0.06]'
-                      : 'bg-white/90 border-violet-100 hover:border-violet-300 shadow-2xs'
+                      ? 'bg-white/[0.03] border-white/8 hover:border-indigo-500/40 hover:bg-white/[0.06]'
+                      : 'bg-white/90 border-zinc-200 hover:border-indigo-300 shadow-2xs'
                   }`}
                 >
                   <div className="flex items-center justify-between">
@@ -298,8 +298,8 @@ const Footer = () => {
                     <span
                       className={`text-[10px] font-mono px-2 py-0.5 rounded-md font-semibold ${
                         dark
-                          ? 'bg-violet-500/15 text-violet-300'
-                          : 'bg-violet-100 text-violet-700'
+                          ? 'bg-indigo-50/700/15 text-indigo-300'
+                          : 'bg-indigo-50 text-indigo-700'
                       }`}
                     >
                       {item.badge}
@@ -317,7 +317,7 @@ const Footer = () => {
           <div className="lg:col-span-3 space-y-4">
             <h4
               className={`text-xs font-mono font-bold uppercase tracking-widest ${
-                dark ? 'text-violet-400' : 'text-violet-700'
+                dark ? 'text-indigo-500' : 'text-indigo-700'
               }`}
             >
               {t('footer.talk_title')}
@@ -327,7 +327,7 @@ const Footer = () => {
               className={`p-4 rounded-2xl border space-y-3.5 ${
                 dark
                   ? 'bg-white/[0.03] border-white/10'
-                  : 'bg-white border-violet-200/80 shadow-sm'
+                  : 'bg-white border-zinc-200/80 shadow-sm'
               }`}
             >
               {/* Email with Copy Action */}
@@ -343,8 +343,8 @@ const Footer = () => {
                       copied
                         ? 'bg-emerald-500/20 text-emerald-400'
                         : dark
-                          ? 'bg-violet-500/15 text-violet-300 hover:bg-violet-500/30'
-                          : 'bg-violet-100 text-violet-700 hover:bg-violet-200'
+                          ? 'bg-indigo-50/700/15 text-indigo-300 hover:bg-indigo-50/700/30'
+                          : 'bg-indigo-50 text-indigo-700 hover:bg-violet-200'
                     }`}
                   >
                     {copied ? (
@@ -363,7 +363,7 @@ const Footer = () => {
                 <a
                   href="mailto:radouane.elasri@usmba.ac.ma"
                   className={`block text-xs font-mono font-semibold truncate transition-colors ${
-                    dark ? 'text-gray-200 hover:text-violet-300' : 'text-gray-800 hover:text-violet-700'
+                    dark ? 'text-gray-200 hover:text-indigo-300' : 'text-gray-800 hover:text-indigo-700'
                   }`}
                   title="radouane.elasri@usmba.ac.ma"
                 >
@@ -371,7 +371,7 @@ const Footer = () => {
                 </a>
               </div>
 
-              <div className={`h-px w-full ${dark ? 'bg-white/8' : 'bg-violet-100'}`} />
+              <div className={`h-px w-full ${dark ? 'bg-white/8' : 'bg-indigo-50'}`} />
 
               {/* Phone */}
               <a
@@ -381,8 +381,8 @@ const Footer = () => {
                 <div
                   className={`p-2 rounded-xl transition-colors ${
                     dark
-                      ? 'bg-violet-500/15 text-violet-300 group-hover:bg-violet-500 group-hover:text-white'
-                      : 'bg-violet-50 text-violet-600 group-hover:bg-violet-600 group-hover:text-white'
+                      ? 'bg-indigo-50/700/15 text-indigo-300 group-hover:bg-indigo-50/700 group-hover:text-white'
+                      : 'bg-indigo-50/70 text-indigo-700 group-hover:bg-indigo-700 group-hover:text-white'
                   }`}
                 >
                   <Phone className="w-4 h-4" />
@@ -399,7 +399,7 @@ const Footer = () => {
               <div className="flex items-center gap-3">
                 <div
                   className={`p-2 rounded-xl ${
-                    dark ? 'bg-pink-500/15 text-pink-300' : 'bg-pink-50 text-pink-600'
+                    dark ? 'bg-indigo-500/15 text-pink-300' : 'bg-pink-50 text-pink-600'
                   }`}
                 >
                   <MapPin className="w-4 h-4" />
@@ -426,7 +426,7 @@ const Footer = () => {
               className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-mono ${
                 dark
                   ? 'bg-white/[0.03] border border-white/10 text-gray-400'
-                  : 'bg-white border border-violet-200/80 text-gray-600'
+                  : 'bg-white border border-zinc-200/80 text-gray-600'
               }`}
             >
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
@@ -448,8 +448,8 @@ const Footer = () => {
               aria-label="Admin Dashboard"
               className={`cursor-target inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border text-[11px] font-mono transition-all ${
                 dark
-                  ? 'bg-white/[0.03] border-white/10 text-gray-400 hover:text-violet-300 hover:border-violet-500/40'
-                  : 'bg-white border-violet-200 text-gray-500 hover:text-violet-700 hover:border-violet-300 shadow-2xs'
+                  ? 'bg-white/[0.03] border-white/10 text-gray-400 hover:text-indigo-300 hover:border-indigo-500/40'
+                  : 'bg-white border-zinc-200 text-gray-500 hover:text-indigo-700 hover:border-indigo-300 shadow-2xs'
               }`}
             >
               <Lock className="w-3 h-3" />

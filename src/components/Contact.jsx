@@ -202,9 +202,9 @@ const Contact = () => {
     <div className="relative">
       <div id="contact" className={`min-h-screen py-20 px-4 sm:px-6 font-sans antialiased`}
         style={drakeMode ? {
-          background: 'radial-gradient(ellipse 80% 50% at 50% 0%, rgba(139,92,246,0.1) 0%, transparent 60%), #08080f'
+          background: 'radial-gradient(ellipse 80% 50% at 50% 0%, rgba(139,92,246,0.1) 0%, transparent 60%), #09090b'
         } : {
-          background: 'radial-gradient(ellipse 80% 50% at 50% 0%, rgba(139,92,246,0.06) 0%, transparent 60%), #f8f7ff'
+          background: 'radial-gradient(ellipse 80% 50% at 50% 0%, rgba(67,56,202,0.025) 0%, transparent 60%), #fafafa'
         }}
       >
         <div className="max-w-6xl mx-auto">
@@ -250,24 +250,24 @@ const Contact = () => {
                     rel={item.link.startsWith('http') ? 'noopener noreferrer' : undefined}
                     className={`cursor-target group flex items-center gap-4 p-4 rounded-2xl border transition-all duration-300 transform hover:-translate-y-1 card-hover ${drakeMode
                       ? 'bg-white/4 border-white/8 card-hover-dark'
-                      : 'bg-white border-violet-100 card-hover-light'
+                      : 'bg-white border-zinc-200 card-hover-light'
                       }`}
                   >
                     <div className={`p-3 rounded-xl transition-all duration-300 group-hover:scale-110 ${drakeMode
-                      ? 'bg-violet-500/20 text-violet-400'
-                      : 'bg-violet-500/10 text-violet-600'
+                      ? 'bg-indigo-50/700/20 text-indigo-500'
+                      : 'bg-indigo-50/700/10 text-indigo-700'
                       }`}>
                       {item.icon}
                     </div>
                     <div className="flex-1">
-                      <div className={`text-sm font-semibold ${drakeMode ? 'text-violet-400' : 'text-violet-600'}`}>
+                      <div className={`text-sm font-semibold ${drakeMode ? 'text-indigo-500' : 'text-indigo-700'}`}>
                         {item.label}
                       </div>
                       <div className={`font-medium ${drakeMode ? 'text-gray-200' : 'text-gray-900'}`}>
                         {item.value}
                       </div>
                     </div>
-                    <svg className={`w-4 h-4 transition-transform duration-300 group-hover:translate-x-1 ${drakeMode ? 'text-violet-400' : 'text-violet-500'}`}
+                    <svg className={`w-4 h-4 transition-transform duration-300 group-hover:translate-x-1 ${drakeMode ? 'text-indigo-500' : 'text-indigo-600'}`}
                       fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                       <path strokeLinecap="round" strokeLinejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
                     </svg>
@@ -311,8 +311,8 @@ const Contact = () => {
                     onClick={() => setShowQrModal(true)}
                     className={`cursor-target inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold border transition-all duration-300 hover:scale-[1.02] ${
                       drakeMode
-                        ? 'bg-violet-500/20 hover:bg-violet-500/30 border-violet-400/40 text-violet-200'
-                        : 'bg-violet-600 hover:bg-violet-700 border-violet-600 text-white shadow-xs'
+                        ? 'bg-indigo-50/700/20 hover:bg-indigo-50/700/30 border-indigo-500/40 text-indigo-200'
+                        : 'bg-indigo-700 hover:bg-indigo-700 border-violet-600 text-white shadow-xs'
                     }`}
                   >
                     <QrCode className="w-4 h-4" />
@@ -324,13 +324,13 @@ const Contact = () => {
 
             {/* Contact Form */}
             <div className={`cursor-target p-8 rounded-3xl border-2 transition-all duration-500 card-hover ${drakeMode
-              ? 'glass border-violet-500/30 card-hover-dark'
-              : 'bg-white border-violet-200 card-hover-light'
+              ? 'glass border-indigo-500/30 card-hover-dark'
+              : 'bg-white border-zinc-200 card-hover-light'
               }`}>
               <form onSubmit={handleSubmit} className="space-y-6">
                 {/* Smart Inquiry Type Pills */}
                 <div className="space-y-2.5">
-                  <label className={`block text-xs font-mono font-bold uppercase tracking-wider ${drakeMode ? 'text-violet-400' : 'text-violet-600'}`}>
+                  <label className={`block text-xs font-mono font-bold uppercase tracking-wider ${drakeMode ? 'text-indigo-500' : 'text-indigo-700'}`}>
                     {isFr ? 'Sujet de votre demande' : 'What can I help you with?'}
                   </label>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -343,10 +343,10 @@ const Contact = () => {
                           onClick={() => setSelectedTopic(topic.id)}
                           className={`cursor-target px-3.5 py-2.5 rounded-xl text-xs font-semibold text-left border transition-all duration-200 ${
                             active
-                              ? 'bg-gradient-to-r from-violet-600 to-pink-500 text-white border-transparent shadow-md shadow-violet-500/20'
+                              ? 'bg-indigo-700 hover:bg-indigo-600 text-white border-transparent shadow-md shadow-indigo-500/20'
                               : drakeMode
-                                ? 'bg-white/5 border-white/10 text-gray-300 hover:border-violet-400/50 hover:text-white'
-                                : 'bg-violet-50/60 border-violet-200 text-gray-700 hover:border-violet-400 hover:text-violet-700'
+                                ? 'bg-white/5 border-white/10 text-gray-300 hover:border-indigo-500/50 hover:text-white'
+                                : 'bg-zinc-50 border-zinc-200 text-gray-700 hover:border-indigo-500 hover:text-indigo-700'
                           }`}
                         >
                           {topic.label}
@@ -358,7 +358,7 @@ const Contact = () => {
 
                 {/* Name Field */}
                 <div className="space-y-2">
-                  <label className={`flex items-center gap-2 text-sm font-semibold ${drakeMode ? 'text-violet-400' : 'text-violet-600'}`}>
+                  <label className={`flex items-center gap-2 text-sm font-semibold ${drakeMode ? 'text-indigo-500' : 'text-indigo-700'}`}>
                     <User className="w-4 h-4" />
                     {t('form.full_name')}
                   </label>
@@ -369,8 +369,8 @@ const Contact = () => {
                     onChange={handleChange}
                     required
                     className={`cursor-target w-full px-4 py-3 rounded-xl border-2 transition-all duration-300 focus:outline-none focus:scale-[1.01] ${drakeMode
-                      ? 'bg-white/5 border-white/10 text-white placeholder-gray-500 focus:border-violet-400'
-                      : 'bg-white border-violet-200 text-gray-900 placeholder-gray-400 focus:border-violet-400 focus:shadow-lg focus:shadow-violet-500/10'
+                      ? 'bg-white/5 border-white/10 text-white placeholder-gray-500 focus:border-indigo-500'
+                      : 'bg-white border-zinc-200 text-gray-900 placeholder-gray-400 focus:border-indigo-500 focus:shadow-lg focus:shadow-indigo-500/10'
                       }`}
                     placeholder={t('form.placeholder_name')}
                   />
@@ -378,7 +378,7 @@ const Contact = () => {
 
                 {/* Email Field */}
                 <div className="space-y-2">
-                  <label className={`flex items-center gap-2 text-sm font-semibold ${drakeMode ? 'text-violet-400' : 'text-violet-600'}`}>
+                  <label className={`flex items-center gap-2 text-sm font-semibold ${drakeMode ? 'text-indigo-500' : 'text-indigo-700'}`}>
                     <Mail className="w-4 h-4" />
                     {t('form.email_address')}
                   </label>
@@ -389,8 +389,8 @@ const Contact = () => {
                     onChange={handleChange}
                     required
                     className={`cursor-target w-full px-4 py-3 rounded-xl border-2 transition-all duration-300 focus:outline-none focus:scale-[1.01] ${drakeMode
-                      ? 'bg-white/5 border-white/10 text-white placeholder-gray-500 focus:border-violet-400'
-                      : 'bg-white border-violet-200 text-gray-900 placeholder-gray-400 focus:border-violet-400 focus:shadow-lg'
+                      ? 'bg-white/5 border-white/10 text-white placeholder-gray-500 focus:border-indigo-500'
+                      : 'bg-white border-zinc-200 text-gray-900 placeholder-gray-400 focus:border-indigo-500 focus:shadow-lg'
                       }`}
                     placeholder={t('form.placeholder_email')}
                   />
@@ -398,7 +398,7 @@ const Contact = () => {
 
                 {/* Message Field */}
                 <div className="space-y-2">
-                  <label className={`flex items-center gap-2 text-sm font-semibold ${drakeMode ? 'text-violet-400' : 'text-violet-600'}`}>
+                  <label className={`flex items-center gap-2 text-sm font-semibold ${drakeMode ? 'text-indigo-500' : 'text-indigo-700'}`}>
                     <MessageCircle className="w-4 h-4" />
                     {t('form.your_message')}
                   </label>
@@ -409,8 +409,8 @@ const Contact = () => {
                     required
                     rows={6}
                     className={`cursor-target w-full px-4 py-3 rounded-xl border-2 transition-all duration-300 focus:outline-none focus:scale-[1.01] resize-none ${drakeMode
-                      ? 'bg-white/5 border-white/10 text-white placeholder-gray-500 focus:border-violet-400'
-                      : 'bg-white border-violet-200 text-gray-900 placeholder-gray-400 focus:border-violet-400 focus:shadow-lg'
+                      ? 'bg-white/5 border-white/10 text-white placeholder-gray-500 focus:border-indigo-500'
+                      : 'bg-white border-zinc-200 text-gray-900 placeholder-gray-400 focus:border-indigo-500 focus:shadow-lg'
                       }`}
                     placeholder={t('form.placeholder_message')}
                   />
@@ -421,7 +421,7 @@ const Contact = () => {
                   type="submit"
                   disabled={isSubmitting}
                   className="cursor-target w-full flex items-center justify-center gap-3 px-8 py-4 rounded-xl font-semibold transition-all duration-500 transform hover:scale-105 disabled:opacity-50 disabled:cursor-not-allowed
-                    bg-gradient-to-r from-violet-500 to-pink-500 text-white hover:shadow-2xl hover:shadow-violet-500/25"
+                    bg-indigo-700 hover:bg-indigo-600 text-white hover:shadow-2xl hover:shadow-indigo-500/25"
                 >
                   {isSubmitting ? (
                     <>
@@ -466,8 +466,8 @@ const Contact = () => {
                   target="_blank"
                   rel="noopener noreferrer"
                   className={`cursor-target flex items-center gap-2 px-5 py-2.5 rounded-xl font-medium transition-all duration-300 transform hover:scale-105 border ${drakeMode
-                    ? 'bg-white/5 text-gray-300 hover:bg-violet-500/20 hover:text-white border-white/10 hover:border-violet-400/50'
-                    : 'bg-white text-gray-700 hover:bg-violet-50 hover:text-violet-700 border-violet-200'
+                    ? 'bg-white/5 text-gray-300 hover:bg-indigo-50/700/20 hover:text-white border-white/10 hover:border-indigo-500/50'
+                    : 'bg-white text-gray-700 hover:bg-indigo-50/70 hover:text-indigo-700 border-zinc-200'
                     }`}
                 >
                   {social.icon}
@@ -489,8 +489,8 @@ const Contact = () => {
             onClick={(e) => e.stopPropagation()}
             className={`relative w-full max-w-md rounded-3xl p-6 sm:p-8 border shadow-2xl text-center ${
               drakeMode
-                ? 'bg-[#0d0d1a] border-violet-500/35 text-white'
-                : 'bg-white border-violet-200 text-gray-900'
+                ? 'bg-[#111114] border-indigo-500/35 text-white'
+                : 'bg-white border-zinc-200 text-gray-900'
             }`}
           >
             <button
@@ -504,7 +504,7 @@ const Contact = () => {
               <X className="w-5 h-5" />
             </button>
 
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-mono uppercase tracking-wider font-bold bg-violet-500/15 text-violet-400 border border-violet-500/30 mb-3">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-mono uppercase tracking-wider font-bold bg-indigo-50/700/15 text-indigo-500 border border-indigo-500/30 mb-3">
               <QrCode className="w-3.5 h-3.5" />
               {isFr ? 'Carte de Visite Numérique' : 'Digital Business Card'}
             </span>
@@ -517,7 +517,7 @@ const Contact = () => {
             </p>
 
             {/* High-Contrast QR Code Frame */}
-            <div className="mx-auto w-52 h-52 p-3.5 rounded-2xl bg-white shadow-xl border-2 border-violet-500/30 flex items-center justify-center mb-5">
+            <div className="mx-auto w-52 h-52 p-3.5 rounded-2xl bg-white shadow-xl border-2 border-indigo-500/30 flex items-center justify-center mb-5">
               <img
                 src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&margin=4&color=1e1b4b&bgcolor=ffffff&data=https%3A%2F%2Fradouane.elasri.cloud"
                 alt="QR Code — radouane.elasri.cloud"
@@ -526,7 +526,7 @@ const Contact = () => {
               />
             </div>
 
-            <p className={`text-xs font-mono mb-5 ${drakeMode ? 'text-violet-300' : 'text-violet-700'}`}>
+            <p className={`text-xs font-mono mb-5 ${drakeMode ? 'text-indigo-300' : 'text-indigo-700'}`}>
               https://radouane.elasri.cloud
             </p>
 
@@ -553,7 +553,7 @@ const Contact = () => {
               <button
                 type="button"
                 onClick={handleDownloadVCard}
-                className="cursor-target inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-bold bg-gradient-to-r from-violet-600 to-pink-500 text-white hover:opacity-95"
+                className="cursor-target inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-bold bg-indigo-700 hover:bg-indigo-600 text-white hover:opacity-95"
               >
                 <UserPlus className="w-3.5 h-3.5" />
                 <span>{isFr ? 'Télécharger .vcf' : 'Download .vcf'}</span>

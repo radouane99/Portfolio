@@ -19,10 +19,10 @@ const LanguageSwitcher = ({ compact = false }) => {
   if (compact) {
     return (
       <div
-        className={`cursor-target inline-flex items-center p-1 rounded-xl border transition-all duration-300 ${
+        className={`inline-flex items-center p-0.5 rounded-lg border transition-colors ${
           dark
-            ? 'glass border-white/10 bg-white/[0.04]'
-            : 'bg-white/80 border-violet-100 shadow-sm'
+            ? 'border-zinc-800 bg-zinc-900/90'
+            : 'border-zinc-200 bg-white'
         }`}
       >
         {['en', 'fr'].map((lng) => {
@@ -33,12 +33,14 @@ const LanguageSwitcher = ({ compact = false }) => {
               type="button"
               onClick={() => changeLang(lng)}
               aria-label={lng === 'en' ? t('language.english') : t('language.french')}
-              className={`px-2.5 py-1 rounded-lg text-xs font-bold uppercase tracking-wider transition-all duration-300 ${
+              className={`px-2 py-1 rounded-md text-[11px] font-mono font-semibold uppercase tracking-wider transition-all ${
                 active
-                  ? 'bg-gradient-to-r from-violet-500 to-pink-500 text-white shadow-sm'
+                  ? dark
+                    ? 'bg-zinc-100 text-zinc-950'
+                    : 'bg-zinc-950 text-white'
                   : dark
-                    ? 'text-gray-400 hover:text-white'
-                    : 'text-gray-600 hover:text-violet-700'
+                    ? 'text-zinc-400 hover:text-zinc-100'
+                    : 'text-zinc-500 hover:text-zinc-950'
               }`}
             >
               {lng}
@@ -50,13 +52,13 @@ const LanguageSwitcher = ({ compact = false }) => {
   }
 
   return (
-    <div className="cursor-target flex items-center justify-between gap-3">
-      <span className={`text-sm font-medium ${dark ? 'text-gray-400' : 'text-gray-600'}`}>
+    <div className="flex items-center justify-between gap-3">
+      <span className={`text-sm font-medium ${dark ? 'text-zinc-400' : 'text-zinc-600'}`}>
         {t('language.switcher')}
       </span>
       <div
-        className={`inline-flex items-center p-1 rounded-xl border ${
-          dark ? 'bg-white/5 border-white/10' : 'bg-violet-50 border-violet-200'
+        className={`inline-flex items-center p-1 rounded-lg border ${
+          dark ? 'bg-zinc-900 border-zinc-800' : 'bg-zinc-100 border-zinc-200'
         }`}
       >
         {[
@@ -67,12 +69,14 @@ const LanguageSwitcher = ({ compact = false }) => {
             key={code}
             type="button"
             onClick={() => changeLang(code)}
-            className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${
+            className={`px-3 py-1 rounded-md text-xs font-mono font-semibold transition-all ${
               current === code
-                ? 'bg-gradient-to-r from-violet-500 to-pink-500 text-white shadow'
+                ? dark
+                  ? 'bg-zinc-100 text-zinc-950'
+                  : 'bg-zinc-950 text-white'
                 : dark
-                  ? 'text-gray-400 hover:text-white'
-                  : 'text-gray-600 hover:text-violet-700'
+                  ? 'text-zinc-400 hover:text-zinc-100'
+                  : 'text-zinc-600 hover:text-zinc-950'
             }`}
           >
             {label}

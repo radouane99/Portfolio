@@ -268,7 +268,7 @@ const ProjectsSection = () => {
         className={`cursor-target group relative rounded-3xl border overflow-hidden h-full flex flex-col card-hover ${
           drakeMode
             ? 'bg-white/[0.04] border-white/10 card-hover-dark'
-            : 'bg-white border-violet-100 card-hover-light shadow-sm'
+            : 'bg-white border-zinc-200 card-hover-light shadow-sm'
         }`}
       >
         {/* Image with Overlay */}
@@ -282,7 +282,7 @@ const ProjectsSection = () => {
           <div
             className={`absolute inset-0 bg-gradient-to-t ${
               drakeMode
-                ? 'from-[#08080f] via-[#08080f]/60 to-transparent'
+                ? 'from-[#09090b] via-[#09090b]/60 to-transparent'
                 : 'from-black/60 via-black/20 to-transparent'
             } transition-all duration-500`}
           />
@@ -306,7 +306,7 @@ const ProjectsSection = () => {
 
           {/* Bottom-Left Year Pill */}
           <div className="absolute bottom-3 left-4 z-10 flex items-center gap-1.5 px-2.5 py-1 rounded-lg backdrop-blur-md bg-black/40 border border-white/15 text-white text-xs font-mono font-semibold">
-            <Calendar className="w-3.5 h-3.5 text-violet-300" />
+            <Calendar className="w-3.5 h-3.5 text-indigo-300" />
             <span>{project.year}</span>
           </div>
         </Link>
@@ -317,8 +317,8 @@ const ProjectsSection = () => {
             <h3
               className={`text-xl font-bold mb-2.5 leading-snug font-head transition-colors duration-300 ${
                 drakeMode
-                  ? 'text-white group-hover:text-violet-300'
-                  : 'text-gray-900 group-hover:text-violet-700'
+                  ? 'text-white group-hover:text-indigo-300'
+                  : 'text-gray-900 group-hover:text-indigo-700'
               }`}
             >
               {title}
@@ -335,7 +335,7 @@ const ProjectsSection = () => {
 
           {/* Technologies Section */}
           {techs.length > 0 && (
-            <div className="mb-5 pt-3 border-t border-violet-500/15">
+            <div className="mb-5 pt-3 border-t border-indigo-500/15">
               <div className="flex flex-wrap gap-1.5">
                 {techs.slice(0, 6).map((tech, index) => {
                   const techName = typeof tech === 'string' ? tech : tech.name || tech;
@@ -349,8 +349,8 @@ const ProjectsSection = () => {
                       key={techId}
                       className={`inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-medium rounded-lg border transition-all duration-300 ${
                         drakeMode
-                          ? 'bg-violet-500/10 text-violet-300 border-violet-500/25'
-                          : 'bg-violet-50 text-violet-700 border-violet-200'
+                          ? 'bg-indigo-50/700/10 text-indigo-300 border-indigo-500/25'
+                          : 'bg-indigo-50/70 text-indigo-700 border-zinc-200'
                       }`}
                       title={techName}
                     >
@@ -386,13 +386,13 @@ const ProjectsSection = () => {
           {/* Sleek Horizontal Action Bar */}
           <div
             className={`mt-auto pt-4 border-t flex items-center gap-2.5 ${
-              drakeMode ? 'border-white/10' : 'border-violet-100'
+              drakeMode ? 'border-white/10' : 'border-zinc-200'
             }`}
           >
             {/* Primary Details Button */}
             <Link
               to={`/projects/${project.id}`}
-              className="cursor-target flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-white bg-gradient-to-r from-violet-600 to-pink-500 hover:shadow-lg hover:shadow-violet-500/25 transition-all duration-300 hover:scale-[1.02]"
+              className="cursor-target flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-white bg-indigo-700 hover:bg-indigo-600 hover:shadow-lg hover:shadow-indigo-500/25 transition-all duration-300 hover:scale-[1.02]"
             >
               <Eye className="w-4 h-4" />
               <span>{t('portfolio.view_details')}</span>
@@ -445,7 +445,7 @@ const ProjectsSection = () => {
                   className={`cursor-target inline-flex items-center justify-center p-2.5 rounded-xl border transition-all duration-300 hover:scale-105 ${
                     drakeMode
                       ? 'bg-white/5 text-gray-300 border-white/15 hover:bg-white/15 hover:text-white'
-                      : 'bg-violet-50/70 text-gray-700 border-violet-200 hover:bg-violet-100 hover:text-violet-800'
+                      : 'bg-zinc-50 text-gray-700 border-zinc-200 hover:bg-indigo-50 hover:text-indigo-800'
                   }`}
                 >
                   <Github className="w-4 h-4" />
@@ -467,11 +467,11 @@ const ProjectsSection = () => {
         drakeMode
           ? {
               background:
-                'radial-gradient(ellipse 80% 50% at 50% 0%, rgba(139,92,246,0.1) 0%, transparent 60%), #08080f',
+                'radial-gradient(ellipse 80% 50% at 50% 0%, rgba(139,92,246,0.1) 0%, transparent 60%), #09090b',
             }
           : {
               background:
-                'radial-gradient(ellipse 80% 50% at 50% 0%, rgba(139,92,246,0.06) 0%, transparent 60%), #f8f7ff',
+                'radial-gradient(ellipse 80% 50% at 50% 0%, rgba(67,56,202,0.025) 0%, transparent 60%), #fafafa',
             }
       }
     >
@@ -508,10 +508,10 @@ const ProjectsSection = () => {
                   onClick={() => setActiveFilter(cat.id)}
                   className={`cursor-target inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold border transition-all duration-300 ${
                     active
-                      ? 'bg-gradient-to-r from-violet-500 to-pink-500 text-white border-transparent shadow-lg shadow-violet-500/25 scale-105'
+                      ? 'bg-indigo-700 hover:bg-indigo-600 text-white border-transparent shadow-lg shadow-indigo-500/25 scale-105'
                       : drakeMode
-                        ? 'bg-white/5 border-white/10 text-gray-300 hover:border-violet-500/40 hover:text-white'
-                        : 'bg-white border-violet-100 text-gray-700 hover:border-violet-300 hover:text-violet-700 shadow-sm'
+                        ? 'bg-white/5 border-white/10 text-gray-300 hover:border-indigo-500/40 hover:text-white'
+                        : 'bg-white border-zinc-200 text-gray-700 hover:border-indigo-300 hover:text-indigo-700 shadow-sm'
                   }`}
                 >
                   {cat.icon}
@@ -522,7 +522,7 @@ const ProjectsSection = () => {
                         ? 'bg-white/25 text-white'
                         : drakeMode
                           ? 'bg-white/10 text-gray-300'
-                          : 'bg-violet-100 text-violet-700'
+                          : 'bg-indigo-50 text-indigo-700'
                     }`}
                   >
                     {cat.count}
@@ -536,11 +536,11 @@ const ProjectsSection = () => {
           <div
             className={`relative w-full md:w-72 flex items-center rounded-full border px-4 py-2.5 transition-all duration-300 ${
               drakeMode
-                ? 'bg-white/[0.04] border-white/10 focus-within:border-violet-400 text-white'
-                : 'bg-white border-violet-200 focus-within:border-violet-500 text-gray-900 shadow-sm'
+                ? 'bg-white/[0.04] border-white/10 focus-within:border-indigo-500 text-white'
+                : 'bg-white border-zinc-200 focus-within:border-indigo-500 text-gray-900 shadow-sm'
             }`}
           >
-            <Search className="w-4 h-4 text-violet-400 mr-2.5 shrink-0" />
+            <Search className="w-4 h-4 text-indigo-500 mr-2.5 shrink-0" />
             <input
               type="text"
               value={searchQuery}
@@ -586,7 +586,7 @@ const ProjectsSection = () => {
                   setSearchQuery('');
                   setActiveFilter('all');
                 }}
-                className="px-5 py-2.5 rounded-full text-xs font-semibold bg-gradient-to-r from-violet-500 to-pink-500 text-white"
+                className="px-5 py-2.5 rounded-full text-xs font-semibold bg-indigo-700 hover:bg-indigo-600 text-white"
               >
                 {isFr ? 'Réinitialiser les filtres' : 'Reset Filters'}
               </button>
@@ -611,7 +611,7 @@ const ProjectsSection = () => {
           <div className="text-center mb-16">
             <button
               onClick={() => setShowAll(!showAll)}
-              className="cursor-target px-8 py-4 rounded-2xl font-semibold transition-all duration-500 transform hover:scale-105 flex items-center gap-3 mx-auto bg-gradient-to-r from-violet-500 to-pink-500 text-white hover:shadow-2xl hover:shadow-violet-500/25"
+              className="cursor-target px-8 py-4 rounded-2xl font-semibold transition-all duration-500 transform hover:scale-105 flex items-center gap-3 mx-auto bg-indigo-700 hover:bg-indigo-600 text-white hover:shadow-2xl hover:shadow-indigo-500/25"
             >
               {showAll ? (
                 <>
@@ -632,7 +632,7 @@ const ProjectsSection = () => {
         <div className="text-center mb-16">
           <div
             className={`cursor-target inline-flex flex-col items-center p-8 rounded-3xl border-2 max-w-2xl mx-auto reveal ${
-              drakeMode ? 'glass border-violet-400/30' : 'bg-white border-violet-200 shadow-sm'
+              drakeMode ? 'glass border-indigo-500/30' : 'bg-white border-zinc-200 shadow-sm'
             }`}
           >
             <h3
@@ -652,7 +652,7 @@ const ProjectsSection = () => {
             <a
               href="#contact"
               onClick={(e) => scrollToSection(e, 'contact')}
-              className="cursor-target px-8 py-3.5 rounded-2xl font-semibold transition-all duration-300 transform hover:scale-105 flex items-center gap-3 bg-gradient-to-r from-violet-500 to-pink-500 text-white hover:shadow-2xl hover:shadow-violet-500/25"
+              className="cursor-target px-8 py-3.5 rounded-2xl font-semibold transition-all duration-300 transform hover:scale-105 flex items-center gap-3 bg-indigo-700 hover:bg-indigo-600 text-white hover:shadow-2xl hover:shadow-indigo-500/25"
             >
               {t('portfolio.cta_start')}
               <ArrowRight className="w-5 h-5" />
@@ -677,7 +677,7 @@ const ProjectsSection = () => {
               hoverSpeed={0}
               scaleOnHover
               fadeOut
-              fadeOutColor={drakeMode ? '#08080f' : '#f8f7ff'}
+              fadeOutColor={drakeMode ? '#09090b' : '#fafafa'}
               ariaLabel="Technology partners"
             />
           </div>

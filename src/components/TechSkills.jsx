@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Code2, Server, ShieldCheck, Wrench, Sparkles, Layers } from 'lucide-react';
+import { Code2, Server, ShieldCheck, Wrench, Layers } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { useTheme } from '../contexts/ThemeContext';
 import SpotlightCard from './SpotlightCard';
@@ -27,62 +27,37 @@ import phpImg from '../assets/img/php.png';
 import istqbImg from '../assets/img/ISTQB.png';
 
 const SKILL_CATEGORIES = [
-  {
-    id: 'all',
-    labelKey: 'skills_section.cat_all',
-    defaultLabel: 'All Stack',
-    icon: Layers,
-  },
-  {
-    id: 'frontend',
-    labelKey: 'skills_section.cat_frontend',
-    defaultLabel: 'Frontend & UI',
-    icon: Code2,
-  },
-  {
-    id: 'backend',
-    labelKey: 'skills_section.cat_backend',
-    defaultLabel: 'Backend & DB',
-    icon: Server,
-  },
-  {
-    id: 'qa_ai',
-    labelKey: 'skills_section.cat_qa_ai',
-    defaultLabel: 'QA, Testing & AI',
-    icon: ShieldCheck,
-  },
-  {
-    id: 'devops',
-    labelKey: 'skills_section.cat_devops',
-    defaultLabel: 'DevOps & Tools',
-    icon: Wrench,
-  },
+  { id: 'all', labelKey: 'skills_section.cat_all', defaultLabel: 'All Stack', icon: Layers },
+  { id: 'frontend', labelKey: 'skills_section.cat_frontend', defaultLabel: 'Frontend & UI', icon: Code2 },
+  { id: 'backend', labelKey: 'skills_section.cat_backend', defaultLabel: 'Backend & DB', icon: Server },
+  { id: 'qa_ai', labelKey: 'skills_section.cat_qa_ai', defaultLabel: 'QA, Testing & AI', icon: ShieldCheck },
+  { id: 'devops', labelKey: 'skills_section.cat_devops', defaultLabel: 'DevOps & Tools', icon: Wrench },
 ];
 
 const SKILLS_LIST = [
-  { name: 'React.js', category: 'frontend', level: 92, icon: reactIcon, tagKey: 'skills_section.tag_core' },
-  { name: 'TypeScript', category: 'frontend', level: 85, icon: typescriptIcon, tagKey: 'skills_section.tag_core' },
-  { name: 'JavaScript (ES6+)', category: 'frontend', level: 95, icon: javascriptIcon, tagKey: 'skills_section.tag_core' },
-  { name: 'Tailwind CSS', category: 'frontend', level: 95, icon: tailwindIcon, tagKey: 'skills_section.tag_core' },
-  { name: 'Angular', category: 'frontend', level: 78, icon: angularjs, tagKey: 'skills_section.tag_pro' },
-  { name: 'Figma & UI/UX', category: 'frontend', level: 85, icon: figmaIcon, tagKey: 'skills_section.tag_design' },
+  { name: 'React.js', category: 'frontend', icon: reactIcon, tagKey: 'skills_section.tag_core' },
+  { name: 'TypeScript', category: 'frontend', icon: typescriptIcon, tagKey: 'skills_section.tag_core' },
+  { name: 'JavaScript (ES6+)', category: 'frontend', icon: javascriptIcon, tagKey: 'skills_section.tag_core' },
+  { name: 'Tailwind CSS', category: 'frontend', icon: tailwindIcon, tagKey: 'skills_section.tag_core' },
+  { name: 'Angular', category: 'frontend', icon: angularjs, tagKey: 'skills_section.tag_pro' },
+  { name: 'Figma & UI/UX', category: 'frontend', icon: figmaIcon, tagKey: 'skills_section.tag_design' },
 
-  { name: 'Node.js & Express', category: 'backend', level: 88, icon: nodejsIcon, tagKey: 'skills_section.tag_core' },
-  { name: 'Supabase', category: 'backend', level: 90, icon: supabaseImg, tagKey: 'skills_section.tag_core' },
-  { name: 'PostgreSQL', category: 'backend', level: 88, icon: PostgresSQL, tagKey: 'skills_section.tag_core' },
-  { name: 'Spring Boot', category: 'backend', level: 80, icon: springboot, tagKey: 'skills_section.tag_pro' },
-  { name: 'Java', category: 'backend', level: 85, icon: javaIcon, tagKey: 'skills_section.tag_core' },
-  { name: '.NET / C#', category: 'backend', level: 80, icon: dotNet, tagKey: 'skills_section.tag_pro' },
-  { name: 'PHP', category: 'backend', level: 78, icon: phpImg, tagKey: 'skills_section.tag_pro' },
-  { name: 'MongoDB / SQL', category: 'backend', level: 84, icon: mongodbIcon, tagKey: 'skills_section.tag_pro' },
+  { name: 'Node.js & Express', category: 'backend', icon: nodejsIcon, tagKey: 'skills_section.tag_core' },
+  { name: 'Supabase', category: 'backend', icon: supabaseImg, tagKey: 'skills_section.tag_core' },
+  { name: 'PostgreSQL', category: 'backend', icon: PostgresSQL, tagKey: 'skills_section.tag_core' },
+  { name: 'Spring Boot', category: 'backend', icon: springboot, tagKey: 'skills_section.tag_pro' },
+  { name: 'Java', category: 'backend', icon: javaIcon, tagKey: 'skills_section.tag_core' },
+  { name: '.NET / C#', category: 'backend', icon: dotNet, tagKey: 'skills_section.tag_pro' },
+  { name: 'PHP', category: 'backend', icon: phpImg, tagKey: 'skills_section.tag_pro' },
+  { name: 'MongoDB / SQL', category: 'backend', icon: mongodbIcon, tagKey: 'skills_section.tag_pro' },
 
-  { name: 'Selenium Automation', category: 'qa_ai', level: 92, icon: SeleniumLogo, tagKey: 'skills_section.tag_expert' },
-  { name: 'ISTQB® QA Testing', category: 'qa_ai', level: 90, icon: istqbImg, tagKey: 'skills_section.tag_certified' },
-  { name: 'Python', category: 'qa_ai', level: 88, icon: Python, tagKey: 'skills_section.tag_core' },
-  { name: 'Machine Learning', category: 'qa_ai', level: 76, icon: MachineLearning, tagKey: 'skills_section.tag_ai' },
+  { name: 'Selenium Automation', category: 'qa_ai', icon: SeleniumLogo, tagKey: 'skills_section.tag_expert' },
+  { name: 'ISTQB® QA Testing', category: 'qa_ai', icon: istqbImg, tagKey: 'skills_section.tag_certified' },
+  { name: 'Python', category: 'qa_ai', icon: Python, tagKey: 'skills_section.tag_core' },
+  { name: 'Machine Learning', category: 'qa_ai', icon: MachineLearning, tagKey: 'skills_section.tag_ai' },
 
-  { name: 'Docker', category: 'devops', level: 78, icon: dockerImg, tagKey: 'skills_section.tag_devops' },
-  { name: 'Git & GitHub CI/CD', category: 'devops', level: 92, icon: gitIcon, tagKey: 'skills_section.tag_core' },
+  { name: 'Docker', category: 'devops', icon: dockerImg, tagKey: 'skills_section.tag_devops' },
+  { name: 'Git & GitHub CI/CD', category: 'devops', icon: gitIcon, tagKey: 'skills_section.tag_core' },
 ];
 
 export default function TechSkills() {
@@ -90,91 +65,100 @@ export default function TechSkills() {
   const { t } = useTranslation();
   const [activeCategory, setActiveCategory] = useState('all');
 
-  const filteredSkills = activeCategory === 'all'
-    ? SKILLS_LIST
-    : SKILLS_LIST.filter(s => s.category === activeCategory);
+  const filteredSkills =
+    activeCategory === 'all'
+      ? SKILLS_LIST
+      : SKILLS_LIST.filter((s) => s.category === activeCategory);
 
   return (
     <div
-      className={`py-24 px-4 sm:px-6 relative overflow-hidden ${dark ? 'bg-[#08080f]' : 'bg-[#f8f7ff]'}`}
-      style={
-        dark
-          ? { background: 'radial-gradient(ellipse 80% 50% at 50% 0%, rgba(139,92,246,0.12) 0%, transparent 65%), #08080f' }
-          : { background: 'radial-gradient(ellipse 80% 50% at 50% 0%, rgba(139,92,246,0.06) 0%, transparent 65%), #f8f7ff' }
-      }
+      className={`py-24 px-6 border-t relative overflow-hidden ${
+        dark ? 'bg-[#09090b] border-zinc-900' : 'bg-[#fafafa] border-zinc-200/70'
+      }`}
     >
-      <div className="max-w-7xl mx-auto relative z-10">
-        {/* Section Header */}
-        <div className="text-center mb-14 reveal">
-          <div className="section-tag mb-5 inline-flex items-center gap-2">
-            <Sparkles className="w-3.5 h-3.5" />
-            {t('skills_section.badge', { defaultValue: 'Technical Arsenal' })}
+      <div className="max-w-6xl mx-auto relative z-10">
+        {/* Editorial Section Header */}
+        <div className="mb-12 reveal">
+          <div className="section-tag mb-3">
+            {t('skills_section.badge', { defaultValue: 'Technical Stack' })}
           </div>
-          <h2 className={`font-head font-bold text-4xl md:text-6xl mb-5 leading-tight ${dark ? 'text-white' : 'text-gray-900'}`}>
+          <h2
+            className={`font-head font-bold text-3xl sm:text-5xl tracking-tight mb-3 ${
+              dark ? 'text-zinc-50' : 'text-zinc-950'
+            }`}
+          >
             {t('skills_section.title_part1', { defaultValue: 'Skills &' })}{' '}
-            <span className="grad-text">{t('skills_section.title_part2', { defaultValue: 'Technologies' })}</span>
+            <span className={dark ? 'text-indigo-400' : 'text-indigo-700'}>
+              {t('skills_section.title_part2', { defaultValue: 'Technologies' })}
+            </span>
           </h2>
-          <p className={`max-w-2xl mx-auto text-base md:text-lg leading-relaxed ${dark ? 'text-gray-400' : 'text-gray-600'}`}>
+          <p
+            className={`max-w-2xl text-base leading-relaxed ${
+              dark ? 'text-zinc-400' : 'text-zinc-600'
+            }`}
+          >
             {t('skills_section.subtitle', {
-              defaultValue: 'A comprehensive toolkit spanning full-stack web development, automated software testing (ISTQB®), and scalable cloud architectures.',
+              defaultValue:
+                'Production technologies across full-stack engineering, automated QA testing (ISTQB®), and cloud data architectures.',
             })}
           </p>
         </div>
 
-        {/* Category Tabs */}
-        <div className="flex flex-wrap justify-center gap-2.5 mb-12">
+        {/* Clean Monochrome Category Tabs */}
+        <div className="flex flex-wrap gap-2 mb-10">
           {SKILL_CATEGORIES.map((cat) => {
             const Icon = cat.icon;
             const active = activeCategory === cat.id;
             return (
               <button
                 key={cat.id}
+                type="button"
                 onClick={() => setActiveCategory(cat.id)}
-                className={`cursor-target flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold transition-all duration-300 border ${
+                className={`inline-flex items-center gap-2 px-4 py-2 rounded-lg text-xs sm:text-sm font-medium transition-all border ${
                   active
-                    ? 'bg-gradient-to-r from-violet-500 to-pink-500 text-white border-transparent shadow-lg shadow-violet-500/25 scale-105'
+                    ? dark
+                      ? 'bg-zinc-100 text-zinc-950 border-zinc-100 font-semibold'
+                      : 'bg-zinc-950 text-white border-zinc-950 font-semibold'
                     : dark
-                      ? 'bg-white/5 border-white/10 text-gray-300 hover:border-violet-500/40 hover:text-white'
-                      : 'bg-white border-violet-100 text-gray-700 hover:border-violet-300 hover:text-violet-700 shadow-sm'
+                      ? 'bg-zinc-900/60 border-zinc-800 text-zinc-400 hover:text-zinc-100 hover:border-zinc-700'
+                      : 'bg-white border-zinc-200 text-zinc-600 hover:text-zinc-950 hover:border-zinc-400'
                 }`}
               >
-                <Icon className="w-4 h-4" />
+                <Icon className="w-3.5 h-3.5" />
                 <span>{t(cat.labelKey, { defaultValue: cat.defaultLabel })}</span>
               </button>
             );
           })}
         </div>
 
-        {/* Skills Grid */}
+        {/* Clean Skills Grid (No arbitrary % bars) */}
         <motion.div
           layout
-          className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5"
+          className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3.5"
         >
           <AnimatePresence mode="popLayout">
             {filteredSkills.map((skill) => (
               <motion.div
                 key={skill.name}
                 layout
-                initial={{ opacity: 0, scale: 0.9, y: 16 }}
-                animate={{ opacity: 1, scale: 1, y: 0 }}
-                exit={{ opacity: 0, scale: 0.9, y: 10 }}
-                transition={{ duration: 0.3 }}
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, scale: 0.96 }}
+                transition={{ duration: 0.2 }}
               >
                 <SpotlightCard
-                  maxTilt={6}
-                  className={`cursor-target group rounded-2xl p-5 border h-full ${
+                  className={`group rounded-2xl p-4 border transition-all ${
                     dark
-                      ? 'bg-white/[0.04] border-white/10 hover:border-violet-500/40 hover:shadow-xl hover:shadow-violet-500/10'
-                      : 'bg-white border-violet-100 hover:border-violet-300 hover:shadow-xl hover:shadow-violet-500/10'
+                      ? 'bg-zinc-900/50 border-zinc-800/80 hover:border-indigo-500/40'
+                      : 'bg-white border-zinc-200 hover:border-indigo-300 shadow-2xs'
                   }`}
                 >
-                <div className="flex items-center justify-between mb-4">
                   <div className="flex items-center gap-3.5">
                     <div
-                      className={`w-11 h-11 rounded-xl flex items-center justify-center p-2 border transition-transform duration-300 group-hover:scale-110 ${
+                      className={`w-10 h-10 rounded-xl flex items-center justify-center p-2 border shrink-0 transition-transform duration-200 group-hover:scale-105 ${
                         dark
-                          ? 'bg-violet-500/10 border-violet-500/20'
-                          : 'bg-violet-50 border-violet-100'
+                          ? 'bg-zinc-950 border-zinc-800'
+                          : 'bg-zinc-50 border-zinc-200/80'
                       }`}
                     >
                       <img
@@ -184,36 +168,23 @@ export default function TechSkills() {
                         loading="lazy"
                       />
                     </div>
-                    <div>
-                      <h3 className={`font-bold text-sm sm:text-base ${dark ? 'text-white' : 'text-gray-900'}`}>
+                    <div className="min-w-0 flex-1">
+                      <h3
+                        className={`font-semibold text-sm truncate ${
+                          dark ? 'text-zinc-100' : 'text-zinc-950'
+                        }`}
+                      >
                         {skill.name}
                       </h3>
                       <span
-                        className={`inline-block text-[11px] font-semibold px-2 py-0.5 rounded-full mt-0.5 ${
-                          dark
-                            ? 'bg-violet-500/15 text-violet-300'
-                            : 'bg-violet-100 text-violet-700'
+                        className={`inline-block text-[11px] font-mono mt-0.5 ${
+                          dark ? 'text-indigo-400' : 'text-indigo-700'
                         }`}
                       >
                         {t(skill.tagKey, { defaultValue: 'Proficient' })}
                       </span>
                     </div>
                   </div>
-                  <span className={`text-xs font-mono font-bold ${dark ? 'text-violet-400' : 'text-violet-600'}`}>
-                    {skill.level}%
-                  </span>
-                </div>
-
-                {/* Progress Bar */}
-                <div className={`w-full h-1.5 rounded-full overflow-hidden ${dark ? 'bg-white/10' : 'bg-violet-100'}`}>
-                  <motion.div
-                    initial={{ width: 0 }}
-                    whileInView={{ width: `${skill.level}%` }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.9, ease: 'easeOut' }}
-                    className="h-full rounded-full bg-gradient-to-r from-violet-500 via-purple-500 to-pink-500"
-                  />
-                </div>
                 </SpotlightCard>
               </motion.div>
             ))}

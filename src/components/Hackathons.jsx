@@ -61,11 +61,11 @@ export default function Hackathons() {
 
   return (
     <div
-      className={`py-24 px-4 sm:px-6 relative overflow-hidden ${dark ? 'bg-[#08080f]' : 'bg-[#f8f7ff]'}`}
+      className={`py-24 px-4 sm:px-6 relative overflow-hidden ${dark ? 'bg-[#09090b]' : 'bg-[#fafafa]'}`}
       style={
         dark
-          ? { background: 'radial-gradient(ellipse 80% 50% at 50% 0%, rgba(236,72,153,0.10) 0%, transparent 65%), #08080f' }
-          : { background: 'radial-gradient(ellipse 80% 50% at 50% 0%, rgba(236,72,153,0.06) 0%, transparent 65%), #f8f7ff' }
+          ? { background: 'radial-gradient(ellipse 80% 50% at 50% 0%, rgba(99,102,241,0.04) 0%, transparent 65%), #09090b' }
+          : { background: 'radial-gradient(ellipse 80% 50% at 50% 0%, rgba(236,72,153,0.06) 0%, transparent 65%), #fafafa' }
       }
     >
       <div className="max-w-7xl mx-auto relative z-10">
@@ -95,7 +95,7 @@ export default function Hackathons() {
               <div
                 key={n}
                 className={`h-96 rounded-3xl animate-pulse border ${
-                  dark ? 'bg-white/5 border-white/10' : 'bg-white border-violet-100'
+                  dark ? 'bg-white/5 border-white/10' : 'bg-white border-zinc-200'
                 }`}
               />
             ))}
@@ -127,8 +127,8 @@ export default function Hackathons() {
                     spotlightColorLight="rgba(139, 92, 246, 0.12)"
                     className={`cursor-target group rounded-3xl border h-full flex flex-col ${
                       dark
-                        ? 'bg-white/[0.04] border-white/10 hover:border-violet-500/40 hover:shadow-2xl hover:shadow-violet-500/15'
-                        : 'bg-white border-violet-100 hover:border-violet-300 hover:shadow-2xl hover:shadow-violet-500/10'
+                        ? 'bg-white/[0.04] border-white/10 hover:border-indigo-500/40 hover:shadow-2xl hover:shadow-indigo-500/15'
+                        : 'bg-white border-zinc-200 hover:border-indigo-300 hover:shadow-2xl hover:shadow-indigo-500/10'
                     }`}
                   >
                   {/* Cover / Certificate Preview + Award Badge */}
@@ -149,14 +149,14 @@ export default function Hackathons() {
                     <div
                       className={`absolute inset-0 bg-gradient-to-t ${
                         dark
-                          ? 'from-[#08080f] via-[#08080f]/40 to-transparent'
+                          ? 'from-[#09090b] via-[#09090b]/40 to-transparent'
                           : 'from-black/60 via-black/20 to-transparent'
                       }`}
                     />
                     {/* Hover Zoom Overlay */}
                     <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-black/30 backdrop-blur-[2px]">
                       <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-bold bg-white/95 text-gray-900 shadow-xl transform scale-95 group-hover:scale-100 transition-transform duration-300">
-                        <Eye className="w-4 h-4 text-violet-600" />
+                        <Eye className="w-4 h-4 text-indigo-700" />
                         {t('hackathons.view_certificate', { defaultValue: 'View Certificate' })}
                       </span>
                     </div>
@@ -164,7 +164,7 @@ export default function Hackathons() {
                     {/* Award Ribbon */}
                     {award && (
                       <div className="absolute top-4 right-4 z-10">
-                        <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold shadow-lg bg-gradient-to-r from-amber-500 via-orange-500 to-pink-500 text-white">
+                        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold shadow-sm bg-zinc-950/90 text-amber-300 border border-amber-400/30 backdrop-blur-md">
                           <Trophy className="w-3.5 h-3.5" />
                           {award}
                         </span>
@@ -174,8 +174,8 @@ export default function Hackathons() {
                     {/* Project Built Tag */}
                     {hack.project_name && (
                       <div className="absolute bottom-3 left-4 z-10">
-                        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-semibold backdrop-blur-md bg-violet-500/30 border border-violet-400/40 text-white">
-                          <Rocket className="w-3.5 h-3.5 text-violet-200" />
+                        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-semibold backdrop-blur-md bg-indigo-50/700/30 border border-indigo-500/40 text-white">
+                          <Rocket className="w-3.5 h-3.5 text-indigo-200" />
                           {hack.project_name}
                         </span>
                       </div>
@@ -187,7 +187,7 @@ export default function Hackathons() {
                     {/* Meta Info */}
                     <div className="flex flex-wrap items-center gap-3 text-xs mb-3">
                       {hack.organizer && (
-                        <span className={`inline-flex items-center gap-1 font-semibold ${dark ? 'text-violet-400' : 'text-violet-600'}`}>
+                        <span className={`inline-flex items-center gap-1 font-semibold ${dark ? 'text-indigo-500' : 'text-indigo-700'}`}>
                           <Building2 className="w-3.5 h-3.5" />
                           {hack.organizer}
                         </span>
@@ -224,8 +224,8 @@ export default function Hackathons() {
                             key={i}
                             className={`px-2.5 py-1 text-xs font-medium rounded-lg border ${
                               dark
-                                ? 'bg-violet-500/10 text-violet-300 border-violet-500/25'
-                                : 'bg-violet-50 text-violet-700 border-violet-200'
+                                ? 'bg-indigo-50/700/10 text-indigo-300 border-indigo-500/25'
+                                : 'bg-indigo-50/70 text-indigo-700 border-zinc-200'
                             }`}
                           >
                             {tech}
@@ -235,14 +235,14 @@ export default function Hackathons() {
                     )}
 
                     {/* Action Buttons */}
-                    <div className={`pt-4 border-t flex flex-wrap gap-2.5 ${dark ? 'border-white/10' : 'border-violet-100'}`}>
+                    <div className={`pt-4 border-t flex flex-wrap gap-2.5 ${dark ? 'border-white/10' : 'border-zinc-200'}`}>
                       <button
                         type="button"
                         onClick={() => {
                           trackEvent('hackathonCertViews');
                           setSelectedCertHackathon(hack);
                         }}
-                        className="cursor-target flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-white bg-gradient-to-r from-violet-500 to-pink-500 hover:shadow-lg hover:shadow-violet-500/25 transition-all duration-300 hover:scale-[1.02]"
+                        className="cursor-target flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-white bg-indigo-700 hover:bg-indigo-600 hover:shadow-lg hover:shadow-indigo-500/25 transition-all duration-300 hover:scale-[1.02]"
                       >
                         <Award className="w-4 h-4" />
                         {t('hackathons.view_certificate', { defaultValue: 'Certificate' })}
@@ -255,8 +255,8 @@ export default function Hackathons() {
                           rel="noopener noreferrer"
                           className={`cursor-target inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold border transition-all duration-300 hover:scale-[1.02] ${
                             dark
-                              ? 'bg-white/5 border-white/15 text-gray-200 hover:border-violet-400 hover:text-white'
-                              : 'bg-violet-50/70 border-violet-200 text-violet-700 hover:bg-violet-100'
+                              ? 'bg-white/5 border-white/15 text-gray-200 hover:border-indigo-500 hover:text-white'
+                              : 'bg-zinc-50 border-zinc-200 text-indigo-700 hover:bg-indigo-50'
                           }`}
                         >
                           <ExternalLink className="w-4 h-4" />
@@ -278,8 +278,8 @@ export default function Hackathons() {
             to="/certificates"
             className={`cursor-target inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full text-sm font-semibold border transition-all duration-300 hover:scale-105 ${
               dark
-                ? 'bg-white/5 border-violet-500/30 text-violet-300 hover:bg-violet-500/15 hover:border-violet-400'
-                : 'bg-white border-violet-200 text-violet-700 hover:bg-violet-50 shadow-sm'
+                ? 'bg-white/5 border-indigo-500/30 text-indigo-300 hover:bg-indigo-50/700/15 hover:border-indigo-500'
+                : 'bg-white border-zinc-200 text-indigo-700 hover:bg-indigo-50/70 shadow-sm'
             }`}
           >
             <Sparkles className="w-4 h-4" />
@@ -305,7 +305,7 @@ export default function Hackathons() {
               exit={{ scale: 0.9, opacity: 0, y: 20 }}
               onClick={(e) => e.stopPropagation()}
               className={`relative w-full max-w-2xl rounded-3xl border p-6 sm:p-8 shadow-2xl overflow-hidden ${
-                dark ? 'bg-[#0d0d1a] border-violet-500/30 text-white' : 'bg-white border-violet-200 text-gray-900'
+                dark ? 'bg-[#111114] border-indigo-500/30 text-white' : 'bg-white border-zinc-200 text-gray-900'
               }`}
             >
               {/* Close Button */}
@@ -320,11 +320,11 @@ export default function Hackathons() {
               </button>
 
               <div className="flex items-center gap-3 mb-6">
-                <div className="p-3 rounded-2xl bg-gradient-to-br from-violet-500 to-pink-500 text-white shadow-lg">
+                <div className="p-3 rounded-2xl bg-indigo-700 text-white shadow-lg">
                   <Award className="w-6 h-6" />
                 </div>
                 <div>
-                  <span className={`text-xs font-bold uppercase tracking-wider ${dark ? 'text-violet-400' : 'text-violet-600'}`}>
+                  <span className={`text-xs font-bold uppercase tracking-wider ${dark ? 'text-indigo-500' : 'text-indigo-700'}`}>
                     {t('hackathons.cert_modal_badge', { defaultValue: 'Hackathon Certificate & Proof' })}
                   </span>
                   <h3 className="text-xl sm:text-2xl font-bold font-head">
@@ -335,7 +335,7 @@ export default function Hackathons() {
 
               {/* Certificate Image or Styled Digital Certificate */}
               {selectedCertHackathon.certificate_image_url ? (
-                <div className="rounded-2xl overflow-hidden border border-violet-500/20 bg-black/20 mb-6">
+                <div className="rounded-2xl overflow-hidden border border-indigo-500/20 bg-black/20 mb-6">
                   <img
                     src={selectedCertHackathon.certificate_image_url}
                     alt={`${selectedCertHackathon.title} Certificate`}
@@ -346,12 +346,12 @@ export default function Hackathons() {
                 <div
                   className={`rounded-2xl p-8 border-2 border-dashed mb-6 text-center relative overflow-hidden ${
                     dark
-                      ? 'bg-gradient-to-br from-violet-950/40 via-[#08080f] to-pink-950/30 border-violet-500/30'
-                      : 'bg-gradient-to-br from-violet-50 via-white to-pink-50 border-violet-300'
+                      ? 'bg-zinc-900/70 border-zinc-800'
+                      : 'bg-gradient-to-br from-zinc-50 via-white to-zinc-50 border-indigo-300'
                   }`}
                 >
                   <Trophy className="w-14 h-14 mx-auto mb-3 text-amber-400" />
-                  <p className="text-xs uppercase tracking-widest font-bold text-violet-400 mb-1">
+                  <p className="text-xs uppercase tracking-widest font-bold text-indigo-500 mb-1">
                     {selectedCertHackathon.organizer}
                   </p>
                   <h4 className="text-2xl font-bold font-head mb-2">
@@ -377,7 +377,7 @@ export default function Hackathons() {
                   <a
                     href={selectedCertHackathon.certificate_image_url}
                     download
-                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold bg-gradient-to-r from-violet-500 to-pink-500 text-white hover:shadow-lg"
+                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold bg-indigo-700 hover:bg-indigo-600 text-white hover:shadow-lg"
                   >
                     <Download className="w-4 h-4" />
                     {t('hackathons.download_cert', { defaultValue: 'Download Certificate' })}
@@ -388,7 +388,7 @@ export default function Hackathons() {
                     href={selectedCertHackathon.certificate_url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold bg-gradient-to-r from-violet-500 to-pink-500 text-white hover:shadow-lg"
+                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold bg-indigo-700 hover:bg-indigo-600 text-white hover:shadow-lg"
                   >
                     <ExternalLink className="w-4 h-4" />
                     {t('hackathons.verify_cert', { defaultValue: 'Verify Credential' })}

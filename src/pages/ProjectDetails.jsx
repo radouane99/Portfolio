@@ -236,7 +236,7 @@ const ProjectDetails = () => {
     return (
       <div
         className={`min-h-screen ${
-          dark ? 'bg-[#08080f] text-white' : 'bg-[#f8f7ff] text-gray-900'
+          dark ? 'bg-[#09090b] text-white' : 'bg-[#fafafa] text-gray-900'
         }`}
       >
         <SEOHead
@@ -254,9 +254,9 @@ const ProjectDetails = () => {
       <Navbar />
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-32">
           <div className="animate-pulse space-y-8">
-            <div className={`h-80 rounded-3xl ${dark ? 'bg-white/5' : 'bg-violet-100'}`} />
-            <div className={`h-8 rounded-xl w-3/4 ${dark ? 'bg-white/5' : 'bg-violet-100'}`} />
-            <div className={`h-4 rounded-xl w-1/2 ${dark ? 'bg-white/5' : 'bg-violet-100'}`} />
+            <div className={`h-80 rounded-3xl ${dark ? 'bg-white/5' : 'bg-indigo-50'}`} />
+            <div className={`h-8 rounded-xl w-3/4 ${dark ? 'bg-white/5' : 'bg-indigo-50'}`} />
+            <div className={`h-4 rounded-xl w-1/2 ${dark ? 'bg-white/5' : 'bg-indigo-50'}`} />
           </div>
         </div>
       </div>
@@ -267,7 +267,7 @@ const ProjectDetails = () => {
     return (
       <div
         className={`min-h-screen ${
-          dark ? 'bg-[#08080f] text-white' : 'bg-[#f8f7ff] text-gray-900'
+          dark ? 'bg-[#09090b] text-white' : 'bg-[#fafafa] text-gray-900'
         }`}
       >
         <SEOHead
@@ -302,7 +302,7 @@ const ProjectDetails = () => {
   return (
     <div
       className={`min-h-screen font-sans antialiased transition-colors duration-300 ${
-        dark ? 'bg-[#08080f] text-white' : 'bg-[#f8f7ff] text-gray-900'
+        dark ? 'bg-[#09090b] text-white' : 'bg-[#fafafa] text-gray-900'
       }`}
     >
       <SEOHead
@@ -327,8 +327,8 @@ const ProjectDetails = () => {
               onClick={handleBack}
               className={`cursor-target group inline-flex items-center gap-2.5 px-5 py-2.5 rounded-2xl transition-all duration-300 transform hover:scale-105 border ${
                 dark
-                  ? 'bg-white/5 hover:bg-violet-500/20 text-violet-300 hover:text-white border-violet-500/30'
-                  : 'bg-white text-violet-700 hover:text-violet-800 shadow-sm hover:shadow-md border-violet-200'
+                  ? 'bg-white/5 hover:bg-indigo-50/700/20 text-indigo-300 hover:text-white border-indigo-500/30'
+                  : 'bg-white text-indigo-700 hover:text-indigo-800 shadow-sm hover:shadow-md border-zinc-200'
               }`}
               aria-label="Back to projects"
             >
@@ -344,11 +344,11 @@ const ProjectDetails = () => {
                 onClick={() => window.print()}
                 className={`cursor-target inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-semibold border transition-all duration-300 ${
                   dark
-                    ? 'bg-violet-500/15 border-violet-500/35 text-violet-200 hover:bg-violet-500/25'
-                    : 'bg-violet-50 border-violet-200 text-violet-800 hover:bg-violet-100 shadow-sm'
+                    ? 'bg-indigo-50/700/15 border-indigo-500/35 text-indigo-200 hover:bg-indigo-50/700/25'
+                    : 'bg-indigo-50/70 border-zinc-200 text-indigo-800 hover:bg-indigo-50 shadow-sm'
                 }`}
               >
-                <Printer className="w-4 h-4 text-violet-400" />
+                <Printer className="w-4 h-4 text-indigo-500" />
                 <span>{isFr ? 'Exporter Fiche (PDF)' : 'Export Case Study (PDF)'}</span>
               </button>
 
@@ -359,8 +359,8 @@ const ProjectDetails = () => {
                   copiedLink
                     ? 'bg-emerald-500/20 border-emerald-500/40 text-emerald-400'
                     : dark
-                      ? 'bg-white/5 border-white/10 text-gray-300 hover:text-white hover:border-violet-400/50'
-                      : 'bg-white border-violet-200 text-gray-700 hover:text-violet-700 shadow-sm'
+                      ? 'bg-white/5 border-white/10 text-gray-300 hover:text-white hover:border-indigo-500/50'
+                      : 'bg-white border-zinc-200 text-gray-700 hover:text-indigo-700 shadow-sm'
                 }`}
               >
                 {copiedLink ? (
@@ -370,7 +370,7 @@ const ProjectDetails = () => {
                   </>
                 ) : (
                   <>
-                    <Share2 className="w-4 h-4 text-violet-400" />
+                    <Share2 className="w-4 h-4 text-indigo-500" />
                     <span>{isFr ? 'Partager le projet' : 'Share Project'}</span>
                   </>
                 )}
@@ -394,8 +394,8 @@ const ProjectDetails = () => {
                   <span
                     className={`inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider border ${
                       dark
-                        ? 'bg-violet-500/15 text-violet-300 border-violet-500/30'
-                        : 'bg-violet-100 text-violet-700 border-violet-200'
+                        ? 'bg-indigo-50/700/15 text-indigo-300 border-indigo-500/30'
+                        : 'bg-indigo-50 text-indigo-700 border-zinc-200'
                     }`}
                   >
                     <Tag className="w-3 h-3" />
@@ -406,15 +406,15 @@ const ProjectDetails = () => {
                     className={`inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-medium border ${
                       dark
                         ? 'bg-white/5 text-gray-300 border-white/10'
-                        : 'bg-white text-gray-700 border-violet-100'
+                        : 'bg-white text-gray-700 border-zinc-200'
                     }`}
                   >
-                    <Calendar className="w-3 h-3 text-violet-400" />
+                    <Calendar className="w-3 h-3 text-indigo-500" />
                     {formatDate(project.created_at)}
                   </span>
 
                   {isEncgErp && (
-                    <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-bold bg-gradient-to-r from-amber-500 to-pink-500 text-white shadow">
+                    <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-bold bg-amber-600 text-white shadow">
                       ⭐ Projet de Fin d&apos;Année (PFA — UPF × ENCG Fès)
                     </span>
                   )}
@@ -440,7 +440,7 @@ const ProjectDetails = () => {
                     href={project.live_url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl font-semibold text-sm bg-gradient-to-r from-violet-600 to-pink-500 text-white shadow-lg shadow-violet-500/25 hover:scale-105 transition-all"
+                    className="group inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl font-semibold text-sm bg-indigo-700 hover:bg-indigo-600 text-white shadow-lg shadow-indigo-500/25 hover:scale-105 transition-all"
                   >
                     <ExternalLink className="w-4 h-4" />
                     <span>{t('portfolio.live_demo', { defaultValue: 'View Live Demo' })}</span>
@@ -473,7 +473,7 @@ const ProjectDetails = () => {
                       )}`}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="cursor-target group inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl font-semibold text-xs sm:text-sm bg-gradient-to-r from-violet-600 to-pink-500 text-white shadow-lg shadow-violet-500/25 hover:opacity-95 transition-all"
+                      className="cursor-target group inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl font-semibold text-xs sm:text-sm bg-indigo-700 hover:bg-indigo-600 text-white shadow-lg shadow-indigo-500/25 hover:opacity-95 transition-all"
                     >
                       <MessageSquare className="w-4 h-4" />
                       <span>
@@ -494,7 +494,7 @@ const ProjectDetails = () => {
                       className={`group inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl font-semibold text-sm border transition-all duration-300 ${
                         dark
                           ? 'bg-white/5 border-white/15 text-gray-200 hover:bg-white/10 hover:text-white'
-                          : 'bg-white border-violet-200 text-gray-800 hover:bg-violet-50 shadow-sm'
+                          : 'bg-white border-zinc-200 text-gray-800 hover:bg-indigo-50/70 shadow-sm'
                       }`}
                     >
                       <Github className="w-4 h-4" />
@@ -514,7 +514,7 @@ const ProjectDetails = () => {
               <SpotlightCard
                 maxTilt={2}
                 className={`rounded-3xl p-7 sm:p-8 border ${
-                  dark ? 'bg-white/[0.03] border-white/10' : 'bg-white border-violet-100 shadow-sm'
+                  dark ? 'bg-white/[0.03] border-white/10' : 'bg-white border-zinc-200 shadow-sm'
                 }`}
               >
                 <h2 className="text-2xl font-bold font-head mb-4">
@@ -538,7 +538,7 @@ const ProjectDetails = () => {
               {isEncgErp && (
                 <section className="space-y-6">
                   <div className="flex items-center gap-3">
-                    <div className="p-2.5 rounded-xl bg-gradient-to-br from-violet-500 to-pink-500 text-white">
+                    <div className="p-2.5 rounded-xl bg-indigo-700 text-white">
                       <Cpu className="w-5 h-5" />
                     </div>
                     <div>
@@ -564,16 +564,16 @@ const ProjectDetails = () => {
                           maxTilt={3}
                           className={`rounded-2xl p-6 border ${
                             dark
-                              ? 'bg-white/[0.04] border-white/10 hover:border-violet-500/40'
-                              : 'bg-white border-violet-100 hover:border-violet-300 shadow-sm'
+                              ? 'bg-white/[0.04] border-white/10 hover:border-indigo-500/40'
+                              : 'bg-white border-zinc-200 hover:border-indigo-300 shadow-sm'
                           }`}
                         >
                           <div className="flex items-center gap-3 mb-3">
                             <div
                               className={`p-2.5 rounded-xl ${
                                 dark
-                                  ? 'bg-violet-500/15 text-violet-300'
-                                  : 'bg-violet-50 text-violet-600'
+                                  ? 'bg-indigo-50/700/15 text-indigo-300'
+                                  : 'bg-indigo-50/70 text-indigo-700'
                               }`}
                             >
                               <Icon className="w-5 h-5" />
@@ -601,13 +601,13 @@ const ProjectDetails = () => {
                       <div
                         className={`rounded-3xl p-6 sm:p-7 border transition-all ${
                           dark
-                            ? 'bg-gradient-to-br from-violet-950/30 via-[#0d0d1a] to-pink-950/20 border-violet-500/30'
-                            : 'bg-gradient-to-br from-violet-50 via-white to-pink-50/50 border-violet-200 shadow-sm'
+                            ? 'bg-zinc-900/70 border-indigo-500/30'
+                            : 'bg-white border-zinc-200 shadow-sm'
                         }`}
                       >
                         <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
                           <div>
-                            <span className="text-[11px] font-mono uppercase tracking-widest text-violet-400 font-bold">
+                            <span className="text-[11px] font-mono uppercase tracking-widest text-indigo-500 font-bold">
                               {isFr
                                 ? '⚡ Simulateur d’Architecture Multi-Portails'
                                 : '⚡ Interactive Multi-Portal ERP Simulator'}
@@ -640,10 +640,10 @@ const ProjectDetails = () => {
                                 onClick={() => setActiveErpRole(role.id)}
                                 className={`cursor-target px-3.5 py-2 rounded-xl text-xs font-bold transition-all duration-200 border ${
                                   isSelected
-                                    ? 'bg-gradient-to-r from-violet-600 to-pink-500 text-white border-transparent shadow-md shadow-violet-500/20 scale-[1.02]'
+                                    ? 'bg-indigo-700 hover:bg-indigo-600 text-white border-transparent shadow-md shadow-indigo-500/20 scale-[1.02]'
                                     : dark
-                                      ? 'bg-white/5 text-gray-300 border-white/10 hover:border-violet-400/40 hover:text-white'
-                                      : 'bg-white text-gray-700 border-violet-200 hover:border-violet-400'
+                                      ? 'bg-white/5 text-gray-300 border-white/10 hover:border-indigo-500/40 hover:text-white'
+                                      : 'bg-white text-gray-700 border-zinc-200 hover:border-indigo-500'
                                 }`}
                               >
                                 {role.badge}
@@ -655,11 +655,11 @@ const ProjectDetails = () => {
                         {/* Active Role Details */}
                         <div
                           className={`rounded-2xl p-5 border ${
-                            dark ? 'bg-black/30 border-white/10' : 'bg-white border-violet-100'
+                            dark ? 'bg-black/30 border-white/10' : 'bg-white border-zinc-200'
                           }`}
                         >
                           <div className="mb-3">
-                            <span className="text-xs font-mono text-violet-400 font-semibold">
+                            <span className="text-xs font-mono text-indigo-500 font-semibold">
                               {activeSim.actor}
                             </span>
                             <p
@@ -679,10 +679,10 @@ const ProjectDetails = () => {
                                 className={`p-3 rounded-xl border text-center ${
                                   dark
                                     ? 'bg-white/[0.03] border-white/10'
-                                    : 'bg-violet-50/60 border-violet-100'
+                                    : 'bg-zinc-50 border-zinc-200'
                                 }`}
                               >
-                                <div className="text-xs sm:text-sm font-bold font-head text-violet-400">
+                                <div className="text-xs sm:text-sm font-bold font-head text-indigo-500">
                                   {kpi.value}
                                 </div>
                                 <div
@@ -703,7 +703,7 @@ const ProjectDetails = () => {
                                 key={wIdx}
                                 className="flex items-start gap-2.5 text-xs sm:text-sm"
                               >
-                                <span className="w-5 h-5 rounded-full bg-violet-500/20 text-violet-400 flex items-center justify-center text-[11px] font-bold shrink-0 mt-0.5">
+                                <span className="w-5 h-5 rounded-full bg-indigo-50/700/20 text-indigo-500 flex items-center justify-center text-[11px] font-bold shrink-0 mt-0.5">
                                   {wIdx + 1}
                                 </span>
                                 <span className={dark ? 'text-gray-300' : 'text-gray-700'}>
@@ -722,7 +722,7 @@ const ProjectDetails = () => {
                     className={`rounded-3xl p-6 sm:p-7 border ${
                       dark
                         ? 'bg-white/[0.03] border-white/10'
-                        : 'bg-white border-violet-100 shadow-sm'
+                        : 'bg-white border-zinc-200 shadow-sm'
                     }`}
                   >
                     <div className="flex flex-wrap items-center justify-between gap-2 mb-5">
@@ -741,8 +741,8 @@ const ProjectDetails = () => {
                       <span
                         className={`px-3 py-1 rounded-full text-xs font-mono font-semibold border ${
                           dark
-                            ? 'bg-violet-500/15 text-violet-300 border-violet-500/30'
-                            : 'bg-violet-50 text-violet-700 border-violet-200'
+                            ? 'bg-indigo-50/700/15 text-indigo-300 border-indigo-500/30'
+                            : 'bg-indigo-50/70 text-indigo-700 border-zinc-200'
                         }`}
                       >
                         REST • JWT/RBAC • PostgreSQL
@@ -807,13 +807,13 @@ const ProjectDetails = () => {
                           key={lIdx}
                           className={`rounded-2xl p-5 border flex flex-col justify-between ${
                             dark
-                              ? 'bg-black/30 border-white/10 hover:border-violet-500/40'
-                              : 'bg-violet-50/40 border-violet-200 hover:border-violet-400'
+                              ? 'bg-black/30 border-white/10 hover:border-indigo-500/40'
+                              : 'bg-zinc-50 border-zinc-200 hover:border-indigo-500'
                           } transition-all`}
                         >
                           <div>
                             <div className="flex items-center justify-between gap-2 mb-2">
-                              <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-violet-400">
+                              <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-indigo-500">
                                 {layer.tier}
                               </span>
                             </div>
@@ -831,7 +831,7 @@ const ProjectDetails = () => {
                                     dark ? 'text-gray-300' : 'text-gray-700'
                                   }`}
                                 >
-                                  <span className="text-violet-400 font-bold">•</span>
+                                  <span className="text-indigo-500 font-bold">•</span>
                                   <span>{pt}</span>
                                 </li>
                               ))}
@@ -858,15 +858,15 @@ const ProjectDetails = () => {
                         className={`p-4 rounded-2xl border ${
                           dark
                             ? 'border-white/10 bg-white/[0.03]'
-                            : 'border-violet-100 bg-white shadow-2xs'
+                            : 'border-zinc-200 bg-white shadow-2xs'
                         }`}
                       >
                         <div className="flex items-start gap-3">
                           <div
                             className={`p-2 rounded-xl shrink-0 ${
                               dark
-                                ? 'bg-violet-500/15 text-violet-300'
-                                : 'bg-violet-50 text-violet-600'
+                                ? 'bg-indigo-50/700/15 text-indigo-300'
+                                : 'bg-indigo-50/70 text-indigo-700'
                             }`}
                           >
                             <Code className="w-4 h-4" />
@@ -888,11 +888,11 @@ const ProjectDetails = () => {
               <SpotlightCard
                 maxTilt={3}
                 className={`rounded-3xl p-6 border ${
-                  dark ? 'border-white/10 bg-white/[0.03]' : 'border-violet-100 bg-white shadow-sm'
+                  dark ? 'border-white/10 bg-white/[0.03]' : 'border-zinc-200 bg-white shadow-sm'
                 }`}
               >
                 <div className="flex items-center gap-2.5 mb-5">
-                  <Layers className="w-5 h-5 text-violet-400" />
+                  <Layers className="w-5 h-5 text-indigo-500" />
                   <h3 className="text-lg font-bold font-head">
                     {isFr ? 'Technologies Utilisées' : 'Tech Stack'}
                   </h3>
@@ -919,7 +919,7 @@ const ProjectDetails = () => {
               <SpotlightCard
                 maxTilt={3}
                 className={`rounded-3xl p-6 border ${
-                  dark ? 'border-white/10 bg-white/[0.03]' : 'border-violet-100 bg-white shadow-sm'
+                  dark ? 'border-white/10 bg-white/[0.03]' : 'border-zinc-200 bg-white shadow-sm'
                 }`}
               >
                 <h3 className="text-lg font-bold font-head mb-5">
@@ -929,9 +929,9 @@ const ProjectDetails = () => {
                 <div className="space-y-4">
                   {project.duration && (
                     <div className="flex items-start gap-3">
-                      <Clock className="w-5 h-5 text-violet-400 shrink-0 mt-0.5" />
+                      <Clock className="w-5 h-5 text-indigo-500 shrink-0 mt-0.5" />
                       <div>
-                        <p className="text-xs font-bold uppercase tracking-wider text-violet-400">
+                        <p className="text-xs font-bold uppercase tracking-wider text-indigo-500">
                           {isFr ? 'Durée / Cadre' : 'Duration'}
                         </p>
                         <p className={`text-sm ${dark ? 'text-gray-300' : 'text-gray-700'}`}>
@@ -943,9 +943,9 @@ const ProjectDetails = () => {
 
                   {project.team_size && (
                     <div className="flex items-start gap-3">
-                      <Users className="w-5 h-5 text-pink-400 shrink-0 mt-0.5" />
+                      <Users className="w-5 h-5 text-indigo-400 shrink-0 mt-0.5" />
                       <div>
-                        <p className="text-xs font-bold uppercase tracking-wider text-pink-400">
+                        <p className="text-xs font-bold uppercase tracking-wider text-indigo-400">
                           {isFr ? 'Équipe / Jury' : 'Team & Jury'}
                         </p>
                         <p className={`text-sm ${dark ? 'text-gray-300' : 'text-gray-700'}`}>
@@ -978,7 +978,7 @@ const ProjectDetails = () => {
                   className={`rounded-3xl p-6 border ${
                     dark
                       ? 'border-white/10 bg-white/[0.03]'
-                      : 'border-violet-100 bg-white shadow-sm'
+                      : 'border-zinc-200 bg-white shadow-sm'
                   }`}
                 >
                   <h3 className="text-lg font-bold font-head mb-5">
@@ -987,7 +987,7 @@ const ProjectDetails = () => {
 
                   {project.challenges && (
                     <div className="mb-4">
-                      <h4 className="text-xs font-bold uppercase tracking-wider text-pink-400 mb-1.5">
+                      <h4 className="text-xs font-bold uppercase tracking-wider text-indigo-400 mb-1.5">
                         {isFr ? 'Problématique & Défis' : 'Challenges'}
                       </h4>
                       <p
@@ -1024,8 +1024,8 @@ const ProjectDetails = () => {
             <div
               className={`relative overflow-hidden rounded-3xl p-8 md:p-12 ${
                 dark
-                  ? 'bg-gradient-to-br from-violet-600/20 via-[#0d0d1a] to-pink-500/20 border border-violet-500/30'
-                  : 'bg-gradient-to-br from-violet-600 via-purple-600 to-pink-500 text-white shadow-2xl shadow-violet-500/20'
+                  ? 'bg-gradient-to-br from-violet-600/20 via-[#111114] to-pink-500/20 border border-indigo-500/30'
+                  : 'bg-zinc-950 hover:bg-indigo-700 text-white shadow-2xl shadow-indigo-500/20'
               }`}
             >
               <div className="relative z-10 flex flex-col lg:flex-row items-center justify-between gap-8 text-center lg:text-left">
@@ -1043,8 +1043,8 @@ const ProjectDetails = () => {
                     to="/#contact"
                     className={`inline-flex items-center justify-center gap-2 px-8 py-4 rounded-2xl font-bold transition-all duration-300 transform hover:scale-105 ${
                       dark
-                        ? 'bg-gradient-to-r from-violet-500 to-pink-500 text-white shadow-lg shadow-violet-500/25'
-                        : 'bg-white text-violet-700 hover:bg-violet-50 shadow-xl'
+                        ? 'bg-indigo-700 hover:bg-indigo-600 text-white shadow-lg shadow-indigo-500/25'
+                        : 'bg-white text-indigo-700 hover:bg-indigo-50/70 shadow-xl'
                     }`}
                   >
                     <MessageSquare className="w-5 h-5" />

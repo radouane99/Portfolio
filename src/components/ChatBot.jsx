@@ -461,16 +461,16 @@ const ChatBot = () => {
                     whileTap={{ scale: 0.95 }}
                     onClick={() => setIsOpen(true)}
                     className={`group relative p-3.5 sm:p-4 rounded-full shadow-2xl flex items-center justify-center transition-all duration-300 ${drakeMode
-                        ? 'bg-gradient-to-br from-violet-600 via-purple-600 to-pink-500 text-white'
-                        : 'bg-gradient-to-br from-violet-600 via-purple-500 to-pink-500 text-white'
-                        } hover:shadow-3xl hover:shadow-violet-500/40`}
+                        ? 'bg-zinc-950 hover:bg-indigo-700 text-white'
+                        : 'bg-zinc-950 hover:bg-indigo-700 text-white'
+                        } hover:shadow-3xl hover:shadow-indigo-500/40`}
                     aria-label="Open chat"
                 >
                     <MessageSquare className="w-5 h-5 sm:w-6 sm:h-6 group-hover:scale-110 transition-transform" />
                     <div className="absolute -top-1 -right-1">
                         <div className="relative">
-                            <div className={`absolute inset-0 animate-ping ${drakeMode ? 'bg-pink-400' : 'bg-violet-400'} rounded-full opacity-75`}></div>
-                            <div className={`relative w-2 h-2 sm:w-3 sm:h-3 ${drakeMode ? 'bg-pink-400' : 'bg-violet-400'} rounded-full`}></div>
+                            <div className={`absolute inset-0 animate-ping ${drakeMode ? 'bg-indigo-400' : 'bg-violet-400'} rounded-full opacity-75`}></div>
+                            <div className={`relative w-2 h-2 sm:w-3 sm:h-3 ${drakeMode ? 'bg-indigo-400' : 'bg-violet-400'} rounded-full`}></div>
                         </div>
                     </div>
                 </motion.button>
@@ -506,14 +506,14 @@ const ChatBot = () => {
                                 })
                             }}
                             className={`flex flex-col rounded-2xl sm:rounded-3xl shadow-2xl sm:shadow-3xl overflow-hidden transition-all duration-300 backdrop-blur-xl ${dimensions.position} ${drakeMode
-                                ? 'bg-gradient-to-b from-[#0d0d1a]/95 to-[#08080f]/95 border border-violet-500/30 text-white'
-                                : 'bg-gradient-to-b from-white to-violet-50/95 border border-violet-200 text-gray-900'
+                                ? 'bg-gradient-to-b from-[#111114]/95 to-[#09090b]/95 border border-indigo-500/30 text-white'
+                                : 'bg-white border border-zinc-200 text-gray-900'
                                 }`}
                         >
                             {/* Header */}
                             <div className={`p-3 sm:p-4 flex items-center justify-between ${drakeMode
-                                ? 'bg-gradient-to-r from-violet-900/60 to-pink-900/40 border-b border-violet-500/20'
-                                : 'bg-gradient-to-r from-violet-600 to-pink-500 border-b border-violet-200'
+                                ? 'bg-zinc-900 border-b border-indigo-500/20'
+                                : 'bg-indigo-700 hover:bg-indigo-600 border-b border-zinc-200'
                                 } text-white shadow-lg`}>
                                 <div className="flex items-center gap-2 sm:gap-3">
                                     <motion.div
@@ -570,8 +570,8 @@ const ChatBot = () => {
                             {!isMinimized && (
                                 <>
                                     <div className={`flex-1 overflow-y-auto p-3 sm:p-4 space-y-4 sm:space-y-6 scrollbar-thin scrollbar-track-transparent ${drakeMode
-                                        ? 'scrollbar-thumb-violet-500/30 hover:scrollbar-thumb-violet-500/50'
-                                        : 'scrollbar-thumb-violet-200 hover:scrollbar-thumb-violet-300'
+                                        ? 'scrollbar-thumb-indigo-500/30 hover:scrollbar-thumb-indigo-500/50'
+                                        : 'scrollbar-thumb-zinc-300 hover:scrollbar-thumb-zinc-400'
                                         }`}>
                                         {messages.map((msg, idx) => (
                                             <motion.div
@@ -584,10 +584,10 @@ const ChatBot = () => {
                                                 <div className={`flex gap-2 sm:gap-3 ${msg.role === 'user' ? 'flex-row-reverse' : 'flex-row'}`}
                                                     style={{ maxWidth: dimensions.messageMaxWidth }}>
                                                     <div className={`w-7 h-7 sm:w-9 sm:h-9 rounded-full flex items-center justify-center flex-shrink-0 shadow-md ${msg.role === 'user'
-                                                        ? 'bg-gradient-to-br from-violet-500 to-pink-500 text-white'
+                                                        ? 'bg-indigo-700 text-white'
                                                         : drakeMode
-                                                            ? 'bg-violet-500/20 text-violet-300 border border-violet-500/30'
-                                                            : 'bg-violet-100 text-violet-600 border border-violet-200'
+                                                            ? 'bg-indigo-50/700/20 text-indigo-300 border border-indigo-500/30'
+                                                            : 'bg-indigo-50 text-indigo-700 border border-zinc-200'
                                                         }`}>
                                                         {msg.role === 'user' ? <User className="w-3 h-3 sm:w-4 sm:h-4" /> : <Bot className="w-3 h-3 sm:w-4 sm:h-4" />}
                                                     </div>
@@ -595,16 +595,16 @@ const ChatBot = () => {
                                                         initial={{ scale: 0.95 }}
                                                         animate={{ scale: 1 }}
                                                         className={`p-2.5 sm:p-4 rounded-xl sm:rounded-2xl text-xs sm:text-sm leading-relaxed shadow-sm ${msg.role === 'user'
-                                                            ? 'bg-gradient-to-r from-violet-600 to-pink-500 text-white rounded-br-none sm:rounded-br-none'
+                                                            ? 'bg-indigo-700 hover:bg-indigo-600 text-white rounded-br-none sm:rounded-br-none'
                                                             : drakeMode
-                                                                ? 'bg-white/5 text-gray-200 rounded-bl-none sm:rounded-bl-none border border-violet-500/20'
-                                                                : 'bg-violet-50/70 text-gray-800 rounded-bl-none sm:rounded-bl-none border border-violet-100'
+                                                                ? 'bg-white/5 text-gray-200 rounded-bl-none sm:rounded-bl-none border border-indigo-500/20'
+                                                                : 'bg-zinc-50 text-gray-800 rounded-bl-none sm:rounded-bl-none border border-zinc-200'
                                                             }`}
                                                     >
                                                         <div className="whitespace-pre-line">
                                                             {String(msg.content || '').split('**').map((chunk, i) =>
                                                                 i % 2 === 1 ? (
-                                                                    <strong key={i} className={drakeMode ? 'text-white font-bold' : 'text-violet-950 font-bold'}>
+                                                                    <strong key={i} className={drakeMode ? 'text-white font-bold' : 'text-zinc-950 font-bold'}>
                                                                         {chunk}
                                                                     </strong>
                                                                 ) : (
@@ -614,7 +614,7 @@ const ChatBot = () => {
                                                         </div>
 
                                                         {msg.role === 'assistant' && Array.isArray(msg.actions) && msg.actions.length > 0 && (
-                                                            <div className="mt-3 pt-2.5 border-t border-violet-500/20 flex flex-wrap gap-1.5">
+                                                            <div className="mt-3 pt-2.5 border-t border-indigo-500/20 flex flex-wrap gap-1.5">
                                                                 {msg.actions.map((act, aIdx) => (
                                                                     <button
                                                                         key={aIdx}
@@ -622,8 +622,8 @@ const ChatBot = () => {
                                                                         onClick={() => handleActionClick(act)}
                                                                         className={`cursor-target inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-[11px] font-semibold transition-all duration-200 border ${
                                                                             drakeMode
-                                                                                ? 'bg-violet-500/20 hover:bg-violet-500/35 text-violet-200 border-violet-400/30'
-                                                                                : 'bg-white hover:bg-violet-100 text-violet-700 border-violet-200 shadow-xs'
+                                                                                ? 'bg-indigo-50/700/20 hover:bg-indigo-50/700/35 text-indigo-200 border-indigo-500/30'
+                                                                                : 'bg-white hover:bg-indigo-50 text-indigo-700 border-zinc-200 shadow-xs'
                                                                         }`}
                                                                     >
                                                                         <span>{act.label}</span>
@@ -645,30 +645,30 @@ const ChatBot = () => {
                                             >
                                                 <div className="flex gap-2 sm:gap-3" style={{ maxWidth: dimensions.messageMaxWidth }}>
                                                     <div className={`w-7 h-7 sm:w-9 sm:h-9 rounded-full flex items-center justify-center ${drakeMode
-                                                        ? 'bg-violet-500/20 text-violet-300 border border-violet-500/30'
-                                                        : 'bg-violet-100 text-violet-600 border border-violet-200'
+                                                        ? 'bg-indigo-50/700/20 text-indigo-300 border border-indigo-500/30'
+                                                        : 'bg-indigo-50 text-indigo-700 border border-zinc-200'
                                                         }`}>
                                                         <Bot className="w-3 h-3 sm:w-4 sm:h-4" />
                                                     </div>
                                                     <div className={`p-2.5 sm:p-4 rounded-xl sm:rounded-2xl rounded-bl-none ${drakeMode
-                                                        ? 'bg-white/5 border border-violet-500/20'
-                                                        : 'bg-violet-50/70 border border-violet-100'
+                                                        ? 'bg-white/5 border border-indigo-500/20'
+                                                        : 'bg-zinc-50 border border-zinc-200'
                                                         }`}>
                                                         <div className="flex items-center gap-1">
                                                             <motion.div
                                                                 animate={{ y: [0, -4, 0] }}
                                                                 transition={{ duration: 0.6, repeat: Infinity, delay: 0 }}
-                                                                className={`w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full ${drakeMode ? 'bg-violet-400' : 'bg-violet-500'}`}
+                                                                className={`w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full ${drakeMode ? 'bg-violet-400' : 'bg-indigo-50/700'}`}
                                                             />
                                                             <motion.div
                                                                 animate={{ y: [0, -4, 0] }}
                                                                 transition={{ duration: 0.6, repeat: Infinity, delay: 0.2 }}
-                                                                className={`w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full ${drakeMode ? 'bg-violet-400' : 'bg-violet-500'}`}
+                                                                className={`w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full ${drakeMode ? 'bg-violet-400' : 'bg-indigo-50/700'}`}
                                                             />
                                                             <motion.div
                                                                 animate={{ y: [0, -4, 0] }}
                                                                 transition={{ duration: 0.6, repeat: Infinity, delay: 0.4 }}
-                                                                className={`w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full ${drakeMode ? 'bg-violet-400' : 'bg-violet-500'}`}
+                                                                className={`w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full ${drakeMode ? 'bg-violet-400' : 'bg-indigo-50/700'}`}
                                                             />
                                                         </div>
                                                     </div>
@@ -683,7 +683,7 @@ const ChatBot = () => {
                                                 transition={{ delay: 0.5 }}
                                                 className="mt-3 sm:mt-4"
                                             >
-                                                <p className={`text-xs font-medium mb-2 sm:mb-3 ${drakeMode ? 'text-violet-300/80' : 'text-violet-600/80'} text-center`}>
+                                                <p className={`text-xs font-medium mb-2 sm:mb-3 ${drakeMode ? 'text-indigo-300/80' : 'text-indigo-700/80'} text-center`}>
                                                     {t('chatbot.try_asking', { defaultValue: 'Try asking about:' })}
                                                 </p>
                                                 <div className={`grid ${dimensions.quickQuestionsCols} gap-1.5 sm:gap-2`}>
@@ -694,8 +694,8 @@ const ChatBot = () => {
                                                             whileTap={{ scale: 0.98 }}
                                                             onClick={() => handleQuickQuestion(question)}
                                                             className={`p-2 sm:p-3 text-xs rounded-lg sm:rounded-xl text-left transition-all duration-300 ${drakeMode
-                                                                ? 'bg-white/5 hover:bg-violet-500/20 border border-violet-500/20 hover:border-violet-400/40 text-gray-200'
-                                                                : 'bg-violet-50 hover:bg-violet-100 border border-violet-200 hover:border-violet-300 text-gray-700'
+                                                                ? 'bg-white/5 hover:bg-indigo-50/700/20 border border-indigo-500/20 hover:border-indigo-500/40 text-gray-200'
+                                                                : 'bg-indigo-50/70 hover:bg-indigo-50 border border-zinc-200 hover:border-indigo-300 text-gray-700'
                                                                 }`}
                                                         >
                                                             {question}
@@ -714,13 +714,13 @@ const ChatBot = () => {
                                         animate={{ opacity: 1, y: 0 }}
                                         onSubmit={handleSend}
                                         className={`p-3 sm:p-4 pt-2 sm:pt-3 ${drakeMode
-                                            ? 'bg-gradient-to-t from-violet-950/30 to-transparent border-t border-violet-500/20'
-                                            : 'bg-gradient-to-t from-violet-50/50 to-transparent border-t border-violet-100'
+                                            ? 'bg-gradient-to-t from-zinc-900/50 to-transparent border-t border-indigo-500/20'
+                                            : 'bg-gradient-to-t from-zinc-50 to-transparent border-t border-zinc-200'
                                             } shadow-inner`}
                                     >
                                         <div className={`flex items-center gap-1.5 sm:gap-2 p-1.5 sm:p-2 rounded-lg sm:rounded-xl border-2 transition-all duration-300 shadow-sm ${drakeMode
-                                            ? 'bg-white/5 border-violet-500/20 focus-within:border-violet-400/50'
-                                            : 'bg-white border-violet-200 focus-within:border-violet-400'
+                                            ? 'bg-white/5 border-indigo-500/20 focus-within:border-indigo-500/50'
+                                            : 'bg-white border-zinc-200 focus-within:border-indigo-500'
                                             }`}>
                                             <input
                                                 ref={inputRef}
@@ -743,7 +743,7 @@ const ChatBot = () => {
                                                 disabled={!input.trim() || isLoading}
                                                 className={`p-2 sm:p-2.5 rounded-lg sm:rounded-xl transition-all duration-300 shadow-md ${!input.trim() || isLoading
                                                     ? 'opacity-50 cursor-not-allowed'
-                                                    : 'bg-gradient-to-r from-violet-600 to-pink-500 hover:from-violet-500 hover:to-pink-400 text-white'
+                                                    : 'bg-indigo-700 hover:bg-indigo-600 text-white'
                                                     }`}
                                                 aria-label="Send message"
                                             >

@@ -140,7 +140,7 @@ export default function EngineeringBento() {
       desc: t('bento.pillar1_desc', {
         defaultValue: 'End-to-end scalable web systems using React, TypeScript, Node.js, Spring Boot, and PostgreSQL/Supabase.',
       }),
-      color: 'from-violet-500 to-purple-500',
+      color: 'from-zinc-800 to-zinc-950',
     },
     {
       icon: Cpu,
@@ -163,7 +163,7 @@ export default function EngineeringBento() {
   return (
     <div
       className={`py-20 px-4 sm:px-6 relative overflow-hidden ${
-        dark ? 'bg-[#08080f]' : 'bg-[#f8f7ff]'
+        dark ? 'bg-[#09090b]' : 'bg-[#fafafa]'
       }`}
     >
       <div className="max-w-7xl mx-auto relative z-10">
@@ -207,8 +207,8 @@ export default function EngineeringBento() {
                   maxTilt={3}
                   className={`cursor-target rounded-3xl p-6 border ${
                     dark
-                      ? 'bg-white/[0.04] border-white/10 hover:border-violet-500/40'
-                      : 'bg-white border-violet-100 hover:border-violet-300 shadow-sm'
+                      ? 'bg-white/[0.04] border-white/10 hover:border-indigo-500/40'
+                      : 'bg-white border-zinc-200 hover:border-indigo-300 shadow-sm'
                   }`}
                 >
                   <div className="flex items-start gap-4">
@@ -245,8 +245,8 @@ export default function EngineeringBento() {
               maxTilt={3}
               className={`rounded-3xl border h-full flex flex-col overflow-hidden ${
                 dark
-                  ? 'bg-[#0c0c18] border-violet-500/25 shadow-2xl shadow-violet-500/10'
-                  : 'bg-gray-900 border-violet-300 text-white shadow-xl'
+                  ? 'bg-[#111114] border-indigo-500/25 shadow-2xl shadow-indigo-500/10'
+                  : 'bg-gray-900 border-indigo-300 text-white shadow-xl'
               }`}
             >
               {/* Terminal Top Bar */}
@@ -256,11 +256,11 @@ export default function EngineeringBento() {
                   <span className="w-3 h-3 rounded-full bg-amber-400" />
                   <span className="w-3 h-3 rounded-full bg-emerald-500" />
                   <span className="ml-2 text-xs font-mono text-gray-400 flex items-center gap-1.5">
-                    <Terminal className="w-3.5 h-3.5 text-violet-400" />
+                    <Terminal className="w-3.5 h-3.5 text-indigo-500" />
                     radouane@elasri.cloud:~
                   </span>
                 </div>
-                <span className="text-[10px] font-mono uppercase tracking-wider px-2 py-0.5 rounded bg-violet-500/20 text-violet-300 border border-violet-500/30">
+                <span className="text-[10px] font-mono uppercase tracking-wider px-2 py-0.5 rounded bg-indigo-50/700/20 text-indigo-300 border border-indigo-500/30">
                   Interactive CLI
                 </span>
               </div>
@@ -274,7 +274,7 @@ export default function EngineeringBento() {
                     onClick={() => runTerminalCommand(cmd)}
                     className={`cursor-target px-2.5 py-1 rounded-lg font-mono text-xs transition-all ${
                       activeCmd === cmd
-                        ? 'bg-gradient-to-r from-violet-500 to-pink-500 text-white font-semibold shadow'
+                        ? 'bg-indigo-700 hover:bg-indigo-600 text-white font-semibold shadow'
                         : 'bg-white/5 text-gray-300 hover:bg-white/15 hover:text-white'
                     }`}
                   >
@@ -292,9 +292,9 @@ export default function EngineeringBento() {
                 ) : (
                   cmdHistory.map((item, idx) => (
                     <div key={idx} className="space-y-1.5">
-                      <div className="flex items-center gap-2 text-violet-400 font-semibold">
+                      <div className="flex items-center gap-2 text-indigo-500 font-semibold">
                         <span>➜</span>
-                        <span className="text-pink-400">~</span>
+                        <span className="text-indigo-400">~</span>
                         <span className="text-white">{item.cmd}</span>
                       </div>
                       <div className="pl-4 space-y-1 text-gray-300 leading-relaxed">
@@ -305,9 +305,9 @@ export default function EngineeringBento() {
                     </div>
                   ))
                 )}
-                <div className="flex items-center gap-2 text-violet-400 pt-1">
+                <div className="flex items-center gap-2 text-indigo-500 pt-1">
                   <span>➜</span>
-                  <span className="text-pink-400">~</span>
+                  <span className="text-indigo-400">~</span>
                   <span className="w-2 h-4 bg-violet-400 animate-pulse inline-block" />
                 </div>
               </div>
@@ -320,8 +320,8 @@ export default function EngineeringBento() {
               maxTilt={2}
               className={`rounded-3xl p-6 sm:p-8 border ${
                 dark
-                  ? 'bg-white/[0.04] border-white/10 hover:border-violet-500/40'
-                  : 'bg-white border-violet-100 hover:border-violet-300 shadow-sm'
+                  ? 'bg-white/[0.04] border-white/10 hover:border-indigo-500/40'
+                  : 'bg-white border-zinc-200 hover:border-indigo-300 shadow-sm'
               }`}
             >
               <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-8">
@@ -356,7 +356,7 @@ export default function EngineeringBento() {
                   <div className="flex flex-wrap items-center gap-4 pt-1">
                     <div
                       className={`px-4 py-2 rounded-xl border ${
-                        dark ? 'bg-white/5 border-white/10' : 'bg-violet-50 border-violet-100'
+                        dark ? 'bg-white/5 border-white/10' : 'bg-indigo-50/70 border-zinc-200'
                       }`}
                     >
                       <span className="text-lg font-bold grad-text font-head">
@@ -373,7 +373,7 @@ export default function EngineeringBento() {
 
                     <div
                       className={`px-4 py-2 rounded-xl border ${
-                        dark ? 'bg-white/5 border-white/10' : 'bg-violet-50 border-violet-100'
+                        dark ? 'bg-white/5 border-white/10' : 'bg-indigo-50/70 border-zinc-200'
                       }`}
                     >
                       <span className="text-lg font-bold grad-text font-head">3 🏆</span>
@@ -390,8 +390,8 @@ export default function EngineeringBento() {
                       to="/projects/encg-erp-pfa"
                       className={`cursor-target px-4 py-2 rounded-xl border transition-all hover:scale-105 ${
                         dark
-                          ? 'bg-violet-500/15 border-violet-500/35 text-violet-200 hover:bg-violet-500/25'
-                          : 'bg-violet-100 border-violet-300 text-violet-800 hover:bg-violet-200'
+                          ? 'bg-indigo-50/700/15 border-indigo-500/35 text-indigo-200 hover:bg-indigo-50/700/25'
+                          : 'bg-indigo-50 border-indigo-300 text-indigo-800 hover:bg-violet-200'
                       }`}
                     >
                       <span className="text-xs sm:text-sm font-bold font-head">
@@ -403,7 +403,7 @@ export default function EngineeringBento() {
                       href="https://github.com/radouane99"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="cursor-target inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-gradient-to-r from-violet-600 to-pink-500 text-white hover:shadow-lg hover:shadow-violet-500/25 transition-all"
+                      className="cursor-target inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-indigo-700 hover:bg-indigo-600 text-white hover:shadow-lg hover:shadow-indigo-500/25 transition-all"
                     >
                       <GitBranch className="w-4 h-4" />
                       @radouane99
@@ -416,7 +416,7 @@ export default function EngineeringBento() {
                 <div className="flex-1 flex flex-col items-center lg:items-end">
                   <div
                     className={`p-4 rounded-2xl border w-full max-w-md ${
-                      dark ? 'bg-[#08080f]/80 border-white/10' : 'bg-violet-50/60 border-violet-200'
+                      dark ? 'bg-[#09090b]/80 border-white/10' : 'bg-zinc-50 border-zinc-200'
                     }`}
                   >
                     <div className="flex items-center justify-between text-xs mb-3">
@@ -429,17 +429,17 @@ export default function EngineeringBento() {
                       {CONTRIB_LEVELS.map((lvl, idx) => {
                         const colorsDark = [
                           'bg-white/5',
-                          'bg-violet-900/60',
-                          'bg-violet-700/80',
-                          'bg-violet-500',
-                          'bg-pink-500 shadow-[0_0_8px_rgba(236,72,153,0.6)]',
+                          'bg-indigo-900/60',
+                          'bg-indigo-700/80',
+                          'bg-indigo-50/700',
+                          'bg-indigo-500 shadow-[0_0_8px_rgba(236,72,153,0.6)]',
                         ];
                         const colorsLight = [
-                          'bg-violet-100',
+                          'bg-indigo-50',
                           'bg-violet-200',
                           'bg-violet-400',
-                          'bg-violet-600',
-                          'bg-pink-500',
+                          'bg-indigo-700',
+                          'bg-indigo-500',
                         ];
                         return (
                           <motion.div
