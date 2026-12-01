@@ -7,6 +7,7 @@ import { AuthProvider } from './contexts/AuthContext'
 import { ThemeProvider } from './contexts/ThemeContext'
 import Portfolio from './components/Portfolio.jsx'
 import ProtectedRoute from './components/dashboard/ProtectedRoute.jsx'
+import ToastViewport from './components/ToastViewport.jsx'
 import { trackEvent, initGoogleAnalytics } from './services/analyticsService'
 
 // Lazy-loaded routes for optimal initial bundle size & Lighthouse performance
@@ -69,6 +70,7 @@ function App() {
             <Route path="*" element={<NotFound />} />
           </Routes>
         </Suspense>
+        <ToastViewport />
       </ThemeProvider>
     </AuthProvider>
   )

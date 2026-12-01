@@ -21,6 +21,7 @@ import { useTheme } from '../contexts/ThemeContext';
 import BrandLogo from './BrandLogo';
 import defaultResumePDF from '../assets/img/Radouane-ELASRI_CV.pdf';
 import { getResumeUrl } from '../services/resumeService';
+import { showToast } from './ToastViewport';
 
 const Footer = () => {
   const { isDarkMode: dark } = useTheme();
@@ -43,6 +44,7 @@ const Footer = () => {
   const handleCopyEmail = () => {
     navigator.clipboard?.writeText('radouane.elasri@usmba.ac.ma');
     setCopied(true);
+    showToast(isFr ? 'Adresse e-mail copiée' : 'Email address copied');
     setTimeout(() => setCopied(false), 2200);
   };
 

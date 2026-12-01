@@ -32,6 +32,7 @@ import ErrorState from '../components/ErrorState'
 import ProjectGallery from '../components/ProjectGallery'
 import SpotlightCard from '../components/SpotlightCard'
 import SEOHead from '../components/SEOHead'
+import { showToast } from '../components/ToastViewport'
 
 import { useTheme } from '../contexts/ThemeContext'
 import { useTranslation } from 'react-i18next'
@@ -88,6 +89,7 @@ const ProjectDetails = () => {
   const handleCopyLink = () => {
     navigator.clipboard?.writeText(window.location.href)
     setCopiedLink(true)
+    showToast(isFr ? 'Lien du projet copié' : 'Project link copied')
     setTimeout(() => setCopiedLink(false), 2200)
   }
 

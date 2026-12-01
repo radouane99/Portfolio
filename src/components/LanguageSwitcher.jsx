@@ -1,6 +1,7 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { useTheme } from '../contexts/ThemeContext';
+import { showToast } from './ToastViewport';
 
 const LanguageSwitcher = ({ compact = false }) => {
   const { i18n, t } = useTranslation();
@@ -8,7 +9,9 @@ const LanguageSwitcher = ({ compact = false }) => {
   const current = i18n.language?.split('-')[0] || 'en';
 
   const changeLang = (lng) => {
+    if (current === lng) return;
     i18n.changeLanguage(lng);
+    showToast(lng === 'fr' ? 'Langue : Français 🇫🇷' : 'Language: English 🇬🇧');
     try {
       localStorage.setItem('i18nextLng', lng);
     } catch (e) {

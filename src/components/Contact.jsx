@@ -8,6 +8,7 @@ import { useTheme } from '../contexts/ThemeContext';
 import Footer from './Footer';
 import { saveContactMessage } from '../services/messagesService';
 import { trackEvent } from '../services/analyticsService';
+import { showToast } from './ToastViewport';
 
 
 const Contact = () => {
@@ -140,6 +141,7 @@ const Contact = () => {
     link.click();
     document.body.removeChild(link);
     URL.revokeObjectURL(url);
+    showToast(isFr ? 'Contact (.vcf) téléchargé' : 'Contact vCard (.vcf) downloaded');
   };
 
   const contactInfo = [
@@ -536,6 +538,7 @@ const Contact = () => {
                 onClick={() => {
                   navigator.clipboard?.writeText('https://radouane.elasri.cloud');
                   setCopiedUrl(true);
+                  showToast(isFr ? 'Lien du portfolio copié' : 'Portfolio link copied');
                   setTimeout(() => setCopiedUrl(false), 2000);
                 }}
                 className={`cursor-target inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-bold border transition-all ${
