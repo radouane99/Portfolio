@@ -82,7 +82,7 @@ function resolveSmartReply(userMessage, lang) {
         : "🛡️ Radouane is an **ISTQB® Certified Tester (Foundation Level)** accredited by GASQ with **4+ years of hands-on Python & Selenium automation experience**. He ensures every full-stack or ERP deliverable is rigorously tested end-to-end.",
       actions: [
         { label: isFr ? '📜 Voir la certification ISTQB®' : '📜 View ISTQB® Certificate', type: 'route', target: '/certificates' },
-        { label: isFr ? '🛠️ Services QA & Tests' : '🛠️ QA & Testing Services', type: 'scroll', target: 'services' },
+        { label: isFr ? '📝 Lire l’article ISTQB® (Blog)' : '📝 Read ISTQB® Article (Blog)', type: 'route', target: '/blog' },
       ],
     };
   }

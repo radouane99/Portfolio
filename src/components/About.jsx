@@ -4,7 +4,7 @@ import { GraduationCap, Briefcase, Calendar, MapPin, Award, Code } from 'lucide-
 import { useTranslation } from 'react-i18next';
 import { useTheme } from '../contexts/ThemeContext';
 import SpotlightCard from './SpotlightCard';
-import { ScrollTimelineWrapper, VelocityTechMarquee } from './ScrollChoreography';
+import { ScrollTimelineWrapper } from './ScrollChoreography';
 
 // --- Icônes locales (recommandé: unifier) ---
 import reactIcon from '../assets/img/physics.png';
@@ -516,20 +516,6 @@ const WorkHistory = () => {
             )}
           </div>
 
-        </div>
-
-        {/* Scroll-Velocity Interactive Tech Marquee */}
-        <div className="mt-20">
-          <div className="text-center mb-6">
-            <h3 className={`text-lg font-semibold mb-1 font-head ${isDarkMode ? 'text-zinc-200' : 'text-zinc-800'}`}>
-              {t('about.tech_title')}
-            </h3>
-            <p className="text-xs font-mono uppercase tracking-wider text-zinc-500">
-              {t('about.tech_subtitle')}
-            </p>
-          </div>
-
-          <VelocityTechMarquee items={techLogos} dark={isDarkMode} />
         </div>
       </div>
     </div>

@@ -93,18 +93,14 @@ export default function CommandPalette({ isOpen, onClose }) {
       action: () => jumpTo('skills'),
     },
     {
-      id: 'services',
-      label: 'Solutions, Project Configurator & Engineering Workflow',
-      category: 'Navigation',
-      icon: Code2,
-      action: () => jumpTo('services'),
-    },
-    {
-      id: 'insights',
-      label: 'Technical Write-Ups, Case Studies & Testimonials',
-      category: 'Navigation',
+      id: 'blog',
+      label: 'Read Engineering Blog & Case Studies (/blog)',
+      category: 'Writing',
       icon: Award,
-      action: () => jumpTo('insights'),
+      action: () => {
+        onClose(false);
+        navigate('/blog');
+      },
     },
     {
       id: 'certificates',

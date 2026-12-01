@@ -4,14 +4,10 @@ import { SiWhatsapp } from 'react-icons/si';
 import Navbar from './Navbar.jsx';
 import Home from './Home.jsx';
 import About from './About.jsx';
-import EngineeringBento from './EngineeringBento.jsx';
-import ServicesWorkflow from './ServicesWorkflow.jsx';
-import TechSkills from './TechSkills.jsx';
 import MySkills from './MySkills.jsx';
 import Hackathons from './Hackathons.jsx';
-import InsightsTestimonials from './InsightsTestimonials.jsx';
+import TechSkills from './TechSkills.jsx';
 import Contact from './Contact.jsx';
-import Preloader from './Preloader.jsx';
 import ChatBot from './ChatBot.jsx';
 import InteractiveBackground from './InteractiveBackground.jsx';
 import SEOHead from './SEOHead.jsx';
@@ -22,43 +18,19 @@ import { trackEvent } from '../services/analyticsService';
 function Portfolio() {
   const { isDarkMode: dark } = useTheme();
   const location = useLocation();
-  const [loading, setLoading] = useState(() => !sessionStorage.getItem('has-loaded'));
   const [showFloatingWa, setShowFloatingWa] = useState(false);
 
-  /* Preloader */
+  /* Scroll to hash when navigating from another route (/blog, /projects, /certificates) */
   useEffect(() => {
-    if (loading) {
-      const t = setTimeout(() => {
-        setLoading(false);
-        sessionStorage.setItem('has-loaded', 'true');
-      }, 1100);
-      return () => clearTimeout(t);
-    }
-  }, [loading]);
-
-  /* Scroll to hash when navigating from another route */
-  useEffect(() => {
-    if (!loading && location.hash) {
+    if (location.hash) {
       const targetId = location.hash.replace('#', '');
       setTimeout(() => {
         document.getElementById(targetId)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
       }, 100);
     }
-  }, [loading, location.hash]);
+  }, [location.hash]);
 
-  /* Scroll Progress Bar */
-  useEffect(() => {
-    const bar = document.getElementById('scroll-progress');
-    if (!bar) return;
-    const onScroll = () => {
-      const total = document.documentElement.scrollHeight - window.innerHeight;
-      bar.style.width = total > 0 ? `${(window.scrollY / total) * 100}%` : '0%';
-    };
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
-
-  /* Scroll Reveal Observer */
+  /* Scroll Reveal Observer for legacy .reveal classes inside child components */
   useEffect(() => {
     const els = document.querySelectorAll('.reveal, .reveal-left, .reveal-right');
     if (!els.length) return;
@@ -70,13 +42,13 @@ function Portfolio() {
             obs.unobserve(e.target);
           }
         }),
-      { threshold: 0.1 }
+      { threshold: 0.08 }
     );
     els.forEach((el) => obs.observe(el));
     return () => obs.disconnect();
-  }, [loading]);
+  }, []);
 
-  /* Back-to-top Button & Floating WhatsApp visibility (keeps Hero clean on mobile) */
+  /* Back-to-top Button & Floating WhatsApp visibility (keeps mobile Hero clean) */
   useEffect(() => {
     const btn = document.getElementById('back-to-top');
     const onScroll = () => {
@@ -92,9 +64,7 @@ function Portfolio() {
       window.removeEventListener('scroll', onScroll);
       if (btn) btn.removeEventListener('click', onClickTop);
     };
-  }, [loading]);
-
-  if (loading) return <Preloader />;
+  }, []);
 
   return (
     <div
@@ -114,6 +84,7 @@ function Portfolio() {
 
       <Navbar />
 
+      {/* Focused 6-Section Senior Engineer Landing Flow (0ms Instant Load) */}
       <main className="relative z-10">
         <section id="home" className="min-h-screen">
           <Home />
@@ -121,21 +92,6 @@ function Portfolio() {
         <section id="about">
           <SectionReveal>
             <About />
-          </SectionReveal>
-        </section>
-        <section id="engineering">
-          <SectionReveal>
-            <EngineeringBento />
-          </SectionReveal>
-        </section>
-        <section id="services">
-          <SectionReveal>
-            <ServicesWorkflow />
-          </SectionReveal>
-        </section>
-        <section id="skills">
-          <SectionReveal>
-            <TechSkills />
           </SectionReveal>
         </section>
         <section id="projects">
@@ -148,9 +104,9 @@ function Portfolio() {
             <Hackathons />
           </SectionReveal>
         </section>
-        <section id="insights">
+        <section id="skills">
           <SectionReveal>
-            <InsightsTestimonials />
+            <TechSkills />
           </SectionReveal>
         </section>
         <section id="contact">
@@ -167,7 +123,7 @@ function Portfolio() {
         </svg>
       </button>
 
-      {/* Discreet Floating WhatsApp Direct Button (Reveals after Hero so mobile stats stay clean) */}
+      {/* Discreet Floating WhatsApp Direct Button */}
       <a
         href="https://wa.me/212609365349?text=Bonjour%20Radouane,%20j'ai%20visit%C3%A9%20votre%20portfolio%20et%20je%20souhaite%20discuter%20avec%20vous."
         target="_blank"
@@ -194,7 +150,7 @@ function Portfolio() {
         </div>
       </a>
 
-      {/* ChatBot */}
+      {/* Discreet AI Portfolio Assistant */}
       <ChatBot />
     </div>
   );

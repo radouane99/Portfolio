@@ -10,11 +10,11 @@ import { useTheme } from "../contexts/ThemeContext";
 const NAV_ITEMS = [
   { key: 'Home', labelKey: 'nav.home', id: 'home' },
   { key: 'About', labelKey: 'nav.about', id: 'about' },
-  { key: 'Skills', labelKey: 'nav.skills', id: 'skills' },
   { key: 'Projects', labelKey: 'nav.projects', id: 'projects' },
   { key: 'Hackathons', labelKey: 'nav.hackathons', id: 'hackathons' },
+  { key: 'Skills', labelKey: 'nav.skills', id: 'skills' },
+  { key: 'Blog', labelKey: 'nav.blog', defaultLabel: 'Blog', id: 'blog', external: '/blog' },
   { key: 'Certificates', labelKey: 'nav.certificates', id: 'certificates', external: '/certificates' },
-  { key: 'Contact', labelKey: 'nav.contact', id: 'contact' },
 ];
 
 const Navbar = () => {
@@ -29,6 +29,7 @@ const Navbar = () => {
   const [activeNav, setActiveNav] = useState('home');
 
   const isHome = location.pathname === '/' || location.pathname === '/Portfolio';
+  const currentPath = location.pathname;
 
   useEffect(() => {
     const onScroll = () => {
@@ -96,12 +97,22 @@ const Navbar = () => {
           }`}
         >
           {NAV_ITEMS.map((item) => {
-            const isActive = activeNav === item.id && isHome && !item.external;
+            const isActive = item.external
+              ? currentPath === item.external
+              : activeNav === item.id && isHome;
             return (
               <li key={item.key}>
                 <a
                   href={item.external || (isHome ? `#${item.id}` : `/#${item.id}`)}
-                  onClick={(e) => handleLinkClick(e, item)}
+                  onClick={(e) => {
+                    if (item.external) {
+                      e.preventDefault();
+                      navigate(item.external);
+                      setMenuOpen(false);
+                    } else {
+                      handleLinkClick(e, item);
+                    }
+                  }}
                   className={`relative px-3.5 py-1.5 rounded-full text-xs lg:text-[13px] font-medium transition-colors inline-block ${
                     isActive
                       ? dark
@@ -121,7 +132,9 @@ const Navbar = () => {
                       transition={{ type: 'spring', stiffness: 420, damping: 34 }}
                     />
                   )}
-                  <span className="relative z-10">{t(item.labelKey)}</span>
+                  <span className="relative z-10">
+                    {t(item.labelKey, { defaultValue: item.defaultLabel || item.key })}
+                  </span>
                 </a>
               </li>
             );
@@ -244,12 +257,22 @@ const Navbar = () => {
 
               <div className="flex flex-col gap-1.5 flex-1">
                 {NAV_ITEMS.map((item) => {
-                  const isActive = activeNav === item.id && isHome && !item.external;
+                  const isActive = item.external
+                    ? currentPath === item.external
+                    : activeNav === item.id && isHome;
                   return (
                     <a
                       key={item.key}
                       href={item.external || (isHome ? `#${item.id}` : `/#${item.id}`)}
-                      onClick={(e) => handleLinkClick(e, item)}
+                      onClick={(e) => {
+                        if (item.external) {
+                          e.preventDefault();
+                          navigate(item.external);
+                          setMenuOpen(false);
+                        } else {
+                          handleLinkClick(e, item);
+                        }
+                      }}
                       className={`px-4 py-3 rounded-xl text-sm font-medium transition-colors ${
                         isActive
                           ? dark
@@ -260,7 +283,7 @@ const Navbar = () => {
                             : 'text-zinc-700 hover:bg-zinc-100'
                       }`}
                     >
-                      {t(item.labelKey)}
+                      {t(item.labelKey, { defaultValue: item.defaultLabel || item.key })}
                     </a>
                   );
                 })}

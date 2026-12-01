@@ -13,6 +13,7 @@ import { trackEvent, initGoogleAnalytics } from './services/analyticsService'
 // Lazy-loaded routes for optimal initial bundle size & Lighthouse performance
 const Login = lazy(() => import('./pages/auth/Login.jsx'))
 const CertificatesPage = lazy(() => import('./pages/CertificatesPage.jsx'))
+const BlogPage = lazy(() => import('./pages/BlogPage.jsx'))
 const ProjectDetails = lazy(() => import('./pages/ProjectDetails.jsx'))
 const DashboardLayout = lazy(() => import('./components/dashboard/DashboardLayout.jsx'))
 const Dashboard = lazy(() => import('./pages/dashboard/Dashboard.jsx'))
@@ -52,6 +53,7 @@ function App() {
             <Route path="/" element={<Portfolio />} />
             <Route path="/login" element={<Login />} />
             <Route path="/certificates" element={<CertificatesPage />} />
+            <Route path="/blog" element={<BlogPage />} />
             <Route path="/projects/:id" element={<ProjectDetails />} />
             <Route
               path="/dashboard"

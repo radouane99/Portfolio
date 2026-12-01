@@ -1,19 +1,5 @@
 import { useState, useEffect } from 'react';
-import {
-  Mail,
-  Phone,
-  MapPin,
-  Github,
-  Linkedin,
-  Lock,
-  Copy,
-  Check,
-  ArrowUpRight,
-  FileText,
-  Trophy,
-  Award,
-  Sparkles,
-} from 'lucide-react';
+import { Mail, Github, Linkedin, Lock, Copy, Check, FileText } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { SiWhatsapp } from 'react-icons/si';
 import { useTranslation } from 'react-i18next';
@@ -48,410 +34,129 @@ const Footer = () => {
     setTimeout(() => setCopied(false), 2200);
   };
 
-  const socialLinks = [
-    {
-      icon: <Github className="w-4 h-4" />,
-      name: 'GitHub',
-      handle: '@radouane99',
-      url: 'https://github.com/radouane99',
-    },
-    {
-      icon: <Linkedin className="w-4 h-4" />,
-      name: 'LinkedIn',
-      handle: 'in/radouane-elasri',
-      url: 'https://linkedin.com/in/radouane-elasri',
-    },
-    {
-      icon: <SiWhatsapp className="w-4 h-4 text-[#25D366]" />,
-      name: 'WhatsApp',
-      handle: '+212 609-365349',
-      url: "https://wa.me/212609365349?text=Bonjour%20Radouane,%20j'ai%20visit%C3%A9%20votre%20portfolio%20et%20je%20souhaite%20discuter%20avec%20vous.",
-    },
-    {
-      icon: <Mail className="w-4 h-4" />,
-      name: 'Email',
-      handle: 'radouane.elasri',
-      url: 'mailto:radouane.elasri@usmba.ac.ma',
-    },
+  const navLinks = [
+    { label: t('nav.about'), to: '/#about' },
+    { label: t('nav.projects', { defaultValue: 'Projects' }), to: '/#projects' },
+    { label: t('nav.hackathons', { defaultValue: 'Hackathons' }), to: '/#hackathons' },
+    { label: t('nav.skills'), to: '/#skills' },
+    { label: 'Blog', to: '/blog', isRoute: true },
+    { label: t('nav.certificates', { defaultValue: 'Certificates' }), to: '/certificates', isRoute: true },
   ];
-
-  const quickLinks = [
-    { name: t('nav.home'), href: '/#home' },
-    { name: t('nav.about'), href: '/#about' },
-    { name: t('nav.skills'), href: '/#skills' },
-    { name: t('nav.projects', { defaultValue: 'Projects' }), href: '/#projects' },
-    { name: t('nav.hackathons', { defaultValue: 'Hackathons' }), href: '/#hackathons' },
-    { name: t('nav.certificates', { defaultValue: 'Certificates' }), href: '/certificates' },
-    { name: t('nav.contact'), href: '/#contact' },
-  ];
-
-  const highlights = [
-    {
-      badge: '🚀 NASA 2026',
-      title: 'Space Apps Challenge',
-      sub: 'Galactic Problem Solver',
-      href: '/#hackathons',
-    },
-    {
-      badge: '🏆 1st Place',
-      title: 'Build with Gemma AI',
-      sub: 'Technopark Casablanca',
-      href: '/#hackathons',
-    },
-    {
-      badge: '🇲🇦 Merzouga',
-      title: 'Rally IA Future Lab',
-      sub: 'AI Made in Morocco',
-      href: '/#hackathons',
-    },
-    {
-      badge: '🛡️ Certified',
-      title: 'ISTQB® Foundation',
-      sub: 'GASQ Software Testing',
-      href: '/certificates',
-    },
-  ];
-
-  const stackPills = ['React 19', 'TypeScript', 'Node.js', 'Supabase', 'Google Gemma AI', 'ISTQB® QA'];
 
   return (
     <footer
-      className={`relative overflow-hidden font-sans antialiased border-t ${
+      className={`border-t transition-colors duration-300 ${
         dark
-          ? 'bg-[#06060c] border-white/10 text-white'
-          : 'bg-[#f4f1ff] border-zinc-200/80 text-gray-900'
+          ? 'bg-[#09090b] border-zinc-800/80 text-zinc-400'
+          : 'bg-[#fafafa] border-zinc-200 text-zinc-600'
       }`}
     >
-      {/* Top Glowing Accent Line */}
-      <div className="h-[2px] w-full bg-gradient-to-r from-transparent via-violet-500 to-transparent opacity-60" />
-
-      {/* Ambient Background Orbs */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div
-          className={`absolute -top-32 left-1/4 w-[500px] h-[500px] rounded-full blur-[140px] ${
-            dark ? 'bg-indigo-700/12' : 'bg-violet-400/15'
-          }`}
-        />
-        <div
-          className={`absolute -bottom-32 right-1/4 w-[450px] h-[450px] rounded-full blur-[140px] ${
-            dark ? 'bg-pink-600/10' : 'bg-indigo-400/12'
-          }`}
-        />
-      </div>
-
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-10 relative z-10">
-        {/* Top Executive CTA Banner Dock */}
-        <div
-          className={`mb-14 p-6 sm:p-8 rounded-3xl border backdrop-blur-xl flex flex-col lg:flex-row items-center justify-between gap-6 ${
-            dark
-              ? 'bg-zinc-900/70 border-zinc-800 shadow-lg'
-              : 'bg-white border-zinc-200 shadow-sm'
-          }`}
-        >
-          <div className="text-center lg:text-left space-y-2">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/15 text-emerald-500 border border-emerald-500/30">
-              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping" />
+      <div className="max-w-6xl mx-auto px-6 py-12">
+        {/* Top Row: Identity + Minimal Nav + Direct Actions */}
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-8 pb-8 border-b border-zinc-200/80 dark:border-zinc-800/80">
+          <div>
+            <BrandLogo size="sm" showSubtitle={true} />
+            <p className="text-xs mt-2.5 max-w-xs leading-relaxed text-zinc-500">
               {isFr
-                ? 'Disponible pour stages PFE, Freelance & Opportunités CDI'
-                : 'Open for Engineering Roles, Freelance & Collaborations'}
-            </div>
-            <h3 className="text-2xl sm:text-3xl font-bold font-head">
-              {isFr ? (
-                <>
-                  Construisons votre prochain{' '}
-                  <span className="grad-text">projet digital</span>
-                </>
-              ) : (
-                <>
-                  Ready to build something{' '}
-                  <span className="grad-text">extraordinary?</span>
-                </>
-              )}
-            </h3>
+                ? 'Ingénieur Logiciel Full-Stack, IA & QA Certifié ISTQB® — Fès, Maroc.'
+                : 'Full-Stack Software Engineer, AI & ISTQB® Certified QA — Fez, Morocco.'}
+            </p>
           </div>
 
-          <div className="flex flex-wrap items-center justify-center gap-3 shrink-0">
-            <a
-              href="/#contact"
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl text-sm font-semibold text-white bg-indigo-700 hover:bg-indigo-600 transition-all duration-200"
+          {/* Clean Flat Navigation Links */}
+          <nav className="flex flex-wrap items-center gap-x-6 gap-y-2 text-xs sm:text-sm font-medium">
+            {navLinks.map((item) =>
+              item.isRoute ? (
+                <Link
+                  key={item.label}
+                  to={item.to}
+                  className={`transition-colors ${
+                    dark ? 'hover:text-zinc-100' : 'hover:text-zinc-950'
+                  }`}
+                >
+                  {item.label}
+                </Link>
+              ) : (
+                <a
+                  key={item.label}
+                  href={item.to}
+                  className={`transition-colors ${
+                    dark ? 'hover:text-zinc-100' : 'hover:text-zinc-950'
+                  }`}
+                >
+                  {item.label}
+                </a>
+              )
+            )}
+          </nav>
+
+          {/* Compact Utility Row */}
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={handleCopyEmail}
+              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-mono border transition-colors ${
+                copied
+                  ? 'border-emerald-500/40 text-emerald-500 bg-emerald-500/10'
+                  : dark
+                    ? 'border-zinc-800 bg-zinc-900/70 text-zinc-300 hover:border-zinc-600'
+                    : 'border-zinc-200 bg-white text-zinc-700 hover:border-zinc-400'
+              }`}
             >
-              <Mail className="w-4 h-4" />
-              {t('nav.explore', { defaultValue: 'Contact Me' })}
-            </a>
+              {copied ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
+              <span>{copied ? (isFr ? 'Copié' : 'Copied') : 'Email'}</span>
+            </button>
+
             <a
               href={resumePDF}
               target="_blank"
               rel="noopener noreferrer"
-              className={`cursor-target inline-flex items-center gap-2 px-5 py-3 rounded-2xl text-sm font-semibold border transition-all duration-300 hover:scale-105 ${
+              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium border transition-colors ${
                 dark
-                  ? 'bg-white/5 border-white/15 text-gray-200 hover:border-indigo-500 hover:text-white'
-                  : 'bg-white border-zinc-200 text-indigo-700 hover:bg-indigo-50/70 shadow-sm'
+                  ? 'border-zinc-800 bg-zinc-900/70 text-zinc-300 hover:border-zinc-600'
+                  : 'border-zinc-200 bg-white text-zinc-700 hover:border-zinc-400'
               }`}
             >
-              <FileText className="w-4 h-4 text-indigo-500" />
-              {t('home.resume_button', { defaultValue: 'My Resume' })}
-              <ArrowUpRight className="w-4 h-4" />
-            </a>
-          </div>
-        </div>
-
-        {/* Main 12-Column Footer Architecture */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-indigo-500/15">
-          {/* Column 1: Brand Identity, Stack & Socials (4 cols) */}
-          <div className="lg:col-span-4 space-y-5">
-            <a href="/#home" className="cursor-target inline-block">
-              <BrandLogo size="lg" showSubtitle={true} />
+              <FileText className="w-3.5 h-3.5 text-indigo-500" />
+              <span>CV</span>
             </a>
 
-            <p className={`text-sm leading-relaxed ${dark ? 'text-gray-400' : 'text-gray-600'}`}>
-              {t('footer.about_desc')}
-            </p>
-
-            {/* Core Stack Signature Pills */}
-            <div className="flex flex-wrap gap-1.5 pt-1">
-              {stackPills.map((tech) => (
-                <span
-                  key={tech}
-                  className={`px-2.5 py-1 rounded-lg text-[11px] font-mono font-semibold border ${
-                    dark
-                      ? 'bg-white/[0.03] border-white/10 text-indigo-300'
-                      : 'bg-white border-zinc-200/80 text-indigo-700 shadow-2xs'
-                  }`}
-                >
-                  {tech}
-                </span>
-              ))}
-            </div>
-
-            {/* Social Dock */}
-            <div className="flex items-center gap-2.5 pt-2">
-              {socialLinks.map((social) => (
-                <a
-                  key={social.name}
-                  href={social.url}
-                  target={social.url.startsWith('http') ? '_blank' : undefined}
-                  rel={social.url.startsWith('http') ? 'noopener noreferrer' : undefined}
-                  aria-label={social.name}
-                  title={`${social.name} (${social.handle})`}
-                  className={`cursor-target group flex items-center gap-2 px-3.5 py-2.5 rounded-xl border text-xs font-semibold transition-all duration-300 hover:-translate-y-1 ${
-                    dark
-                      ? 'bg-white/[0.04] border-white/10 text-gray-300 hover:bg-indigo-600/20 hover:text-white hover:border-indigo-500/50'
-                      : 'bg-white border-zinc-200/90 text-gray-700 hover:bg-indigo-700 hover:text-white hover:border-violet-600 shadow-sm'
-                  }`}
-                >
-                  {social.icon}
-                  <span>{social.name}</span>
-                </a>
-              ))}
-            </div>
-          </div>
-
-          {/* Column 2: Quick Navigation (2 cols) */}
-          <div className="lg:col-span-2 space-y-4">
-            <h4
-              className={`text-xs font-mono font-bold uppercase tracking-widest ${
-                dark ? 'text-indigo-500' : 'text-indigo-700'
-              }`}
-            >
-              {t('footer.links_title')}
-            </h4>
-            <ul className="space-y-2.5">
-              {quickLinks.map((link) => (
-                <li key={link.name}>
-                  <a
-                    href={link.href}
-                    className={`cursor-target group inline-flex items-center gap-2 text-sm font-medium transition-all duration-200 hover:translate-x-1 ${
-                      dark
-                        ? 'text-gray-400 hover:text-white'
-                        : 'text-gray-600 hover:text-indigo-700'
-                    }`}
-                  >
-                    <span className="w-1.5 h-1.5 rounded-full bg-indigo-600/60 group-hover:bg-indigo-500 group-hover:scale-125 transition-all" />
-                    {link.name}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Column 3: Hackathons & Credentials Highlights (3 cols) */}
-          <div className="lg:col-span-3 space-y-4">
-            <h4
-              className={`text-xs font-mono font-bold uppercase tracking-widest flex items-center gap-1.5 ${
-                dark ? 'text-indigo-500' : 'text-indigo-700'
-              }`}
-            >
-              <Trophy className="w-3.5 h-3.5 text-amber-400" />
-              {isFr ? 'Distinctions & Prix' : 'Awards & Credentials'}
-            </h4>
-            <div className="space-y-2.5">
-              {highlights.map((item, idx) => (
-                <a
-                  key={idx}
-                  href={item.href}
-                  className={`cursor-target group block p-2.5 rounded-xl border transition-all duration-300 hover:-translate-y-0.5 ${
-                    dark
-                      ? 'bg-white/[0.03] border-white/8 hover:border-indigo-500/40 hover:bg-white/[0.06]'
-                      : 'bg-white/90 border-zinc-200 hover:border-indigo-300 shadow-2xs'
-                  }`}
-                >
-                  <div className="flex items-center justify-between">
-                    <span className="text-xs font-bold">{item.title}</span>
-                    <span
-                      className={`text-[10px] font-mono px-2 py-0.5 rounded-md font-semibold ${
-                        dark
-                          ? 'bg-indigo-600/15 text-indigo-300'
-                          : 'bg-indigo-50 text-indigo-700'
-                      }`}
-                    >
-                      {item.badge}
-                    </span>
-                  </div>
-                  <p className={`text-[11px] mt-0.5 ${dark ? 'text-gray-400' : 'text-gray-500'}`}>
-                    {item.sub}
-                  </p>
-                </a>
-              ))}
-            </div>
-          </div>
-
-          {/* Column 4: Direct Contact Card with Copy Email (3 cols) */}
-          <div className="lg:col-span-3 space-y-4">
-            <h4
-              className={`text-xs font-mono font-bold uppercase tracking-widest ${
-                dark ? 'text-indigo-500' : 'text-indigo-700'
-              }`}
-            >
-              {t('footer.talk_title')}
-            </h4>
-
-            <div
-              className={`p-4 rounded-2xl border space-y-3.5 ${
-                dark
-                  ? 'bg-white/[0.03] border-white/10'
-                  : 'bg-white border-zinc-200/80 shadow-sm'
-              }`}
-            >
-              {/* Email with Copy Action */}
-              <div className="space-y-1.5">
-                <div className="flex items-center justify-between">
-                  <span className={`text-[11px] font-semibold uppercase tracking-wider ${dark ? 'text-gray-400' : 'text-gray-500'}`}>
-                    Email
-                  </span>
-                  <button
-                    type="button"
-                    onClick={handleCopyEmail}
-                    className={`cursor-target inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-semibold transition-all ${
-                      copied
-                        ? 'bg-emerald-500/20 text-emerald-400'
-                        : dark
-                          ? 'bg-indigo-600/15 text-indigo-300 hover:bg-indigo-600/30'
-                          : 'bg-indigo-50 text-indigo-700 hover:bg-violet-200'
-                    }`}
-                  >
-                    {copied ? (
-                      <>
-                        <Check className="w-3 h-3" />
-                        {isFr ? 'Copié' : 'Copied'}
-                      </>
-                    ) : (
-                      <>
-                        <Copy className="w-3 h-3" />
-                        {isFr ? 'Copier' : 'Copy'}
-                      </>
-                    )}
-                  </button>
-                </div>
-                <a
-                  href="mailto:radouane.elasri@usmba.ac.ma"
-                  className={`block text-xs font-mono font-semibold truncate transition-colors ${
-                    dark ? 'text-gray-200 hover:text-indigo-300' : 'text-gray-800 hover:text-indigo-700'
-                  }`}
-                  title="radouane.elasri@usmba.ac.ma"
-                >
-                  radouane.elasri@usmba.ac.ma
-                </a>
-              </div>
-
-              <div className={`h-px w-full ${dark ? 'bg-white/8' : 'bg-indigo-50'}`} />
-
-              {/* Phone */}
+            {[
+              { href: 'https://github.com/radouane99', label: 'GitHub', icon: <Github className="w-4 h-4" /> },
+              { href: 'https://linkedin.com/in/radouane-elasri', label: 'LinkedIn', icon: <Linkedin className="w-4 h-4" /> },
+              { href: 'https://wa.me/212609365349', label: 'WhatsApp', icon: <SiWhatsapp className="w-4 h-4" /> },
+              { href: 'mailto:radouane.elasri@usmba.ac.ma', label: 'Email', icon: <Mail className="w-4 h-4" /> },
+            ].map((s) => (
               <a
-                href="tel:+212609365349"
-                className="cursor-target flex items-center gap-3 group"
+                key={s.label}
+                href={s.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={s.label}
+                className={`p-2 rounded-lg border transition-colors ${
+                  dark
+                    ? 'border-zinc-800 text-zinc-400 hover:text-zinc-100 hover:border-zinc-600'
+                    : 'border-zinc-200 bg-white text-zinc-600 hover:text-zinc-950 hover:border-zinc-400'
+                }`}
               >
-                <div
-                  className={`p-2 rounded-xl transition-colors ${
-                    dark
-                      ? 'bg-indigo-600/15 text-indigo-300 group-hover:bg-indigo-600 group-hover:text-white'
-                      : 'bg-indigo-50/70 text-indigo-700 group-hover:bg-indigo-700 group-hover:text-white'
-                  }`}
-                >
-                  <Phone className="w-4 h-4" />
-                </div>
-                <div>
-                  <span className={`block text-[10px] uppercase tracking-wider ${dark ? 'text-gray-400' : 'text-gray-500'}`}>
-                    {isFr ? 'Téléphone / WhatsApp' : 'Phone / WhatsApp'}
-                  </span>
-                  <span className="text-xs font-mono font-bold">+212 609-365349</span>
-                </div>
+                {s.icon}
               </a>
-
-              {/* Location */}
-              <div className="flex items-center gap-3">
-                <div
-                  className={`p-2 rounded-xl ${
-                    dark ? 'bg-indigo-500/15 text-pink-300' : 'bg-pink-50 text-pink-600'
-                  }`}
-                >
-                  <MapPin className="w-4 h-4" />
-                </div>
-                <div>
-                  <span className={`block text-[10px] uppercase tracking-wider ${dark ? 'text-gray-400' : 'text-gray-500'}`}>
-                    {isFr ? 'Localisation' : 'Base'}
-                  </span>
-                  <span className="text-xs font-semibold">{t('footer.location')} 🇲🇦</span>
-                </div>
-              </div>
-            </div>
+            ))}
           </div>
         </div>
 
-        {/* Bottom Bar: Copyright, System Status & Admin Portal Link */}
-        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
-          <div className="flex flex-wrap items-center justify-center sm:justify-start gap-3">
-            <p className={`font-medium ${dark ? 'text-gray-400' : 'text-gray-600'}`}>
-              {t('footer.copyright', { year: new Date().getFullYear() })}
-            </p>
-            <span className="hidden sm:inline text-gray-500">•</span>
-            <span
-              className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-mono ${
-                dark
-                  ? 'bg-white/[0.03] border border-white/10 text-gray-400'
-                  : 'bg-white border border-zinc-200/80 text-gray-600'
-              }`}
-            >
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
-              React 19 • Tailwind v4 • Supabase
-            </span>
-          </div>
+        {/* Bottom Copyright + Discreet Admin Access */}
+        <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-zinc-500">
+          <p>© {new Date().getFullYear()} Radouane EL-ASRI. {isFr ? 'Tous droits réservés.' : 'All rights reserved.'}</p>
 
-          <div className="flex items-center gap-3">
-            <span
-              className={`text-[11px] uppercase tracking-wider font-bold ${
-                dark ? 'text-gray-400' : 'text-gray-500'
-              }`}
-            >
-              Engineered by <span className="grad-text">Radouane EL-ASRI</span>
-            </span>
+          <div className="flex items-center gap-4">
+            <span className="font-mono text-[11px]">radouane.elasri.cloud</span>
             <Link
-              to="/dashboard"
-              title="Admin Dashboard"
+              to="/login"
               aria-label="Admin Dashboard"
-              className={`cursor-target inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border text-[11px] font-mono transition-all ${
-                dark
-                  ? 'bg-white/[0.03] border-white/10 text-gray-400 hover:text-indigo-300 hover:border-indigo-500/40'
-                  : 'bg-white border-zinc-200 text-gray-500 hover:text-indigo-700 hover:border-indigo-300 shadow-2xs'
+              title="Admin Dashboard"
+              className={`inline-flex items-center gap-1 text-[11px] font-mono transition-colors ${
+                dark ? 'text-zinc-600 hover:text-zinc-300' : 'text-zinc-400 hover:text-zinc-800'
               }`}
             >
               <Lock className="w-3 h-3" />
