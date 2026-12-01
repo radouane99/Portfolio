@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import {
   Terminal,
@@ -22,7 +23,15 @@ const TERMINAL_COMMANDS = {
     output: [
       '→ Radouane EL-ASRI | Computer Engineering Student @ UPF & Full-Stack Engineer',
       '→ Location: Fez, Morocco 🇲🇦',
-      '→ Focus: Scalable Web Apps, Open-Weight AI (Gemma/LLMs), & Automated QA (ISTQB®)',
+      '→ Focus: Custom ERPs (ENCG ERP), Scalable Web Apps, Open-Weight AI (Gemma/LLMs) & ISTQB® QA',
+    ],
+  },
+  'encg-erp': {
+    output: [
+      '🏛️ Project  : ENCG ERP — Projet de Fin d’Année (PFA 2025/2026 • UPF × ENCG Fès - USMBA)',
+      '🎯 Mission  : Digitalisation totale administrative et de la scolarité (Zéro Papier)',
+      '🔐 Security : 4 Portails RBAC (Direction, Scolarité, Enseignants, Étudiants) • Private Git Repo 🔒',
+      '👨‍⚖️ Jury     : Pr. Oussama LAZAAR & Pr. Marwan KZADRI',
     ],
   },
   hackathons: {
@@ -258,7 +267,7 @@ export default function EngineeringBento() {
 
               {/* Command Buttons */}
               <div className="px-4 py-2.5 bg-white/[0.02] border-b border-white/10 flex flex-wrap gap-1.5">
-                {['whoami', 'hackathons', 'stack', 'contact', 'clear'].map((cmd) => (
+                {['whoami', 'encg-erp', 'hackathons', 'stack', 'contact', 'clear'].map((cmd) => (
                   <button
                     key={cmd}
                     type="button"
@@ -376,6 +385,19 @@ export default function EngineeringBento() {
                         Major Hackathons (2026)
                       </span>
                     </div>
+
+                    <Link
+                      to="/projects/encg-erp-pfa"
+                      className={`cursor-target px-4 py-2 rounded-xl border transition-all hover:scale-105 ${
+                        dark
+                          ? 'bg-violet-500/15 border-violet-500/35 text-violet-200 hover:bg-violet-500/25'
+                          : 'bg-violet-100 border-violet-300 text-violet-800 hover:bg-violet-200'
+                      }`}
+                    >
+                      <span className="text-xs sm:text-sm font-bold font-head">
+                        🏛️ Flagship PFA : ENCG ERP 🔒
+                      </span>
+                    </Link>
 
                     <a
                       href="https://github.com/radouane99"

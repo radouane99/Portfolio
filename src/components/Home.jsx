@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from 'react';
+import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Trophy, Sparkles, Terminal, Eye, X, ExternalLink, Download } from 'lucide-react';
+import { Trophy, Sparkles, Terminal, Eye, X, ExternalLink, Download, Building2 } from 'lucide-react';
 import { SiGithub, SiWhatsapp } from 'react-icons/si';
 import { useTranslation } from 'react-i18next';
 import { useTheme } from '../contexts/ThemeContext';
@@ -217,6 +218,18 @@ export default function Home() {
                 <span className="w-2 h-2 rounded-full bg-green-400 animate-pulse inline-block" />
                 {t('home.available')}
               </span>
+
+              <Link
+                to="/projects/encg-erp-pfa"
+                className={`cursor-target inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold border transition-all duration-300 hover:scale-105 ${
+                  dark
+                    ? 'bg-violet-500/15 border-violet-400/35 text-violet-200 hover:bg-violet-500/25'
+                    : 'bg-violet-100 border-violet-300 text-violet-800 hover:bg-violet-200/70'
+                }`}
+              >
+                <Building2 className="w-3.5 h-3.5 text-violet-400" />
+                PFA : ENCG ERP (Fès) 🔒
+              </Link>
 
               <a
                 href="#hackathons"

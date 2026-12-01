@@ -21,6 +21,7 @@ import {
   FileCheck2,
   GraduationCap,
   Cpu,
+  Printer,
 } from 'lucide-react'
 
 import Navbar from '../components/Navbar'
@@ -337,29 +338,44 @@ const ProjectDetails = () => {
               </span>
             </button>
 
-            <button
-              type="button"
-              onClick={handleCopyLink}
-              className={`cursor-target inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-semibold border transition-all duration-300 ${
-                copiedLink
-                  ? 'bg-emerald-500/20 border-emerald-500/40 text-emerald-400'
-                  : dark
-                    ? 'bg-white/5 border-white/10 text-gray-300 hover:text-white hover:border-violet-400/50'
-                    : 'bg-white border-violet-200 text-gray-700 hover:text-violet-700 shadow-sm'
-              }`}
-            >
-              {copiedLink ? (
-                <>
-                  <Check className="w-4 h-4" />
-                  <span>{isFr ? 'Lien copié !' : 'Link Copied!'}</span>
-                </>
-              ) : (
-                <>
-                  <Share2 className="w-4 h-4 text-violet-400" />
-                  <span>{isFr ? 'Partager le projet' : 'Share Project'}</span>
-                </>
-              )}
-            </button>
+            <div className="flex flex-wrap items-center gap-2.5">
+              <button
+                type="button"
+                onClick={() => window.print()}
+                className={`cursor-target inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-semibold border transition-all duration-300 ${
+                  dark
+                    ? 'bg-violet-500/15 border-violet-500/35 text-violet-200 hover:bg-violet-500/25'
+                    : 'bg-violet-50 border-violet-200 text-violet-800 hover:bg-violet-100 shadow-sm'
+                }`}
+              >
+                <Printer className="w-4 h-4 text-violet-400" />
+                <span>{isFr ? 'Exporter Fiche (PDF)' : 'Export Case Study (PDF)'}</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={handleCopyLink}
+                className={`cursor-target inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-semibold border transition-all duration-300 ${
+                  copiedLink
+                    ? 'bg-emerald-500/20 border-emerald-500/40 text-emerald-400'
+                    : dark
+                      ? 'bg-white/5 border-white/10 text-gray-300 hover:text-white hover:border-violet-400/50'
+                      : 'bg-white border-violet-200 text-gray-700 hover:text-violet-700 shadow-sm'
+                }`}
+              >
+                {copiedLink ? (
+                  <>
+                    <Check className="w-4 h-4" />
+                    <span>{isFr ? 'Lien copié !' : 'Link Copied!'}</span>
+                  </>
+                ) : (
+                  <>
+                    <Share2 className="w-4 h-4 text-violet-400" />
+                    <span>{isFr ? 'Partager le projet' : 'Share Project'}</span>
+                  </>
+                )}
+              </button>
+            </div>
           </nav>
 
           {/* Gallery Slider */}

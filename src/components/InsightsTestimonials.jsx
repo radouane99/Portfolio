@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   BookOpen,
@@ -11,6 +12,7 @@ import {
   Trophy,
   ShieldCheck,
   Cpu,
+  Building2,
 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { useTheme } from '../contexts/ThemeContext';
@@ -23,6 +25,33 @@ export default function InsightsTestimonials() {
   const [activeArticle, setActiveArticle] = useState(null);
 
   const articles = [
+    {
+      id: 'encg-erp-architecture',
+      tag: isFr ? 'PFA • Architecture ERP' : 'Flagship PFA • ERP Architecture',
+      readTime: '5 min read',
+      date: '2025 / 2026',
+      icon: Building2,
+      projectLink: '/projects/encg-erp-pfa',
+      title: isFr
+        ? "Concevoir un ERP Académique Intégré (ENCG ERP) : Architecture RBAC, Moteur de Délibérations & Zéro Papier"
+        : 'Architecting an Integrated Academic ERP (ENCG ERP): Multi-Role RBAC, Grading Engine & Zero-Paper Workflows',
+      summary: isFr
+        ? "Étude de cas du Projet de Fin d'Année (UPF × ENCG Fès) : comment digitaliser l'ensemble des processus administratifs et de la scolarité avec une sécurité institutionnelle stricte."
+        : 'Case study of the End-of-Year Engineering Project (UPF × ENCG Fez): digitalizing end-to-end administrative and academic (scolarité) workflows under strict institutional security.',
+      content: isFr
+        ? [
+            "Dans le cadre de mon Projet de Fin d'Année (PFA 2025/2026) réalisé entre l'Université Privée de Fès (UPF) et l'ENCG Fès (USMBA) devant le Jury composé de Pr. Oussama LAZAAR et Pr. Marwan KZADRI, j'ai conçu et développé ENCG ERP : une plateforme unifiée pour la digitalisation totale du côté administratif et de la scolarité.",
+            "1. Architecture 3-Tiers & Sécurité RBAC : Pour protéger les données académiques sensibles, le système isole strictement 4 espaces métiers (Direction, Service Scolarité, Corps Professoral et Étudiants) via une authentification JWT chiffrée et un contrôle d'accès granulaire (Role-Based Access Control).",
+            "2. Moteur de Délibérations & Guichet Zéro Papier : L'ERP automatise le calcul des moyennes (S1 à S10, compensations, rattrapages) et génère instantanément les documents officiels PDF (relevés de notes, attestations de scolarité, conventions de stage et PV de jury).",
+            "3. Confidentialité & Qualité ISTQB® : En raison de la nature institutionnelle du projet, le dépôt Git est maintenu privé, et chaque flux critique a été validé selon les standards de test logiciel ISTQB®."
+          ]
+        : [
+            'As my 2025/2026 End-of-Year Engineering Project (PFA) bridging the Private University of Fez (UPF) and ENCG Fez (USMBA), evaluated by Jury Pr. Oussama LAZAAR and Pr. Marwan KZADRI, I engineered ENCG ERP: an integrated platform for complete administrative and academic (scolarité) digitalization.',
+            '1. 3-Tier Architecture & Strict RBAC: To safeguard confidential academic records, the platform isolates 4 distinct portals (Direction, Academic Registry, Faculty, and Students) enforced via JWT authentication and Role-Based Access Control.',
+            '2. Automated Deliberation Engine & Zero-Paper Portal: The ERP automates S1–S10 grade calculations, module compensations, and instant PDF generation for official transcripts, enrollment certificates, internship agreements, and Jury minutes.',
+            '3. Institutional Confidentiality & ISTQB® QA: Due to institutional security requirements, the Git repository is strictly private, while every core calculation pipeline is verified under ISTQB® testing standards.'
+          ],
+    },
     {
       id: 'gemma-hackathon',
       tag: isFr ? 'IA & Hackathons' : 'AI & Hackathons',
@@ -104,6 +133,14 @@ export default function InsightsTestimonials() {
   const testimonials = [
     {
       quote: isFr
+        ? "Une conception rigoureuse et une architecture ERP complète répondant aux exigences réelles de digitalisation administrative et académique (scolarité, délibérations et sécurité RBAC) de l'ENCG Fès."
+        : 'A rigorous engineering design and comprehensive ERP architecture addressing real-world administrative and academic digitalization needs (grading, deliberations, and RBAC security) for ENCG Fez.',
+      author: isFr ? 'Cadre Académique & Jury PFA (Pr. O. LAZAAR & Pr. M. KZADRI)' : 'Academic PFA Framework & Jury (Pr. O. LAZAAR & Pr. M. KZADRI)',
+      role: 'ENCG Fès (USMBA) × Université Privée de Fès (UPF)',
+      badge: 'PFA • ENCG ERP 🏛️',
+    },
+    {
+      quote: isFr
         ? "Radouane s'est distingué par sa capacité à digitaliser nos processus académiques et à maintenir une infrastructure fiable avec un grand professionnalisme."
         : 'Radouane stood out for his ability to digitalize academic workflows and maintain reliable web & IT systems with outstanding autonomy and professionalism.',
       author: isFr ? 'Direction Technique & Académique' : 'Academic & IT Department',
@@ -161,7 +198,7 @@ export default function InsightsTestimonials() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-7">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-7">
             {articles.map((art, idx) => {
               const Icon = art.icon;
               return (
@@ -254,7 +291,7 @@ export default function InsightsTestimonials() {
             </h3>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-7">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-7">
             {testimonials.map((item, idx) => (
               <SpotlightCard
                 key={idx}
@@ -358,16 +395,28 @@ export default function InsightsTestimonials() {
                 ))}
               </div>
 
-              <div className="mt-8 pt-5 border-t border-white/10 flex items-center justify-between">
+              <div className="mt-8 pt-5 border-t border-white/10 flex flex-wrap items-center justify-between gap-3">
                 <span className="text-xs font-mono text-gray-400">
                   Written by Radouane EL-ASRI
                 </span>
-                <button
-                  onClick={() => setActiveArticle(null)}
-                  className="px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-gradient-to-r from-violet-500 to-pink-500 text-white"
-                >
-                  {isFr ? 'Fermer' : 'Close'}
-                </button>
+                <div className="flex items-center gap-2.5">
+                  {activeArticle.projectLink && (
+                    <Link
+                      to={activeArticle.projectLink}
+                      onClick={() => setActiveArticle(null)}
+                      className="cursor-target inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold border border-violet-500/40 bg-violet-500/15 text-violet-300 hover:bg-violet-500/25"
+                    >
+                      <span>{isFr ? '🏛️ Voir l’étude de cas ENCG ERP' : '🏛️ Open ENCG ERP Case Study'}</span>
+                      <ArrowUpRight className="w-4 h-4" />
+                    </Link>
+                  )}
+                  <button
+                    onClick={() => setActiveArticle(null)}
+                    className="px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-gradient-to-r from-violet-500 to-pink-500 text-white"
+                  >
+                    {isFr ? 'Fermer' : 'Close'}
+                  </button>
+                </div>
               </div>
             </motion.div>
           </motion.div>
