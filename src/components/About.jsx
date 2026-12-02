@@ -32,6 +32,7 @@ import NewDev from '../assets/img/NewDev.jpeg'; // Utilisé pour InnovaPlus (à 
 import ISTQBLogo from '../assets/img/ISTQB.png';
 import upfLogo from '../assets/img/upf.png';
 import encgLogo from '../assets/img/encg.png';
+import usmbaEncgLogo from '../assets/img/usmba-encg.png';
 import efetLogo from '../assets/img/efet.png';
 import ofpptLogo from '../assets/img/ofppt.png';
 
@@ -77,8 +78,8 @@ const TECH_ICONS = {
 const normalizeCompany = (name) => name.replace(/,\s*[^,]+$/, '').trim();
 
 const COMPANY_LOGOS = {
-  'ENCG, Université USMBA – Fès': encgLogo,
-  'ENCG, USMBA University – Fez': encgLogo,
+  'ENCG, Université USMBA – Fès': usmbaEncgLogo,
+  'ENCG, USMBA University – Fez': usmbaEncgLogo,
   'ENCG': encgLogo,
   'École Normale Supérieure, Fès': LOGOENS,
   'École Normale Supérieure': LOGOENS,
