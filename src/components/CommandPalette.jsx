@@ -93,6 +93,16 @@ export default function CommandPalette({ isOpen, onClose }) {
       action: () => jumpTo('skills'),
     },
     {
+      id: 'services',
+      label: 'Services: Custom ERP, Full-Stack Web, AI & ISTQB® QA (/services)',
+      category: 'Services',
+      icon: Code2,
+      action: () => {
+        onClose(false);
+        navigate('/services');
+      },
+    },
+    {
       id: 'blog',
       label: 'Read Engineering Blog & Case Studies (/blog)',
       category: 'Writing',

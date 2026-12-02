@@ -38,7 +38,7 @@ const Footer = () => {
     { label: t('nav.about'), to: '/#about' },
     { label: t('nav.projects', { defaultValue: 'Projects' }), to: '/#projects' },
     { label: t('nav.hackathons', { defaultValue: 'Hackathons' }), to: '/#hackathons' },
-    { label: t('nav.skills'), to: '/#skills' },
+    { label: 'Services', to: '/services', isRoute: true },
     { label: 'Blog', to: '/blog', isRoute: true },
     { label: t('nav.certificates', { defaultValue: 'Certificates' }), to: '/certificates', isRoute: true },
   ];

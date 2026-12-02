@@ -12,7 +12,7 @@ const NAV_ITEMS = [
   { key: 'About', labelKey: 'nav.about', id: 'about' },
   { key: 'Projects', labelKey: 'nav.projects', id: 'projects' },
   { key: 'Hackathons', labelKey: 'nav.hackathons', id: 'hackathons' },
-  { key: 'Skills', labelKey: 'nav.skills', id: 'skills' },
+  { key: 'Services', labelKey: 'nav.services', defaultLabel: 'Services', id: 'services', external: '/services' },
   { key: 'Blog', labelKey: 'nav.blog', defaultLabel: 'Blog', id: 'blog', external: '/blog' },
   { key: 'Certificates', labelKey: 'nav.certificates', id: 'certificates', external: '/certificates' },
 ];
@@ -98,7 +98,7 @@ const Navbar = () => {
         >
           {NAV_ITEMS.map((item) => {
             const isActive = item.external
-              ? currentPath === item.external
+              ? currentPath === item.external || currentPath.startsWith(`${item.external}/`)
               : activeNav === item.id && isHome;
             return (
               <li key={item.key}>
