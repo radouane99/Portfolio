@@ -153,11 +153,11 @@ function resolveSmartReply(userMessage, lang) {
   }
 
   // 11. Experience & Education
-  if (msg.includes('experience') || msg.includes('expérience') || msg.includes('parcours') || msg.includes('education') || msg.includes('formation') || msg.includes('upf') || msg.includes('ens')) {
+  if (msg.includes('experience') || msg.includes('expérience') || msg.includes('parcours') || msg.includes('education') || msg.includes('formation') || msg.includes('upf') || msg.includes('ens') || msg.includes('apog')) {
     return {
       text: isFr
-        ? "🎓 **Parcours & Expérience :**\n• **Technicien Spécialisé en Développement** à l'**ENS Fès** (Sept 2024 – Présent)\n• **Cycle Ingénieur d'État en Génie Informatique** à l'**UPF Fès** (2025 – 2028)\n• **4+ ans d'expérience** en automatisation Python/Selenium chez **E-Market Solutions Fès**\n• **Master** en Marketing Digital & Ingénierie Commerciale à l'**ENCG Fès** (2022)."
-        : "🎓 **Experience & Education:**\n• **Specialized Technician in Development** at **ENS Fez** (Sept 2024 – Present)\n• **State Engineering Degree in Computer Engineering** at **UPF Fez** (2025 – 2028)\n• **4+ years experience** in Python/Selenium automation at **E-Market Solutions Fez**\n• **Master's Degree** from **ENCG Fez** (2022).",
+        ? "🎓 **Parcours & Expérience :**\n• **Technicien Spécialisé en Dév. Informatique** à l'**ENCG Fès — USMBA** (Mai 2026 – Présent) : Administration Système Apogée, Portail Web & QA\n• **Technicien Spécialisé en Développement** à l'**ENS Fès** (Sept 2024 – Mai 2026)\n• **Cycle Ingénieur d'État en Génie Informatique** à l'**UPF Fès** (2025 – 2028)\n• **4+ ans d'expérience** en automatisation Python/Selenium chez **E-Market Solutions Fès**\n• **Master** en Marketing Digital & Ingénierie Commerciale à l'**ENCG Fès** (2022)."
+        : "🎓 **Experience & Education:**\n• **Specialized Technician in IT Development** at **ENCG Fez — USMBA** (May 2026 – Present): Apogée System administration, Web Portal & QA\n• **Specialized Technician in Development** at **ENS Fez** (Sept 2024 – May 2026)\n• **State Engineering Degree in Computer Engineering** at **UPF Fez** (2025 – 2028)\n• **4+ years experience** in Python/Selenium automation at **E-Market Solutions Fez**\n• **Master's Degree** from **ENCG Fez** (2022).",
       actions: [
         { label: isFr ? '👨‍💻 Voir le parcours complet' : '👨‍💻 View Full Journey', type: 'scroll', target: 'about' },
         { label: isFr ? '📄 Ouvrir le CV (PDF)' : '📄 Open CV (PDF)', type: 'cv' },

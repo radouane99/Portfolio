@@ -58,8 +58,9 @@ Deno.serve(async (req: Request) => {
 - Specialized Technician Diploma in IT Development from ISTA NTIC Fez / OFPPT (2017 - 2019)
 
 💼 PROFESSIONAL EXPERIENCE & FLAGSHIP PROJECTS:
+- Technicien Spécialisé en Dév. Informatique at ENCG, Université USMBA – Fès (May 2026 – Present): Digital infrastructure management & digitalization of academic processes — Apogée System administration & academic scolarité database reliability, institutional Web Portal evolutionary maintenance, security, and functional QA testing.
 - ENCG ERP (Projet de Fin d'Année / PFA 2025–2026 • UPF × ENCG Fès - USMBA): Designed and engineered an integrated ERP for the total administrative and academic ("côté administratif et scolarité") digitalization of ENCG Fez (evaluated by Jury Pr. Oussama LAZAAR & Pr. Marwan KZADRI). Note: The Git repository is private/confidential due to institutional security.
-- Specialized Technician in Development at École Normale Supérieure (ENS), Fez (Sept 2024 - Present): Web platform development for academic digitalization and IT infrastructure management.
+- Specialized Technician in Development at École Normale Supérieure (ENS), Fez (Sept 2024 – May 2026): Web platform development for academic digitalization and IT infrastructure management.
 - Agent Mailer & Automation Developer at E-Market Solutions, Fez (Oct 2019 - June 2024): Python (Selenium) automation scripts, JS/HTML/CSS tooling, and high-volume campaign engineering.
 - WinDev & SQL Server Developer at InnovaPlus, Fez (2019).
 

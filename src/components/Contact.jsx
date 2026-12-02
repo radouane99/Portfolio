@@ -123,7 +123,7 @@ const Contact = () => {
       'N:EL-ASRI;Radouane;;;',
       'FN:Radouane EL-ASRI',
       'TITLE:Full-Stack Software Engineer, AI Developer & ISTQB Certified Tester',
-      'ORG:ENS Fès / UPF',
+      'ORG:ENCG Fès (USMBA) / UPF',
       'TEL;TYPE=CELL,VOICE:+212609365349',
       'EMAIL;TYPE=PREF,INTERNET:radouane.elasri@usmba.ac.ma',
       'URL:https://radouane.elasri.cloud',

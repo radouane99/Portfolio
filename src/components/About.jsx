@@ -77,6 +77,9 @@ const TECH_ICONS = {
 const normalizeCompany = (name) => name.replace(/,\s*[^,]+$/, '').trim();
 
 const COMPANY_LOGOS = {
+  'ENCG, Université USMBA – Fès': encgLogo,
+  'ENCG, USMBA University – Fez': encgLogo,
+  'ENCG': encgLogo,
   'École Normale Supérieure, Fès': LOGOENS,
   'École Normale Supérieure': LOGOENS,
   'E-Market Solutions': EMarketLogo,
@@ -140,6 +143,19 @@ const WorkHistory = () => {
   const getTechIcon = (tech) => TECH_ICONS[tech] || null;
 
   const experiences = [
+    {
+      role: t('about.exp0_title'),
+      company: t('about.exp0_company'),
+      duration: t('about.exp0_date'),
+      location: t('about.location_fes'),
+      description: t('about.exp0_desc'),
+      technologies: ['PostgreSQL', 'React', 'Selenium', 'JavaScript'],
+      type: t('about.type_fulltime'),
+      achievements: [
+        t('about.exp0_a1'),
+        t('about.exp0_a2')
+      ]
+    },
     {
       role: t('about.exp1_title'),
       company: t('about.exp1_company'),
@@ -342,7 +358,7 @@ const WorkHistory = () => {
                       <div className="flex items-start gap-4 mb-3">
                         <div className="flex-shrink-0">
                           {companyLogo && (
-                            <img src={companyLogo} alt={`${normalizeCompany(exp.company)} logo`} className="w-12 h-12 rounded" />
+                            <img src={companyLogo} alt={`${normalizeCompany(exp.company)} logo`} className="w-12 h-12 rounded-lg object-contain bg-white p-1 border border-zinc-200" />
                           )}
                         </div>
 

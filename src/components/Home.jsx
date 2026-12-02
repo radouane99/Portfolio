@@ -402,8 +402,8 @@ export default function Home() {
               }`}
             >
               {isFr
-                ? "Étudiant ingénieur en génie informatique (UPF) et développeur à l'ENS Fès. Je conçois des systèmes ERP critiques, des applications React/Node.js évolutives et des solutions d'IA testées selon les standards ISTQB®."
-                : 'Computer Engineering student (UPF) and software developer at ENS Fez. I engineer institutional ERPs, scalable React/Node.js applications, and production AI solutions backed by ISTQB® QA rigor.'}
+                ? "Étudiant ingénieur en génie informatique (UPF) et développeur à l'ENCG Fès (USMBA). Je conçois des systèmes ERP critiques, des applications React/Node.js évolutives et des solutions d'IA testées selon les standards ISTQB®."
+                : 'Computer Engineering student (UPF) and software developer at ENCG Fez (USMBA). I engineer institutional ERPs, scalable React/Node.js applications, and production AI solutions backed by ISTQB® QA rigor.'}
             </p>
 
             {/* Editorial Inline Proof Links */}
@@ -558,7 +558,7 @@ export default function Home() {
                       <span>Rally IA Future Lab — Merzouga</span>
                     </div>
                     <p className="text-[11px] font-mono text-zinc-300/80 mt-0.5">
-                      UPF • ENS Fès • ISTQB® CTFL
+                      ENCG Fès (USMBA) • UPF • ISTQB®
                     </p>
                   </div>
                   <span className="px-2.5 py-1 rounded-md text-[10px] font-mono font-semibold uppercase tracking-wider bg-white/10 border border-white/15 text-zinc-100 backdrop-blur-md">
