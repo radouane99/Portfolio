@@ -440,7 +440,7 @@ const WorkHistory = () => {
                           <p className={`text-base font-semibold mb-2 ${isDarkMode ? 'text-indigo-500' : 'text-indigo-700'}`}>{exp.company}</p>
                         </div>
 
-                        <span className={`px-3 py-1 text-xs font-bold rounded-full border ${isDarkMode ? 'bg-indigo-600/20 text-indigo-300 border-indigo-500/30' : 'bg-indigo-50 text-indigo-700 border-zinc-200'}`}>
+                        <span className={`px-3 py-1 text-xs font-bold rounded-full border whitespace-nowrap shrink-0 ${isDarkMode ? 'bg-indigo-600/20 text-indigo-300 border-indigo-500/30' : 'bg-indigo-50 text-indigo-700 border-zinc-200'}`}>
                           {exp.type}
                         </span>
                       </div>
@@ -535,7 +535,7 @@ const WorkHistory = () => {
                           <p className={`text-base font-semibold mb-2 ${isDarkMode ? 'text-indigo-500' : 'text-indigo-700'}`}>{edu.institution}</p>
                         </div>
                       </div>
-                      <span className={`px-3 py-1 text-xs font-semibold rounded-full border ${
+                      <span className={`px-3 py-1 text-xs font-semibold rounded-full border whitespace-nowrap shrink-0 ${
                         edu.statusKey === 'progress'
                           ? isDarkMode ? 'bg-indigo-600/20 text-indigo-300 border-indigo-500/30' : 'bg-indigo-50 text-indigo-700 border-zinc-200'
                           : isDarkMode ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30' : 'bg-emerald-100 text-emerald-700 border-emerald-200'
