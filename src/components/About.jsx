@@ -103,6 +103,7 @@ const WorkHistory = () => {
   const { t } = useTranslation();
   const [isVisible, setIsVisible] = useState(false);
   const [showAllEducation, setShowAllEducation] = useState(false);
+  const [mobileTab, setMobileTab] = useState('experience');
 
   const sectionRef = useRef(null);
 
@@ -308,24 +309,95 @@ const WorkHistory = () => {
     >
       <div className="max-w-6xl mx-auto relative z-10">
         {/* Header */}
-        <div className="text-center mb-20 reveal">
-          <div className="section-tag mb-6">{t('about.my_journey')}</div>
+        <div className="text-center mb-12 lg:mb-20 reveal">
+          <div className="section-tag mb-4">{t('about.my_journey')}</div>
 
-          <h2 className={`font-head font-bold text-5xl md:text-6xl mb-6 leading-tight`}>
-            <span className={isDarkMode ? 'text-white' : 'text-gray-900'}>{t('about.title')}</span>
+          <h2 className="font-head font-bold text-3xl sm:text-5xl md:text-6xl mb-4 leading-tight tracking-tight">
+            <span className={isDarkMode ? 'text-white' : 'text-zinc-950'}>{t('about.title')}</span>
           </h2>
 
-          <p className={`max-w-2xl mx-auto text-lg leading-relaxed ${isDarkMode ? 'text-gray-400' : 'text-gray-600'}`}>
+          <p className={`max-w-2xl mx-auto text-sm sm:text-lg leading-relaxed ${isDarkMode ? 'text-zinc-400' : 'text-zinc-600'}`}>
             {t('about.subtitle')}
           </p>
         </div>
 
-        {/* Sections: Experience & Education */}
+        {/* Mobile Segmented Switcher (Strictly separates Experience & Education on mobile scroll) */}
+        <div className="lg:hidden sticky top-[68px] z-30 py-2.5 mb-6">
+          <div
+            className={`grid grid-cols-2 p-1 rounded-xl border backdrop-blur-xl shadow-sm ${
+              isDarkMode
+                ? 'bg-zinc-950/90 border-zinc-800'
+                : 'bg-white/95 border-zinc-200'
+            }`}
+          >
+            <button
+              type="button"
+              onClick={() => setMobileTab('experience')}
+              className={`flex items-center justify-center gap-2 py-2.5 px-3 rounded-lg text-xs font-semibold transition-all ${
+                mobileTab === 'experience'
+                  ? isDarkMode
+                    ? 'bg-zinc-100 text-zinc-950 shadow-xs'
+                    : 'bg-zinc-950 text-white shadow-xs'
+                  : isDarkMode
+                    ? 'text-zinc-400 hover:text-zinc-100'
+                    : 'text-zinc-600 hover:text-zinc-950'
+              }`}
+            >
+              <Briefcase className="w-3.5 h-3.5" />
+              <span className="truncate">{t('about.work_experience')}</span>
+              <span
+                className={`px-1.5 py-0.5 rounded text-[10px] font-mono ${
+                  mobileTab === 'experience'
+                    ? isDarkMode
+                      ? 'bg-zinc-900/15 text-zinc-900'
+                      : 'bg-white/20 text-white'
+                    : isDarkMode
+                      ? 'bg-zinc-800 text-zinc-400'
+                      : 'bg-zinc-100 text-zinc-500'
+                }`}
+              >
+                {experiences.length}
+              </span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setMobileTab('education')}
+              className={`flex items-center justify-center gap-2 py-2.5 px-3 rounded-lg text-xs font-semibold transition-all ${
+                mobileTab === 'education'
+                  ? isDarkMode
+                    ? 'bg-zinc-100 text-zinc-950 shadow-xs'
+                    : 'bg-zinc-950 text-white shadow-xs'
+                  : isDarkMode
+                    ? 'text-zinc-400 hover:text-zinc-100'
+                    : 'text-zinc-600 hover:text-zinc-950'
+              }`}
+            >
+              <GraduationCap className="w-3.5 h-3.5" />
+              <span className="truncate">{t('about.education')}</span>
+              <span
+                className={`px-1.5 py-0.5 rounded text-[10px] font-mono ${
+                  mobileTab === 'education'
+                    ? isDarkMode
+                      ? 'bg-zinc-900/15 text-zinc-900'
+                      : 'bg-white/20 text-white'
+                    : isDarkMode
+                      ? 'bg-zinc-800 text-zinc-400'
+                      : 'bg-zinc-100 text-zinc-500'
+                }`}
+              >
+                {education.length}
+              </span>
+            </button>
+          </div>
+        </div>
+
+        {/* Sections: Experience & Education (Tabbed on Mobile, Side-by-Side on Desktop) */}
         <div className="grid lg:grid-cols-2 gap-12 items-start">
           
           {/* Work Experience Section */}
-          <div className="space-y-8">
-            <div className="flex items-center gap-4 mb-8 reveal">
+          <div className={`space-y-8 ${mobileTab === 'experience' ? 'block' : 'hidden'} lg:block`}>
+            <div className="hidden lg:flex items-center gap-4 mb-8 reveal">
               <div className={`p-3 rounded-2xl ${isDarkMode ? 'bg-indigo-600/10 text-indigo-500' : 'bg-indigo-50/70 text-indigo-700'}`}>
                 <Briefcase className="w-8 h-8" />
               </div>
@@ -420,8 +492,8 @@ const WorkHistory = () => {
           </div>
 
           {/* Education Section */}
-          <div className="space-y-8">
-            <div className="flex items-center gap-4 mb-8">
+          <div className={`space-y-8 ${mobileTab === 'education' ? 'block' : 'hidden'} lg:block`}>
+            <div className="hidden lg:flex items-center gap-4 mb-8">
               <div className={`p-3 rounded-2xl ${isDarkMode ? 'bg-indigo-500/10 text-indigo-400' : 'bg-indigo-50 text-indigo-700'}`}>
                 <GraduationCap className="w-8 h-8" />
               </div>
@@ -454,7 +526,7 @@ const WorkHistory = () => {
                       <div className="flex items-start gap-4">
                         <div className="flex-shrink-0">
                           {institutionLogo && (
-                            <img src={institutionLogo} alt={`${normalizeCompany(edu.institution)} logo`} className="w-12 h-12 rounded" />
+                            <img src={institutionLogo} alt={`${normalizeCompany(edu.institution)} logo`} className="w-12 h-12 rounded-lg object-contain bg-white p-1 border border-zinc-200" />
                           )}
                         </div>
                         <div>
