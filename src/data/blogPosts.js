@@ -1,5 +1,72 @@
 export const BLOG_POSTS = [
   {
+    slug: 'seo-technique-applications-react-vite-maroc-fes',
+    category: 'erp',
+    dateISO: '2026-12-03',
+    dateLabel: 'Dec 2026',
+    readTimeFr: '6 min de lecture',
+    readTimeEn: '6 min read',
+    tagFr: 'SEO & Performance • React / Vite',
+    tagEn: 'Technical SEO • React / Vite',
+    projectLink: '/services',
+    keywords:
+      'SEO React Maroc, référencement naturel application React Vite Maroc, développeur Full-Stack Fès, Static Pre-Rendering GitHub Pages, Core Web Vitals Maroc, Schema.org Maroc',
+    titleFr:
+      'SEO Technique pour Applications React & Vite au Maroc : Static Pre-Rendering, Schema.org & Core Web Vitals',
+    titleEn:
+      'Technical SEO for React & Vite Apps in Morocco: Static Pre-Rendering, Schema.org & Core Web Vitals',
+    summaryFr:
+      "Comment faire monter une Single Page Application (React 19 + Vite) en première page de Google à Fès et au Maroc : génération de routes HTTP 200 statiques, JSON-LD local et optimisation 4G mobile.",
+    summaryEn:
+      'How to rank a React 19 + Vite SPA at the top of Google in Fez and Morocco: build-time static HTTP 200 pre-rendering, local Schema.org JSON-LD, and mobile 4G Core Web Vitals optimization.',
+    takeawaysFr: [
+      'Générer de vraies pages HTML statiques (HTTP 200 OK) par route au moment du build plutôt que des redirections 404 SPA',
+      'Structurer les données locales (Person, Service, BlogPosting, hreflang fr-MA) pour capter les recherches à Fès, Casablanca et Rabat',
+      'Optimiser les Core Web Vitals (images compressées, code-splitting lazy, 0ms sans preloader) pour la 4G mobile au Maroc',
+    ],
+    takeawaysEn: [
+      'Generate real static HTTP 200 HTML entry files per route at build time instead of relying on SPA 404 redirects',
+      'Embed rich local Schema.org JSON-LD (Person, Service, BlogPosting, hreflang fr-MA) to capture Fez & Morocco search intent',
+      'Optimize Core Web Vitals (compressed assets, lazy route splitting, 0ms instant load) for fast Moroccan 4G mobile browsing',
+    ],
+    sectionsFr: [
+      {
+        heading: '1. Pourquoi les SPA React classiques peinent à se positionner sur Google Maroc',
+        body: "De nombreuses entreprises et développeurs au Maroc déploient des applications React / Vite sur GitHub Pages ou des hébergements statiques en servant un unique fichier index.html. Résultat : lorsque Googlebot visite une URL interne comme /services ou /blog/mon-article, le serveur renvoie souvent un code HTTP 404 avant la redirection client, ce qui freine fortement l'indexation sur des mots-clés locaux comme « développeur Full-Stack Fès » ou « création ERP Maroc ».",
+      },
+      {
+        heading: '2. Le Static SEO Pre-Rendering au moment du build (HTTP 200 garanti)',
+        body: "Plutôt que de payer un serveur SSR lourd, une approche redoutablement efficace consiste à exécuter un script Node.js juste après `vite build`. Ce script génère pour chaque route publique un vrai fichier `dist/<route>/index.html` contenant son propre `<title>`, sa `<meta description>`, son `<link rel=\"canonical\">`, ses balises Open Graph et son contenu sémantique `<noscript>`. Google reçoit instantanément une réponse HTTP 200 complète et indexable.",
+      },
+      {
+        heading: '3. Données structurées Schema.org & Ciblage Régional (fr-MA)',
+        body: "Pour dominer le référencement naturel dans le secteur tech marocain (Fès-Meknès, Casablanca, Rabat, Tanger), l'ajout d'un graphe JSON-LD combinant `Person`, `Service`, `SoftwareApplication` et `BlogPosting` — couplé à `hreflang=\"fr-MA\"` et un `sitemap.xml` à jour dans Google Search Console — donne à Google une compréhension explicite de votre expertise et de votre zone géographique.",
+      },
+      {
+        heading: '4. Core Web Vitals : la vitesse sur 4G mobile comme levier de classement',
+        body: "Au Maroc, plus de 75% des recherches professionnelles passent par mobile. Supprimer les preloaders artificiels (FCP instantané à 0ms), compresser les logos et images de 80%, et découper les pages secondaires (`/blog`, `/services`, `/dashboard`) avec `React.lazy` garantit une expérience fluide et un score Lighthouse proche de 100/100.",
+      },
+    ],
+    sectionsEn: [
+      {
+        heading: '1. Why Default React SPAs Struggle to Rank on Google Morocco',
+        body: 'Many teams deploy React + Vite SPAs with a single index.html file. When Googlebot crawls deep URLs like /services or /blog/my-post on static hosting, it often hits a 404 fallback before client-side routing kicks in — limiting organic visibility for competitive queries across Fez, Casablanca, and Rabat.',
+      },
+      {
+        heading: '2. Build-Time Static SEO Pre-Rendering (Guaranteed HTTP 200)',
+        body: 'Running a lightweight Node.js post-build script right after `vite build` generates real `dist/<route>/index.html` entry files for every public page and blog post — injecting route-specific `<title>`, `<meta description>`, canonical URLs, Open Graph tags, JSON-LD, and semantic `<noscript>` markup.',
+      },
+      {
+        heading: '3. Local Schema.org Structured Data & hreflang (fr-MA)',
+        body: 'Pairing a clean JSON-LD `@graph` (`Person`, `Service`, `BlogPosting`) with `hreflang="fr-MA"` and an automated `sitemap.xml` submitted to Google Search Console sends crystal-clear relevance signals for regional searches across Morocco.',
+      },
+      {
+        heading: '4. Core Web Vitals on Mobile 4G Networks',
+        body: 'Eliminating artificial preloaders (0ms instant paint), optimizing PNG/JPG assets, and code-splitting secondary routes with `React.lazy` ensures sub-second perceived loads on Moroccan mobile networks and top Lighthouse scores.',
+      },
+    ],
+  },
+  {
     slug: 'conception-erp-academique-maroc-encg-fes',
     category: 'erp',
     dateISO: '2026-11-25',
