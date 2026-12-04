@@ -1,5 +1,72 @@
 export const BLOG_POSTS = [
   {
+    slug: 'securite-postgresql-rls-supabase-applications-saas-maroc',
+    category: 'qa',
+    dateISO: '2026-12-04',
+    dateLabel: 'Dec 2026',
+    readTimeFr: '7 min de lecture',
+    readTimeEn: '7 min read',
+    tagFr: 'Sécurité & Data • PostgreSQL / Supabase',
+    tagEn: 'Security & Data • PostgreSQL / Supabase',
+    projectLink: '/services',
+    keywords:
+      'Sécurité PostgreSQL Maroc, Supabase Row-Level Security RLS, conformité CNDP loi 09-08 Maroc, développeur backend Fès, architecture SaaS multi-tenant Maroc, audit sécurité base de données Maroc',
+    titleFr:
+      'Sécurité PostgreSQL & Row-Level Security (RLS) avec Supabase : Protéger les Applications SaaS & PME au Maroc (CNDP Loi 09-08)',
+    titleEn:
+      'PostgreSQL Security & Supabase Row-Level Security (RLS): Hardening SaaS & Enterprise Apps in Morocco (CNDP Law 09-08)',
+    summaryFr:
+      "Guide d'ingénierie complet pour sécuriser les bases PostgreSQL / Supabase des SaaS, ERP et portails institutionnels au Maroc : politiques RLS strictes, isolation multi-tenant, conformité CNDP (Loi 09-08) et tests automatisés.",
+    summaryEn:
+      'Practical engineering blueprint to harden PostgreSQL and Supabase backends for Moroccan SaaS, ERPs, and institutional portals: strict RLS policies, multi-tenant isolation, CNDP (Law 09-08) readiness, and automated security checks.',
+    takeawaysFr: [
+      'Activer Row-Level Security (RLS) par défaut sur chaque table PostgreSQL pour bloquer toute fuite de données côté API',
+      'Concevoir des politiques multi-tenant basées sur `auth.uid()` et les claims JWT plutôt que sur de simples filtres frontend',
+      'Aligner la traçabilité (journaux d’audit, minimisation des colonnes) avec les exigences marocaines de la CNDP (Loi 09-08)',
+    ],
+    takeawaysEn: [
+      'Enforce PostgreSQL Row-Level Security (RLS) by default on every table to prevent API-level data leaks',
+      'Build multi-tenant policies around `auth.uid()` and verified JWT claims instead of fragile client-side filters',
+      'Align audit logs, column minimization, and access revocation with Morocco’s CNDP Law 09-08 data protection framework',
+    ],
+    sectionsFr: [
+      {
+        heading: '1. Pourquoi le filtrage côté frontend ne protège jamais une base PostgreSQL',
+        body: "De plus en plus de startups et de PME à Fès, Casablanca et Rabat adoptent Supabase et PostgreSQL pour livrer leurs plateformes SaaS et ERP plus rapidement. L'erreur critique la plus fréquente consiste à laisser des tables exposées via l'API PostgREST sans activer Row-Level Security (RLS), en comptant uniquement sur des filtres React (`where user_id = ...`). Un simple appel HTTP avec la clé publique anon suffit alors à lire l'ensemble des données clients.",
+      },
+      {
+        heading: '2. Implémenter un RLS multi-tenant blindé et performant',
+        body: "Avec `ALTER TABLE ... ENABLE ROW LEVEL SECURITY`, PostgreSQL applique un principe « deny-by-default ». Chaque politique `SELECT`, `INSERT`, `UPDATE` et `DELETE` doit vérifier explicitement l'identité signée (`auth.uid()`) et le rôle métier (`organization_id`, `role`). Pour préserver des temps de réponse inférieurs à 20ms en production, il est indispensable d'indexer systématiquement les colonnes utilisées dans les clauses `USING` et `WITH CHECK` (ex: `CREATE INDEX idx_records_org_user ON records(organization_id, user_id)`).",
+      },
+      {
+        heading: '3. Conformité CNDP (Loi 09-08) pour les projets web et institutionnels au Maroc',
+        body: "Que l'on développe un ERP universitaire (scolarité, notes) ou un outil de gestion pour une PME marocaine, la Loi 09-08 encadrée par la CNDP impose une maîtrise stricte des données à caractère personnel. Isoler les données sensibles dans des vues dédiées, séparer les clés `service_role` exclusivement côté serveur/Edge Functions et conserver un journal d'audit horodaté des modifications garantit une gouvernance solide et auditable.",
+      },
+      {
+        heading: '4. Valider les politiques RLS par des tests QA automatisés (approche ISTQB®)',
+        body: "Une politique SQL mal écrite peut silencieusement ouvrir une brèche lors d'une migration. En appliquant une démarche QA inspirée d'ISTQB®, chaque déploiement doit exécuter une matrice de tests négatifs : tenter d'accéder aux lignes d'un autre tenant, tester les requêtes anonymes et vérifier le refus d'escalade de privilèges avant toute mise en production.",
+      },
+    ],
+    sectionsEn: [
+      {
+        heading: '1. Why Frontend Filters Never Protect a PostgreSQL Database',
+        body: 'Startups and SMEs across Fez, Casablanca, and Rabat increasingly rely on Supabase and PostgreSQL to ship SaaS and ERP products rapidly. The most dangerous pitfall is leaving PostgREST-exposed tables without Row-Level Security (RLS) while trusting React filters alone — allowing any client holding the public anon key to query unauthorized rows directly.',
+      },
+      {
+        heading: '2. Designing Bulletproof, Fast Multi-Tenant RLS Policies',
+        body: 'Enabling `ALTER TABLE ... ENABLE ROW LEVEL SECURITY` enforces a strict deny-by-default posture. Separate policies for `SELECT`, `INSERT`, `UPDATE`, and `DELETE` should validate signed identity (`auth.uid()`) and tenant membership (`organization_id`, `role`). Always index every column referenced inside `USING` and `WITH CHECK` predicates to keep query latency under 20ms at scale.',
+      },
+      {
+        heading: '3. Aligning with Morocco’s CNDP Law 09-08 Data Protection Standards',
+        body: 'For academic ERPs, healthcare portals, and Moroccan enterprise platforms, CNDP Law 09-08 demands rigorous stewardship of personal data. Restricting `service_role` secrets strictly to server/Edge Functions, exposing least-privilege views, and maintaining immutable timestamped audit trails establish verifiable compliance.',
+      },
+      {
+        heading: '4. Automated Negative QA Testing for RLS Policies (ISTQB® Mindset)',
+        body: 'A single schema migration can accidentally weaken an authorization predicate. Embedding automated negative test matrices — attempting cross-tenant reads, anonymous writes, and privilege escalations on every release — catches security regressions before they ever reach production.',
+      },
+    ],
+  },
+  {
     slug: 'seo-technique-applications-react-vite-maroc-fes',
     category: 'erp',
     dateISO: '2026-12-03',
